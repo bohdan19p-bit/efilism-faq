@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Этический компас — Философский профиль | Efilism RUS</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    :root {
+      --bg-main: #0D131D;
+      --bg-card: #141C2B;
+      --bg-elev: #1B2538;
+      --gold: #D6A85A;
+      --gold-soft: rgba(214, 168, 90, 0.16);
+      --border-soft: rgba(214, 168, 90, 0.24);
+      --text-main: #EEF2F7;
+      --text-muted: #94A3B8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at 18% 12%, #182338 0%, var(--bg-main) 55%, #090D14 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    .gold-line {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(214,168,90,0.85), rgba(214,168,90,0.18));
+    }
+    .glass-panel {
+      background: rgba(20, 28, 43, 0.9);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+    }
+    .choice-btn {
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .choice-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(214, 168, 90, 0.72);
+      background-color: rgba(214, 168, 90, 0.12);
+    }
+    .choice-btn.selected {
+      border-color: #D6A85A;
+      background-color: rgba(214, 168, 90, 0.22);
+      box-shadow: 0 0 0 1px rgba(214, 168, 90, 0.45);
+    }
+    /* Result Card Themes */
+    .result-card[data-theme="dark"] {
+      --rc-bg: #101724;
+      --rc-surface: #182234;
+      --rc-ink: #F1F5F9;
+      --rc-muted: #94A3B8;
+      --rc-accent: #D6A85A;
+      --rc-badge-bg: #D6A85A;
+      --rc-badge-ink: #0E141F;
+      --rc-track: rgba(148, 163, 184, 0.26);
+      --rc-border: rgba(214, 168, 90, 0.34);
+      --rc-q1: rgba(214, 168, 90, 0.28);
+      --rc-q2: rgba(96, 165, 250, 0.22);
+      --rc-q3: rgba(52, 211, 153, 0.20);
+      --rc-q4: rgba(248, 113, 113, 0.20);
+    }
+    .result-card[data-theme="rose"] {
+      --rc-bg: #EDAAA0;
+      --rc-surface: rgba(255, 255, 255, 0.26);
+      --rc-ink: #141414;
+      --rc-muted: #4A2B27;
+      --rc-accent: #141414;
+      --rc-badge-bg: #141414;
+      --rc-badge-ink: #FDF4F2;
+      --rc-track: rgba(20, 20, 20, 0.22);
+      --rc-border: rgba(20, 20, 20, 0.28);
+      --rc-q1: #E58C80;
+      --rc-q2: #8BBCE0;
+      --rc-q3: #99D19C;
+      --rc-q4: #EFE089;
+    }
+    .result-card[data-theme="paper"] {
+      --rc-bg: #F3EEE4;
+      --rc-surface: #EAE3D5;
+      --rc-ink: #18181B;
+      --rc-muted: #52525B;
+      --rc-accent: #9A3412;
+      --rc-badge-bg: #18181B;
+      --rc-badge-ink: #F3EEE4;
+      --rc-track: rgba(24, 24, 27, 0.18);
+      --rc-border: rgba(24, 24, 27, 0.24);
+      --rc-q1: rgba(154, 52, 18, 0.24);
+      --rc-q2: rgba(59, 130, 246, 0.20);
+      --rc-q3: rgba(16, 185, 129, 0.20);
+      --rc-q4: rgba(217, 119, 6, 0.20);
+    }
+    .result-card {
+      background: var(--rc-bg);
+      color: var(--rc-ink);
+      border: 1px solid var(--rc-border);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <div class="max-w-3xl mx-auto px-4 py-6 sm:py-10">
+    <!-- Top Brand Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 pb-4">
+      <div class="flex items-center gap-3">
+        <div class="grid grid-cols-2 w-7 h-7 rounded-md overflow-hidden border border-amber-300/40 shrink-0" aria-hidden="true">
+          <div style="background:#D6A85A"></div>
+          <div style="background:#4A77A8"></div>
+          <div style="background:#4A8F73"></div>
+          <div style="background:#A85757"></div>
+        </div>
+        <div>
+          <div class="text-xs uppercase tracking-[0.2em] text-amber-300/90 font-semibold">Efilism RUS</div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-100 leading-tight">Этический компас: философский профиль</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="index.html" class="text-xs px-3 py-1.5 rounded-lg border border-slate-700 text-slate-300 hover:border-amber-400/60 hover:text-amber-200 transition">← В ЧаВО</a>
+        <button id="btn-nav-start" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-slate-700 text-slate-300 hover:border-amber-400/60 hover:text-amber-200 transition">На главную</button>
+        <button id="btn-nav-preview" type="button" class="text-xs px-3 py-1.5 rounded-lg border border-amber-400/40 bg-amber-400/10 text-amber-200 hover:bg-amber-400/20 transition">Пример карточки</button>
+      </div>
+    </header>
+    <div class="gold-line mb-6"></div>
+
+    <!-- SCREEN 1: INTRO -->
+    <section id="screen-intro" class="glass-panel rounded-2xl p-6 sm:p-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold tracking-wide bg-amber-400/15 text-amber-300 border border-amber-400/30 mb-4">
+        16 дилемм · 2 минуты · PNG-карточка 9:16
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-3 leading-tight">
+        Где ты стоишь на шкале жизни, страдания и этики?
+      </h2>
+      <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+        Ответь на 16 коротких философских тезисов и получи персональную карточку профиля: твою ближайшую школу из 8 направлений (от эфилизма и антинатализма до негативного утилитаризма и пронатализма), 2x2 этический компас, 8 предметных шкал и тройку ближайших мыслителей.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-7">
+        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-amber-300 mb-1">Точные оси</div>
+          <div class="text-xs text-slate-300 leading-relaxed">Разводит эфилизм, антропоцентричный антинатализм, пессимизм и нигилизм.</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-amber-300 mb-1">Экспорт в PNG</div>
+          <div class="text-xs text-slate-300 leading-relaxed">Карточка 1080x1920 для комментариев, Telegram-чатов и сторис в один клик.</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-amber-300 mb-1">Полная автономность</div>
+          <div class="text-xs text-slate-300 leading-relaxed">Все расчёты и генерация изображения проходят локально в твоём браузере.</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="btn-start-quiz" type="button" class="px-6 py-3 rounded-xl font-bold text-sm sm:text-base bg-amber-400 text-slate-950 hover:bg-amber-300 transition shadow-lg shadow-amber-500/20">
+          Пройти тест
+        </button>
+        <button id="btn-show-efilism-sample" type="button" class="px-5 py-3 rounded-xl font-semibold text-sm border border-slate-600 text-slate-200 hover:border-amber-400/60 hover:text-amber-200 transition">
+          Посмотреть эталонный профиль эфилизма
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: QUIZ -->
+    <section id="screen-quiz" class="hidden glass-panel rounded-2xl p-6 sm:p-8">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span id="quiz-axis-badge" class="text-xs uppercase tracking-wider font-semibold text-amber-300"></span>
+        <span id="quiz-progress-text" class="text-xs font-semibold text-slate-400"></span>
+      </div>
+      <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden mb-6">
+        <div id="quiz-progress-bar" class="h-full bg-amber-400 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <div class="min-h-[108px] flex flex-col justify-center mb-6">
+        <h2 id="quiz-question-text" class="text-lg sm:text-2xl font-bold text-white leading-snug mb-2"></h2>
+        <p id="quiz-question-note" class="text-xs sm:text-sm text-slate-400 leading-relaxed"></p>
+      </div>
+
+      <div id="quiz-options" class="grid grid-cols-1 gap-2.5 mb-6"></div>
+
+      <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+        <button id="btn-prev" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium border border-slate-700 text-slate-300 hover:border-slate-500 disabled:opacity-40 disabled:cursor-not-allowed transition">
+          Назад
+        </button>
+        <div class="text-[11px] text-slate-500 hidden sm:block">Клавиши 1–5 для быстрого ответа</div>
+        <button id="btn-next" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-400/15 border border-amber-400/50 text-amber-200 hover:bg-amber-400/25 disabled:opacity-40 disabled:cursor-not-allowed transition">
+          Далее
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: RESULT -->
+    <section id="screen-result" class="hidden space-y-5">
+      <!-- Controls bar -->
+      <div class="glass-panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs text-slate-400 font-medium mr-1">Тема карточки:</span>
+          <button type="button" data-theme-pick="dark" class="theme-pill text-xs px-3 py-1.5 rounded-lg font-semibold border border-amber-400 bg-amber-400/20 text-amber-200">Тёмная</button>
+          <button type="button" data-theme-pick="rose" class="theme-pill text-xs px-3 py-1.5 rounded-lg font-semibold border border-slate-700 text-slate-300 hover:border-slate-500">Mydianoia</button>
+          <button type="button" data-theme-pick="paper" class="theme-pill text-xs px-3 py-1.5 rounded-lg font-semibold border border-slate-700 text-slate-300 hover:border-slate-500">Бумага</button>
+        </div>
+
+        <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
+          <input id="toggle-efilism-ref" type="checkbox" class="accent-amber-400 w-4 h-4 rounded">
+          <span>Показать ориентир эфилизма на шкалах</span>
+        </label>
+      </div>
+
+      <!-- SHAREABLE CARD PREVIEW -->
+      <div id="result-card" class="result-card rounded-2xl p-5 sm:p-8 shadow-2xl" data-theme="dark">
+        <!-- Card Top -->
+        <div class="flex items-center justify-between gap-2 mb-5">
+          <div class="flex items-center gap-2">
+            <div class="grid grid-cols-2 w-5 h-5 rounded-sm overflow-hidden border" style="border-color: var(--rc-border)">
+              <div style="background: var(--rc-q1)"></div>
+              <div style="background: var(--rc-q2)"></div>
+              <div style="background: var(--rc-q3)"></div>
+              <div style="background: var(--rc-q4)"></div>
+            </div>
+            <span class="text-xs font-bold tracking-wide uppercase" style="color: var(--rc-ink)">Этический компас</span>
+          </div>
+          <span id="res-sample-pill" class="hidden text-[11px] font-semibold px-2.5 py-0.5 rounded-full border" style="border-color: var(--rc-border); color: var(--rc-muted)">Эталонный пример</span>
+        </div>
+
+        <!-- School Header -->
+        <div class="grid grid-cols-1 sm:grid-cols-[1fr_148px] gap-5 items-start mb-5">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-widest" style="color: var(--rc-muted)">Твоя философия</span>
+              <span id="res-school-tag" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded" style="background: var(--rc-badge-bg); color: var(--rc-badge-ink)"></span>
+            </div>
+            <h2 id="res-school-name" class="text-3xl sm:text-4xl font-black tracking-tight leading-none mb-2"></h2>
+            <div class="flex items-baseline gap-2 mb-1">
+              <span id="res-school-match" class="text-xl font-extrabold" style="color: var(--rc-accent)"></span>
+              <span class="text-xs font-medium" style="color: var(--rc-muted)">совпадение из 8 школ</span>
+            </div>
+            <p id="res-school-sub" class="text-xs sm:text-sm" style="color: var(--rc-muted)"></p>
+          </div>
+
+          <!-- Signature Emblem / Portrait Box -->
+          <div id="res-portrait-box" class="w-32 h-36 sm:w-full sm:h-40 rounded-xl flex flex-col items-center justify-center p-3 border text-center" style="background: var(--rc-surface); border-color: var(--rc-border)">
+          </div>
+        </div>
+
+        <!-- Signature Quote -->
+        <blockquote id="res-school-quote" class="text-base sm:text-lg font-bold leading-snug mb-6 pl-4 border-l-2" style="border-color: var(--rc-accent)"></blockquote>
+
+        <!-- Main Analytics: Compass + 8 Axes -->
+        <div class="grid grid-cols-1 md:grid-cols-[205px_1fr] gap-6 items-center mb-6">
+          <!-- 2x2 Compass -->
+          <div class="flex flex-col items-center">
+            <div class="text-[10px] font-bold uppercase tracking-wider mb-1 text-center" style="color: var(--rc-muted)">Снижение страдания</div>
+            <div class="flex items-center gap-1.5">
+              <div class="text-[9px] font-bold uppercase tracking-wider [writing-mode:vertical-rl] rotate-180" style="color: var(--rc-muted)">Все чувствующие</div>
+              <div id="res-compass-wrap" class="w-40 h-40 relative rounded-lg overflow-hidden border" style="border-color: var(--rc-ink)">
+                <svg id="res-compass-svg" viewBox="0 0 160 160" class="w-full h-full block"></svg>
+              </div>
+              <div class="text-[9px] font-bold uppercase tracking-wider [writing-mode:vertical-rl]" style="color: var(--rc-muted)">Только люди</div>
+            </div>
+            <div class="text-[10px] font-bold uppercase tracking-wider mt-1 text-center" style="color: var(--rc-muted)">Рост блага и смысла</div>
+          </div>
+
+          <!-- 8 Bipolar Sliders -->
+          <div id="res-axes-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Bottom Strip: Closest Thinkers + Focus -->
+        <div class="pt-4 border-t grid grid-cols-1 sm:grid-cols-[1fr_185px] gap-5 items-start" style="border-color: var(--rc-border)">
+          <div>
+            <div class="text-[10px] font-extrabold uppercase tracking-widest mb-2.5" style="color: var(--rc-muted)">Ближайшие мыслители</div>
+            <div id="res-thinkers" class="grid grid-cols-3 gap-2.5"></div>
+          </div>
+          <div class="sm:border-l sm:pl-4" style="border-color: var(--rc-border)">
+            <div class="text-[10px] font-extrabold uppercase tracking-widest mb-1.5" style="color: var(--rc-muted)">Точка опоры</div>
+            <div id="res-anchor-title" class="text-sm font-extrabold leading-tight mb-1"></div>
+            <div id="res-anchor-desc" class="text-xs leading-relaxed" style="color: var(--rc-muted)"></div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-5 pt-3 border-t flex flex-wrap items-center justify-between gap-2 text-[11px] font-extrabold uppercase tracking-widest" style="border-color: var(--rc-border)">
+          <span>Где стоишь ты?</span>
+          <span style="color: var(--rc-accent)">@efilism_RUS · efilism-faq</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="btn-download-png" type="button" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-amber-400 text-slate-950 hover:bg-amber-300 transition shadow-lg shadow-amber-500/20">
+            Скачать PNG-карточку (9:16)
+          </button>
+          <button id="btn-copy-summary" type="button" class="px-4 py-2.5 rounded-xl font-semibold text-sm border border-slate-600 text-slate-200 hover:border-amber-400/60 hover:text-amber-200 transition">
+            Скопировать текст для чата
+          </button>
+        </div>
+        <button id="btn-retake" type="button" class="px-4 py-2.5 rounded-xl font-medium text-sm text-slate-300 hover:text-white border border-slate-700 hover:border-slate-500 transition">
+          Пройти заново
+        </button>
+      </div>
+
+      <!-- Secondary Breakdown: Top 3 Schools -->
+      <div class="glass-panel rounded-2xl p-5">
+        <div class="text-xs font-bold uppercase tracking-widest text-amber-300 mb-3">Близость ко всем школам</div>
+        <div id="res-all-schools" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Hidden Canvas for crisp 1080x1920 PNG Export -->
+  <canvas id="export-canvas" width="1080" height="1920" class="hidden"></canvas>
+
+  <!-- Toast -->
+  <div id="toast" class="toast px-4 py-2.5 rounded-xl bg-slate-900 border border-amber-400/60 text-amber-200 text-xs sm:text-sm font-semibold shadow-2xl"></div>
+
+  <script>
+    const AXES = [
+      { id: 'harm', left: 'Минимизация боли', right: 'Максимизация счастья' },
+      { id: 'sentience', left: 'Все чувствующие', right: 'Только люди' },
+      { id: 'antisacrifice', left: 'Антижертвенность', right: 'Жертва ради цели' },
+      { id: 'consent', left: 'Запрет риска за другого', right: 'Право рисковать жизнью' },
+      { id: 'determinism', left: 'Детерминизм', right: 'Свобода воли' },
+      { id: 'physicalism', left: 'Физикализм и факты', right: 'Высший смысл' },
+      { id: 'wild', left: 'Природа — источник боли', right: 'Гармония природы' },
+      { id: 'caution', left: 'Осторожность к экспансии', right: 'Колонизация космоса' }
+    ];
+
+    const QUESTIONS = [
+      {
+        axis: 'harm', dir: 1,
+        text: 'Предотвратить тяжёлое страдание морально важнее, чем создать равнозначное по силе удовольствие.',
+        note: 'Базовый вопрос об асимметрии боли и удовольствия в этике.'
+      },
+      {
+        axis: 'harm', dir: -1,
+        text: 'Даже если в мире много боли, яркие моменты радости и творчества полностью окупают её существование.',
+        note: 'Оценка общего баланса между страданием и положительными переживаниями.'
+      },
+      {
+        axis: 'sentience', dir: 1,
+        text: 'Страдание животного этически так же важно, как сопоставимое страдание человека — решающей является способность чувствовать.',
+        note: 'Сентиентизм против антропоцентризма.'
+      },
+      {
+        axis: 'sentience', dir: -1,
+        text: 'Этические обязательства касаются прежде всего людей; судьба остальных животных вторична.',
+        note: 'Определяет границы твоего круга моральной заботы.'
+      },
+      {
+        axis: 'antisacrifice', dir: 1,
+        text: 'Никакая «великая цель» будущего не даёт права использовать реальных чувствующих существ как расходный материал.',
+        note: 'Антижертвенный принцип в этике.'
+      },
+      {
+        axis: 'antisacrifice', dir: -1,
+        text: 'Ради прогресса человечества или высокого идеала допустимо мириться с тяжёлыми жертвами среди поколений.',
+        note: 'Отношение к жертвенной логике ради будущего.'
+      },
+      {
+        axis: 'consent', dir: 1,
+        text: 'Создавать новое чувствующее существо, заранее зная о риске болезней, старости и мучительной смерти, без его согласия — этически неоправданно.',
+        note: 'Аргумент отсутствия согласия и азартной игры за чужой счёт.'
+      },
+      {
+        axis: 'consent', dir: -1,
+        text: 'Отсутствие предварительного согласия нерождённого не делает рождение моральной проблемой — риск оправдан шансом на хорошую жизнь.',
+        note: 'Пронаталистический взгляд на риск деторождения.'
+      },
+      {
+        axis: 'determinism', dir: 1,
+        text: 'Человеческие решения полностью складываются из генетики, среды и предшествующих причин; магической «свободы воли» вне физики не существует.',
+        note: 'Жёсткий детерминизм против либертарианской свободы воли.'
+      },
+      {
+        axis: 'determinism', dir: -1,
+        text: 'У человека есть подлинная, не сведённая к физике свобода воли, поэтому каждый сам виноват в своём выборе и страданиях.',
+        note: 'Влияет на отношение к вине, наказанию и состраданию.'
+      },
+      {
+        axis: 'physicalism', dir: 1,
+        text: 'Сознание и боль — это процессы в нервной системе, а не проявление космического замысла или духовного испытания.',
+        note: 'Натурализм и физикализм против телеологии.'
+      },
+      {
+        axis: 'physicalism', dir: -1,
+        text: 'В существовании жизни и страданий скрыт высший замысел, духовный урок или объективный смысл Вселенной.',
+        note: 'Религиозно-телеологическая интерпретация мира.'
+      },
+      {
+        axis: 'wild', dir: 1,
+        text: 'Дикая природа — это не идиллия, а непрерывная бойня, где триллионы животных гибнут от голода, паразитов и хищников.',
+        note: 'Отношение к страданиям в дикой природе.'
+      },
+      {
+        axis: 'wild', dir: -1,
+        text: 'Природный круговорот хищников и жертв мудр и гармоничен, и человеку не следует оценивать его как этическую проблему.',
+        note: 'Романтизация дикой природы и «круга жизни».'
+      },
+      {
+        axis: 'caution', dir: 1,
+        text: 'Расселять земную жизнь по другим планетам опасно: мы рискуем лишь размножить страдание и хищничество в космическом масштабе.',
+        note: 'Отношение к космической экспансии и s-рискам.'
+      },
+      {
+        axis: 'caution', dir: -1,
+        text: 'Главная миссия разума — сохранить жизнь навсегда и распространить её по всей Галактике любой ценой.',
+        note: 'Космический экспансионизм и лонгтермизм.'
+      }
+    ];
+
+    const SCHOOLS = [
+      {
+        id: 'efilism',
+        name: 'Эфилизм',
+        tag: 'ФИЗИКАЛИСТ · СЕНТИЕНТИСТ',
+        sub: 'Философия абсолютного антинатализма',
+        quote: '«Чувствующая жизнь — это лотерея с катастрофической ценой проигрыша; этический приоритет — не умножать страдание, а мирно прекращать его источник.»',
+        anchorTitle: 'Нулевая цена небытия',
+        anchorDesc: 'Этика без исключений для животных, без жертвенности и без иллюзий о мудрости ДНК.',
+        monogram: 'ЭФ',
+        vector: { harm: 96, sentience: 96, antisacrifice: 95, consent: 96, determinism: 92, physicalism: 96, wild: 96, caution: 95 }
+      },
+      {
+        id: 'antinatalism',
+        name: 'Антинатализм',
+        tag: 'АСИММЕТРИЯ · СОГЛАСИЕ',
+        sub: 'Антропоцентричная этика нерождения',
+        quote: '«Приводить нового человека в мир — значит навязывать ему неизбежный риск тяжёлых страданий без его согласия.»',
+        anchorTitle: 'Этика деторождения',
+        anchorDesc: 'Чёткий отказ от воспроизводства людей, с меньшим акцентом на дикую природу.',
+        monogram: 'АН',
+        vector: { harm: 88, sentience: 45, antisacrifice: 88, consent: 94, determinism: 65, physicalism: 72, wild: 45, caution: 78 }
+      },
+      {
+        id: 'neg_util',
+        name: 'Негативный утилитаризм',
+        tag: 'СНИЖЕНИЕ СТРАДАНИЙ',
+        sub: 'Приоритет предотвращения боли и s-рисков',
+        quote: '«Главная задача разумных существ — системно уменьшать объём реальных страданий у всех, кто способен их испытывать.»',
+        anchorTitle: 'Баланс последствий',
+        anchorDesc: 'Фокус на практическом снижении вреда, дикой природе и предотвращении катастроф.',
+        monogram: 'НУ',
+        vector: { harm: 94, sentience: 92, antisacrifice: 68, consent: 65, determinism: 82, physicalism: 88, wild: 88, caution: 82 }
+      },
+      {
+        id: 'pessimism',
+        name: 'Классический пессимизм',
+        tag: 'ТРЕЗВЫЙ СКЕПТИК',
+        sub: 'Традиция Шопенгауэра и Цапффе',
+        quote: '«Жизнь колеблется между болью и скукой, а трезвое сострадание — единственный честный ответ на эту реальность.»',
+        anchorTitle: 'Диагноз бытию',
+        anchorDesc: 'Глубокое понимание трагизма жизни при более осторожном или философском отношении к выводам.',
+        monogram: 'КП',
+        vector: { harm: 82, sentience: 72, antisacrifice: 78, consent: 74, determinism: 75, physicalism: 55, wild: 72, caution: 75 }
+      },
+      {
+        id: 'sentientism',
+        name: 'Этический сентиентизм',
+        tag: 'ЭМПАТИЯ · ЗАЩИТА ЖИВОТНЫХ',
+        sub: 'Забота о всех чувствующих без полного отказа от жизни',
+        quote: '«Граница морали проходит не по виду, а по способности чувствовать боль — мы обязаны защищать и людей, и животных.»',
+        anchorTitle: 'Расширение круга заботы',
+        anchorDesc: 'Высокая эмпатия ко всем животным при сохранении надежды на улучшение жизни.',
+        monogram: 'ЭС',
+        vector: { harm: 72, sentience: 92, antisacrifice: 74, consent: 42, determinism: 55, physicalism: 70, wild: 62, caution: 55 }
+      },
+      {
+        id: 'transhumanism',
+        name: 'Техно-аболиционизм',
+        tag: 'НАУКА · ПЕРЕПРОЕКТИРОВАНИЕ',
+        sub: 'Попытка устранить боль технологиями',
+        quote: '«Биологическое страдание — это баг эволюции, который человечество должно исправить с помощью науки и технологий.»',
+        anchorTitle: 'Ставка на технологии',
+        anchorDesc: 'Признание проблемы страдания в природе, но вера в его преодоление через экспансию и инженерию.',
+        monogram: 'ТА',
+        vector: { harm: 76, sentience: 80, antisacrifice: 45, consent: 35, determinism: 80, physicalism: 92, wild: 78, caution: 18 }
+      },
+      {
+        id: 'nihilism',
+        name: 'Экзистенциальный скептицизм',
+        tag: 'ИНДИВИДУАЛИСТ · РЕАЛИСТ',
+        sub: 'Отказ от высших смыслов без строгой этики нерождения',
+        quote: '«У Вселенной нет встроенного плана и гарантий; каждый сам решает, как распорядиться своим отрезком времени.»',
+        anchorTitle: 'Свобода от иллюзий',
+        anchorDesc: 'Трезвый физикализм и скепсис к догмам, но без строгого запрета на риск и воспроизводство.',
+        monogram: 'ЭСк',
+        vector: { harm: 48, sentience: 38, antisacrifice: 55, consent: 38, determinism: 58, physicalism: 85, wild: 50, caution: 48 }
+      },
+      {
+        id: 'pronatalism',
+        name: 'Пронатализм и оптимизм',
+        tag: 'ВИТАЛИСТ · ЭКСПАНСИЯ',
+        sub: 'Утверждение жизни, риска и продолжения рода',
+        quote: '«Жизнь ценна сама по себе, а трудности и потери оправданы возможностью расти, творить и продолжать историю.»',
+        anchorTitle: 'Ставка на продолжение',
+        anchorDesc: 'Приоритет созидания, продолжения рода и будущего развития над избеганием риска.',
+        monogram: 'ПО',
+        vector: { harm: 14, sentience: 22, antisacrifice: 18, consent: 10, determinism: 20, physicalism: 25, wild: 15, caution: 12 }
+      }
+    ];
+
+    const THINKERS = [
+      { name: 'Гэри (Inmendham)', years: 'современность', initials: 'ГЭ', vector: { harm: 98, sentience: 98, antisacrifice: 96, consent: 96, determinism: 96, physicalism: 98, wild: 98, caution: 96 } },
+      { name: 'Дэвид Бенатар', years: 'род. 1966', initials: 'ДБ', vector: { harm: 92, sentience: 68, antisacrifice: 90, consent: 96, determinism: 65, physicalism: 82, wild: 62, caution: 82 } },
+      { name: 'Томас Метцингер', years: 'род. 1958', initials: 'ТМ', vector: { harm: 90, sentience: 92, antisacrifice: 86, consent: 78, determinism: 94, physicalism: 98, wild: 84, caution: 92 } },
+      { name: 'Артур Шопенгауэр', years: '1788–1860', initials: 'АШ', vector: { harm: 88, sentience: 80, antisacrifice: 84, consent: 80, determinism: 86, physicalism: 45, wild: 82, caution: 80 } },
+      { name: 'Магнус Виндинг', years: 'род. 1990', initials: 'МВ', vector: { harm: 96, sentience: 95, antisacrifice: 80, consent: 72, determinism: 88, physicalism: 92, wild: 94, caution: 90 } },
+      { name: 'Петер Цапффе', years: '1899–1990', initials: 'ПЦ', vector: { harm: 84, sentience: 65, antisacrifice: 82, consent: 84, determinism: 70, physicalism: 78, wild: 68, caution: 85 } },
+      { name: 'Дэвид Пирс', years: 'род. 1959', initials: 'ДП', vector: { harm: 92, sentience: 96, antisacrifice: 62, consent: 48, determinism: 82, physicalism: 94, wild: 92, caution: 25 } },
+      { name: 'Фридрих Ницше', years: '1844–1900', initials: 'ФН', vector: { harm: 12, sentience: 18, antisacrifice: 14, consent: 12, determinism: 42, physicalism: 60, wild: 20, caution: 18 } }
+    ];
+
+    const CHOICES = [
+      { label: 'Полностью согласен', value: 2, key: '1' },
+      { label: 'Скорее согласен', value: 1, key: '2' },
+      { label: 'Нейтрально / сложно сказать', value: 0, key: '3' },
+      { label: 'Скорее не согласен', value: -1, key: '4' },
+      { label: 'Категорически против', value: -2, key: '5' }
+    ];
+
+    const state = {
+      screen: 'intro',
+      currentIdx: 0,
+      answers: new Array(QUESTIONS.length).fill(null),
+      theme: 'dark',
+      showRef: false,
+      isSample: false,
+      lastResult: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function setScreen(name) {
+      state.screen = name;
+      $('screen-intro').classList.toggle('hidden', name !== 'intro');
+      $('screen-quiz').classList.toggle('hidden', name !== 'quiz');
+      $('screen-result').classList.toggle('hidden', name !== 'result');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.currentIdx];
+      const axisObj = AXES.find(a => a.id === q.axis);
+      $('quiz-axis-badge').textContent = `Ось: ${axisObj.left} ↔ ${axisObj.right}`;
+      $('quiz-progress-text').textContent = `Вопрос ${state.currentIdx + 1} из ${QUESTIONS.length}`;
+      $('quiz-progress-bar').style.width = `${Math.round(((state.currentIdx + 1) / QUESTIONS.length) * 100)}%`;
+      $('quiz-question-text').textContent = q.text;
+      $('quiz-question-note').textContent = q.note;
+
+      const wrap = $('quiz-options');
+      wrap.innerHTML = '';
+      CHOICES.forEach((ch) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isSel = state.answers[state.currentIdx] === ch.value;
+        btn.className = `choice-btn w-full text-left px-4 py-3.5 rounded-xl border border-slate-700/90 bg-slate-900/60 flex items-center justify-between gap-3 ${isSel ? 'selected' : ''}`;
+        btn.innerHTML = `
+          <span class="text-sm sm:text-base font-medium text-slate-100">${ch.label}</span>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">${ch.key}</span>
+        `;
+        btn.addEventListener('click', () => selectAnswer(ch.value));
+        wrap.appendChild(btn);
+      });
+
+      $('btn-prev').disabled = state.currentIdx === 0;
+      $('btn-next').disabled = state.answers[state.currentIdx] === null;
+      $('btn-next').textContent = state.currentIdx === QUESTIONS.length - 1 ? 'Показать результат' : 'Далее';
+    }
+
+    function selectAnswer(val) {
+      state.answers[state.currentIdx] = val;
+      if (state.currentIdx < QUESTIONS.length - 1) {
+        state.currentIdx += 1;
+        renderQuestion();
+      } else {
+        state.isSample = false;
+        computeAndShowResult();
+      }
+    }
+
+    function computeScoresFromAnswers() {
+      const sums = {};
+      const counts = {};
+      AXES.forEach(a => { sums[a.id] = 0; counts[a.id] = 0; });
+      QUESTIONS.forEach((q, idx) => {
+        const ans = state.answers[idx] ?? 0;
+        sums[q.axis] += ans * q.dir;
+        counts[q.axis] += 1;
+      });
+      const scores = {};
+      AXES.forEach(a => {
+        const maxAbs = counts[a.id] * 2 || 1;
+        const pct = Math.round(((sums[a.id] + maxAbs) / (2 * maxAbs)) * 100);
+        scores[a.id] = Math.max(0, Math.min(100, pct));
+      });
+      return scores;
+    }
+
+    function similarityPct(v1, v2) {
+      let sq = 0;
+      AXES.forEach(a => {
+        const d = (v1[a.id] - v2[a.id]) / 100;
+        sq += d * d;
+      });
+      const dist = Math.sqrt(sq / AXES.length);
+      return Math.max(12, Math.min(99, Math.round((1 - dist) * 100)));
+    }
+
+    function computeProfile(scores) {
+      const schoolMatches = SCHOOLS.map(s => ({
+        ...s,
+        match: similarityPct(scores, s.vector)
+      })).sort((a, b) => b.match - a.match);
+
+      const thinkerMatches = THINKERS.map(t => ({
+        ...t,
+        match: similarityPct(scores, t.vector)
+      })).sort((a, b) => b.match - a.match);
+
+      const yPct = Math.round((scores.harm + scores.antisacrifice + scores.consent) / 3);
+      const xPct = Math.round((scores.sentience + scores.wild) / 2);
+
+      return {
+        scores,
+        topSchool: schoolMatches[0],
+        schoolMatches,
+        topThinkers: thinkerMatches.slice(0, 3),
+        compassX: 100 - xPct, // left = 0 (all sentient), right = 100 (humans only)
+        compassY: 100 - yPct  // top = 0 (reduce suffering), bottom = 100 (maximize pleasure)
+      };
+    }
+
+    function computeAndShowResult(customScores = null) {
+      const scores = customScores || computeScoresFromAnswers();
+      state.lastResult = computeProfile(scores);
+      renderResult();
+      setScreen('result');
+    }
+
+    function renderResult() {
+      const r = state.lastResult;
+      if (!r) return;
+
+      $('res-sample-pill').classList.toggle('hidden', !state.isSample);
+      $('res-school-tag').textContent = r.topSchool.tag;
+      $('res-school-name').textContent = r.topSchool.name;
+      $('res-school-match').textContent = `${r.topSchool.match}%`;
+      $('res-school-sub').textContent = r.topSchool.sub;
+      $('res-school-quote').textContent = r.topSchool.quote;
+
+      // Emblem / Portrait Box
+      $('res-portrait-box').innerHTML = `
+        <div class="w-16 h-16 rounded-full flex items-center justify-center text-xl font-black tracking-tight border-2 mb-2" style="border-color: var(--rc-accent); color: var(--rc-accent)">
+          ${r.topSchool.monogram}
+        </div>
+        <div class="text-[10px] font-bold uppercase tracking-wider leading-tight" style="color: var(--rc-muted)">Доминирующий архетип</div>
+      `;
+
+      // 2x2 Compass SVG
+      const dotX = Math.max(14, Math.min(146, Math.round((r.compassX / 100) * 160)));
+      const dotY = Math.max(14, Math.min(146, Math.round((r.compassY / 100) * 160)));
+      const refX = 8;
+      const refY = 8;
+      $('res-compass-svg').innerHTML = `
+        <rect x="0" y="0" width="80" height="80" fill="var(--rc-q1)" />
+        <rect x="80" y="0" width="80" height="80" fill="var(--rc-q2)" />
+        <rect x="0" y="80" width="80" height="80" fill="var(--rc-q3)" />
+        <rect x="80" y="80" width="80" height="80" fill="var(--rc-q4)" />
+        <line x1="80" y1="0" x2="80" y2="160" stroke="var(--rc-ink)" stroke-opacity="0.45" stroke-width="1" />
+        <line x1="0" y1="80" x2="160" y2="80" stroke="var(--rc-ink)" stroke-opacity="0.45" stroke-width="1" />
+        ${state.showRef ? `<circle cx="${refX + 8}" cy="${refY + 8}" r="4.5" fill="none" stroke="var(--rc-accent)" stroke-width="2" stroke-dasharray="2 2" />` : ''}
+        <circle cx="${dotX}" cy="${dotY}" r="9" fill="none" stroke="var(--rc-ink)" stroke-width="2.5" />
+        <circle cx="${dotX}" cy="${dotY}" r="3.5" fill="var(--rc-accent)" />
+        <text x="${dotX}" y="${dotY < 134 ? dotY + 20 : dotY - 14}" text-anchor="middle" font-size="9" font-weight="800" fill="var(--rc-ink)">ВЫ</text>
+      `;
+
+      // 8 Axes Sliders
+      const axesWrap = $('res-axes-list');
+      axesWrap.innerHTML = '';
+      const efilismRef = SCHOOLS[0].vector;
+
+      AXES.forEach(axis => {
+        const leftPct = r.scores[axis.id];
+        const rightPct = 100 - leftPct;
+        const leftWins = leftPct >= 50;
+        const markerPos = 100 - leftPct; // 0 = far left (100% left), 100 = far right (100% right)
+        const refPos = 100 - efilismRef[axis.id];
+
+        const row = document.createElement('div');
+        row.innerHTML = `
+          <div class="flex items-baseline justify-between gap-2 text-xs mb-1">
+            <span class="${leftWins ? 'font-extrabold' : 'opacity-65 font-medium'}">${axis.left}${leftWins ? ' ' + leftPct + '%' : ''}</span>
+            <span class="text-right ${!leftWins ? 'font-extrabold' : 'opacity-65 font-medium'}">${!leftWins ? rightPct + '% ' : ''}${axis.right}</span>
+          </div>
+          <div class="relative h-2 rounded-full" style="background: var(--rc-track)">
+            <div class="absolute top-0 bottom-0 left-1/2 w-px opacity-40" style="background: var(--rc-ink)"></div>
+            ${state.showRef ? `<div title="Ориентир эфилизма" class="absolute -top-0.5 w-1.5 h-3 rounded-sm" style="left: calc(${refPos}% - 3px); background: var(--rc-accent); opacity: 0.75"></div>` : ''}
+            <div class="absolute -top-1 w-2 h-4 rounded-sm shadow" style="left: calc(${markerPos}% - 4px); background: var(--rc-ink)"></div>
+          </div>
+        `;
+        axesWrap.appendChild(row);
+      });
+
+      // Closest Thinkers
+      const thinkersWrap = $('res-thinkers');
+      thinkersWrap.innerHTML = '';
+      r.topThinkers.forEach(t => {
+        const el = document.createElement('div');
+        el.className = 'rounded-xl p-2.5 border flex flex-col justify-between';
+        el.style.background = 'var(--rc-surface)';
+        el.style.borderColor = 'var(--rc-border)';
+        el.innerHTML = `
+          <div class="flex items-center justify-between gap-1 mb-1.5">
+            <span class="w-7 h-7 rounded-md flex items-center justify-center text-[11px] font-black border" style="border-color: var(--rc-border); color: var(--rc-accent)">${t.initials}</span>
+            <span class="text-sm font-black" style="color: var(--rc-accent)">${t.match}%</span>
+          </div>
+          <div class="text-xs font-bold leading-tight">${t.name}</div>
+          <div class="text-[10px] mt-0.5" style="color: var(--rc-muted)">${t.years}</div>
+        `;
+        thinkersWrap.appendChild(el);
+      });
+
+      $('res-anchor-title').textContent = r.topSchool.anchorTitle;
+      $('res-anchor-desc').textContent = r.topSchool.anchorDesc;
+
+      // All Schools Breakdown
+      const allWrap = $('res-all-schools');
+      allWrap.innerHTML = '';
+      r.schoolMatches.forEach((s, idx) => {
+        const item = document.createElement('div');
+        item.className = 'rounded-xl px-3.5 py-2.5 bg-slate-900/70 border border-slate-800 flex items-center justify-between gap-3';
+        item.innerHTML = `
+          <div class="min-w-0">
+            <div class="text-xs sm:text-sm font-bold text-slate-100 truncate">${idx + 1}. ${s.name}</div>
+            <div class="text-[11px] text-slate-400 truncate">${s.sub}</div>
+          </div>
+          <span class="text-sm font-extrabold shrink-0 ${idx === 0 ? 'text-amber-300' : 'text-slate-300'}">${s.match}%</span>
+        `;
+        allWrap.appendChild(item);
+      });
+    }
+
+    function applyTheme(themeName) {
+      state.theme = themeName;
+      $('result-card').setAttribute('data-theme', themeName);
+      document.querySelectorAll('.theme-pill').forEach(btn => {
+        const active = btn.getAttribute('data-theme-pick') === themeName;
+        btn.className = active
+          ? 'theme-pill text-xs px-3 py-1.5 rounded-lg font-semibold border border-amber-400 bg-amber-400/20 text-amber-200'
+          : 'theme-pill text-xs px-3 py-1.5 rounded-lg font-semibold border border-slate-700 text-slate-300 hover:border-slate-500';
+      });
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      let cy = y;
+      for (let i = 0; i < words.length; i++) {
+        const test = line + words[i] + ' ';
+        if (ctx.measureText(test).width > maxWidth && i > 0) {
+          ctx.fillText(line.trim(), x, cy);
+          line = words[i] + ' ';
+          cy += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      ctx.fillText(line.trim(), x, cy);
+      return cy + lineHeight;
+    }
+
+    function downloadPngCard() {
+      const r = state.lastResult;
+      if (!r) return;
+
+      const palettes = {
+        dark: { bg: '#101724', surface: '#182234', ink: '#F1F5F9', muted: '#94A3B8', accent: '#D6A85A', badgeBg: '#D6A85A', badgeInk: '#0E141F', track: 'rgba(148,163,184,0.28)', border: 'rgba(214,168,90,0.45)', q1: '#3C352C', q2: '#22334D', q3: '#1E3C35', q4: '#42262B' },
+        rose: { bg: '#EDAAA0', surface: '#F2BEB6', ink: '#141414', muted: '#4A2B27', accent: '#141414', badgeBg: '#141414', badgeInk: '#FDF4F2', track: 'rgba(20,20,20,0.22)', border: 'rgba(20,20,20,0.32)', q1: '#E58C80', q2: '#8BBCE0', q3: '#99D19C', q4: '#EFE089' },
+        paper: { bg: '#F3EEE4', surface: '#EAE3D5', ink: '#18181B', muted: '#52525B', accent: '#9A3412', badgeBg: '#18181B', badgeInk: '#F3EEE4', track: 'rgba(24,24,27,0.18)', border: 'rgba(24,24,27,0.28)', q1: '#E0C8BE', q2: '#C7D8EA', q3: '#C5E1D4', q4: '#EBD9B4' }
+      };
+      const pal = palettes[state.theme] || palettes.dark;
+
+      const canvas = $('export-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = 1080, H = 1920;
+      canvas.width = W;
+      canvas.height = H;
+
+      // Background
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Outer subtle border
+      ctx.strokeStyle = pal.border;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(36, 36, W - 72, H - 72);
+
+      // Top brand mark
+      const bx = 76, by = 78;
+      ctx.fillStyle = pal.q1; ctx.fillRect(bx, by, 18, 18);
+      ctx.fillStyle = pal.q2; ctx.fillRect(bx + 18, by, 18, 18);
+      ctx.fillStyle = pal.q3; ctx.fillRect(bx, by + 18, 18, 18);
+      ctx.fillStyle = pal.q4; ctx.fillRect(bx + 18, by + 18, 18, 18);
+      ctx.strokeStyle = pal.ink; ctx.lineWidth = 1.5; ctx.strokeRect(bx, by, 36, 36);
+
+      ctx.fillStyle = pal.ink;
+      ctx.font = '800 26px Inter, sans-serif';
+      ctx.fillText('ЭТИЧЕСКИЙ КОМПАС · EFILISM RUS', bx + 52, by + 27);
+
+      // Header left
+      ctx.fillStyle = pal.muted;
+      ctx.font = '700 22px Inter, sans-serif';
+      ctx.fillText('ТВОЯ ФИЛОСОФИЯ', 76, 178);
+
+      // Tag badge
+      ctx.font = '800 20px Inter, sans-serif';
+      const tagW = ctx.measureText(r.topSchool.tag).width + 28;
+      ctx.fillStyle = pal.badgeBg;
+      ctx.fillRect(306, 152, tagW, 34);
+      ctx.fillStyle = pal.badgeInk;
+      ctx.fillText(r.topSchool.tag, 320, 176);
+
+      // School Title
+      ctx.fillStyle = pal.ink;
+      ctx.font = '900 66px Inter, sans-serif';
+      const nextY = wrapCanvasText(ctx, r.topSchool.name, 76, 260, 680, 74);
+
+      // Match %
+      ctx.fillStyle = pal.accent;
+      ctx.font = '900 44px Inter, sans-serif';
+      ctx.fillText(`${r.topSchool.match}% совпадение`, 76, nextY + 12);
+
+      ctx.fillStyle = pal.muted;
+      ctx.font = '500 24px Inter, sans-serif';
+      ctx.fillText(r.topSchool.sub, 76, nextY + 52);
+
+      // Right Emblem Box
+      ctx.fillStyle = pal.surface;
+      ctx.fillRect(790, 152, 214, 230);
+      ctx.strokeStyle = pal.border;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(790, 152, 214, 230);
+
+      ctx.beginPath();
+      ctx.arc(897, 250, 56, 0, Math.PI * 2);
+      ctx.strokeStyle = pal.accent;
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.fillStyle = pal.accent;
+      ctx.font = '900 42px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(r.topSchool.monogram, 897, 265);
+      ctx.fillStyle = pal.muted;
+      ctx.font = '700 18px Inter, sans-serif';
+      ctx.fillText('АРХЕТИП', 897, 348);
+      ctx.textAlign = 'left';
+
+      // Quote block
+      const qy = Math.max(430, nextY + 100);
+      ctx.fillStyle = pal.accent;
+      ctx.fillRect(76, qy - 26, 5, 118);
+      ctx.fillStyle = pal.ink;
+      ctx.font = '700 30px Inter, sans-serif';
+      const afterQuoteY = wrapCanvasText(ctx, r.topSchool.quote, 104, qy + 6, 895, 42);
+
+      // Compass on left + 8 Axes on right
+      const secY = Math.max(610, afterQuoteY + 46);
+
+      // Compass
+      const cx = 112, cy = secY + 110, cs = 260;
+      ctx.fillStyle = pal.muted;
+      ctx.font = '800 18px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('СНИЖЕНИЕ СТРАДАНИЯ', cx + cs / 2, cy - 18);
+      ctx.fillText('РОСТ БЛАГА И СМЫСЛА', cx + cs / 2, cy + cs + 32);
+
+      ctx.fillStyle = pal.q1; ctx.fillRect(cx, cy, cs / 2, cs / 2);
+      ctx.fillStyle = pal.q2; ctx.fillRect(cx + cs / 2, cy, cs / 2, cs / 2);
+      ctx.fillStyle = pal.q3; ctx.fillRect(cx, cy + cs / 2, cs / 2, cs / 2);
+      ctx.fillStyle = pal.q4; ctx.fillRect(cx + cs / 2, cy + cs / 2, cs / 2, cs / 2);
+      ctx.strokeStyle = pal.ink;
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(cx, cy, cs, cs);
+      ctx.beginPath();
+      ctx.moveTo(cx + cs / 2, cy); ctx.lineTo(cx + cs / 2, cy + cs);
+      ctx.moveTo(cx, cy + cs / 2); ctx.lineTo(cx + cs, cy + cs / 2);
+      ctx.strokeStyle = 'rgba(128,128,128,0.5)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      const dx = cx + Math.max(20, Math.min(cs - 20, (r.compassX / 100) * cs));
+      const dy = cy + Math.max(20, Math.min(cs - 20, (r.compassY / 100) * cs));
+      ctx.beginPath();
+      ctx.arc(dx, dy, 16, 0, Math.PI * 2);
+      ctx.strokeStyle = pal.ink;
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(dx, dy, 6, 0, Math.PI * 2);
+      ctx.fillStyle = pal.accent;
+      ctx.fill();
+      ctx.fillStyle = pal.ink;
+      ctx.font = '900 18px Inter, sans-serif';
+      ctx.fillText('ВЫ', dx, dy < cy + cs - 34 ? dy + 34 : dy - 22);
+
+      // Axis side labels for compass
+      ctx.save();
+      ctx.translate(cx - 18, cy + cs / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillStyle = pal.muted;
+      ctx.font = '800 16px Inter, sans-serif';
+      ctx.fillText('ВСЕ ЧУВСТВУЮЩИЕ', 0, 0);
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(cx + cs + 22, cy + cs / 2);
+      ctx.rotate(Math.PI / 2);
+      ctx.fillStyle = pal.muted;
+      ctx.font = '800 16px Inter, sans-serif';
+      ctx.fillText('ТОЛЬКО ЛЮДИ', 0, 0);
+      ctx.restore();
+      ctx.textAlign = 'left';
+
+      // 8 Axes on the right
+      const axX = 436, axW = 568;
+      let ay = secY;
+      const efilismRef = SCHOOLS[0].vector;
+
+      AXES.forEach(axis => {
+        const leftPct = r.scores[axis.id];
+        const rightPct = 100 - leftPct;
+        const leftWins = leftPct >= 50;
+        const markerPos = (100 - leftPct) / 100;
+
+        ctx.fillStyle = leftWins ? pal.ink : pal.muted;
+        ctx.font = leftWins ? '800 22px Inter, sans-serif' : '500 20px Inter, sans-serif';
+        ctx.fillText(leftWins ? `${axis.left} ${leftPct}%` : axis.left, axX, ay);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = !leftWins ? pal.ink : pal.muted;
+        ctx.font = !leftWins ? '800 22px Inter, sans-serif' : '500 20px Inter, sans-serif';
+        ctx.fillText(!leftWins ? `${rightPct}% ${axis.right}` : axis.right, axX + axW, ay);
+        ctx.textAlign = 'left';
+
+        // Track
+        const ty = ay + 14;
+        ctx.fillStyle = pal.track;
+        ctx.fillRect(axX, ty, axW, 10);
+
+        // Center tick
+        ctx.fillStyle = pal.muted;
+        ctx.fillRect(axX + axW / 2 - 1, ty - 2, 2, 14);
+
+        // Optional efilism ref tick
+        if (state.showRef) {
+          const rPos = (100 - efilismRef[axis.id]) / 100;
+          ctx.fillStyle = pal.accent;
+          ctx.fillRect(axX + rPos * axW - 3, ty - 4, 6, 18);
+        }
+
+        // User marker
+        ctx.fillStyle = pal.ink;
+        ctx.fillRect(axX + markerPos * axW - 5, ty - 6, 10, 22);
+
+        ay += 82;
+      });
+
+      // Divider before bottom strip
+      const botY = 1405;
+      ctx.fillStyle = pal.border;
+      ctx.fillRect(76, botY, W - 152, 2);
+
+      // Closest thinkers
+      ctx.fillStyle = pal.muted;
+      ctx.font = '800 20px Inter, sans-serif';
+      ctx.fillText('БЛИЖАЙШИЕ МЫСЛИТЕЛИ', 76, botY + 46);
+
+      r.topThinkers.forEach((t, idx) => {
+        const tx = 76 + idx * 212;
+        const ty = botY + 70;
+        ctx.fillStyle = pal.surface;
+        ctx.fillRect(tx, ty, 194, 210);
+        ctx.strokeStyle = pal.border;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(tx, ty, 194, 210);
+
+        ctx.fillStyle = pal.accent;
+        ctx.font = '900 34px Inter, sans-serif';
+        ctx.fillText(`${t.match}%`, tx + 18, ty + 52);
+
+        ctx.fillStyle = pal.ink;
+        ctx.font = '800 22px Inter, sans-serif';
+        wrapCanvasText(ctx, t.name, tx + 18, ty + 104, 160, 28);
+
+        ctx.fillStyle = pal.muted;
+        ctx.font = '500 18px Inter, sans-serif';
+        ctx.fillText(t.years, tx + 18, ty + 186);
+      });
+
+      // Right anchor summary
+      ctx.fillStyle = pal.border;
+      ctx.fillRect(722, botY + 26, 2, 260);
+      ctx.fillStyle = pal.muted;
+      ctx.font = '800 20px Inter, sans-serif';
+      ctx.fillText('ТОЧКА ОПОРЫ', 748, botY + 46);
+      ctx.fillStyle = pal.ink;
+      ctx.font = '800 26px Inter, sans-serif';
+      const anchorNextY = wrapCanvasText(ctx, r.topSchool.anchorTitle, 748, botY + 92, 256, 34);
+      ctx.fillStyle = pal.muted;
+      ctx.font = '500 21px Inter, sans-serif';
+      wrapCanvasText(ctx, r.topSchool.anchorDesc, 748, anchorNextY + 14, 256, 30);
+
+      // Footer
+      ctx.fillStyle = pal.border;
+      ctx.fillRect(76, 1775, W - 152, 2);
+      ctx.fillStyle = pal.ink;
+      ctx.font = '800 26px Inter, sans-serif';
+      ctx.fillText('ГДЕ СТОИШЬ ТЫ?', 76, 1835);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = pal.accent;
+      ctx.fillText('@efilism_RUS · efilism-faq', W - 76, 1835);
+      ctx.textAlign = 'left';
+
+      try {
+        const url = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `efilism_profile_${r.topSchool.id}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('PNG-карточка 1080x1920 скачана');
+      } catch (err) {
+        showToast('Не удалось сохранить PNG в текущем браузере');
+      }
+    }
+
+    function copyTextSummary() {
+      const r = state.lastResult;
+      if (!r) return;
+      const lines = [
+        `Мой философский профиль (Этический компас Efilism RUS):`,
+        `Школа: ${r.topSchool.name} (${r.topSchool.match}%)`,
+        `Ключевые оси:`,
+        ...AXES.map(a => {
+          const lp = r.scores[a.id];
+          return lp >= 50 ? `- ${a.left}: ${lp}%` : `- ${a.right}: ${100 - lp}%`;
+        }),
+        `Ближайшие мыслители: ${r.topThinkers.map(t => `${t.name} (${t.match}%)`).join(', ')}`,
+        `Пройти тест: @efilism_RUS`
+      ].join('\n');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lines).then(() => {
+          showToast('Текстовый итог скопирован для чата');
+        }).catch(() => fallbackCopy(lines));
+      } else {
+        fallbackCopy(lines);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Текстовый итог скопирован для чата');
+      } catch (e) {
+        showToast('Не удалось скопировать текст');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Event bindings
+    $('btn-start-quiz').addEventListener('click', () => {
+      state.answers = new Array(QUESTIONS.length).fill(null);
+      state.currentIdx = 0;
+      state.isSample = false;
+      renderQuestion();
+      setScreen('quiz');
+    });
+
+    $('btn-show-efilism-sample').addEventListener('click', () => {
+      state.isSample = true;
+      computeAndShowResult({ ...SCHOOLS[0].vector });
+    });
+
+    $('btn-nav-start').addEventListener('click', () => setScreen('intro'));
+    $('btn-nav-preview').addEventListener('click', () => {
+      state.isSample = true;
+      computeAndShowResult({ ...SCHOOLS[0].vector });
+    });
+
+    $('btn-prev').addEventListener('click', () => {
+      if (state.currentIdx > 0) {
+        state.currentIdx -= 1;
+        renderQuestion();
+      }
+    });
+
+    $('btn-next').addEventListener('click', () => {
+      if (state.answers[state.currentIdx] === null) return;
+      if (state.currentIdx < QUESTIONS.length - 1) {
+        state.currentIdx += 1;
+        renderQuestion();
+      } else {
+        state.isSample = false;
+        computeAndShowResult();
+      }
+    });
+
+    $('btn-retake').addEventListener('click', () => {
+      state.answers = new Array(QUESTIONS.length).fill(null);
+      state.currentIdx = 0;
+      state.isSample = false;
+      renderQuestion();
+      setScreen('quiz');
+    });
+
+    $('btn-download-png').addEventListener('click', downloadPngCard);
+    $('btn-copy-summary').addEventListener('click', copyTextSummary);
+
+    $('toggle-efilism-ref').addEventListener('change', (e) => {
+      state.showRef = e.target.checked;
+      renderResult();
+    });
+
+    document.querySelectorAll('.theme-pill').forEach(btn => {
+      btn.addEventListener('click', () => applyTheme(btn.getAttribute('data-theme-pick')));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (state.screen !== 'quiz') return;
+      const num = parseInt(e.key, 10);
+      if (num >= 1 && num <= 5) {
+        selectAnswer(CHOICES[num - 1].value);
+      } else if (e.key === 'Backspace' && state.currentIdx > 0) {
+        state.currentIdx -= 1;
+        renderQuestion();
+      }
+    });
+  </script>
+</body>
+</html>
