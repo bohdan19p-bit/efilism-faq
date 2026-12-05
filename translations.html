@@ -380,6 +380,86 @@
     h1 { font-size: 1.5rem; }
     .btn-copy { margin-left: 0; }
   }
+  
+  .reader-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(4px);
+    display: none;
+    flex-direction: column;
+    padding: 12px;
+  }
+  .reader-modal.open { display: flex; }
+  .reader-shell {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1020px;
+    height: 100%;
+    margin: 0 auto;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  }
+  .reader-bar {
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .reader-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin: 0;
+    flex: 1;
+    min-width: 160px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .reader-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .reader-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .reader-btn:hover { background: rgba(255,255,255,0.24); }
+  .reader-btn.close-btn {
+    background: #fff;
+    color: var(--primary);
+    border-color: #fff;
+    font-weight: 700;
+  }
+  .reader-frame {
+    flex: 1;
+    width: 100%;
+    border: none;
+    background: #F8FAFC;
+  }
+  @media (max-width: 640px) {
+    .reader-modal { padding: 0; }
+    .reader-shell { border-radius: 0; }
+  }
+
   </style>
 </head>
 <body>
@@ -416,6 +496,20 @@
     <span>Библиотека переводов Efilism RUS (124 материалов) · Декабрь 2026</span>
     <span><a href="index.html">Большой ЧаВО (70)</a> · <a href="efilism_compass.html">Этический компас</a> · <a href="https://t.me/efilism_RUS" target="_blank" rel="noopener">Telegram @efilism_RUS</a></span>
   </footer>
+</div>
+
+<div id="readerModal" class="reader-modal" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+  <div class="reader-shell">
+    <div class="reader-bar">
+      <h3 id="readerTitle" class="reader-title">Чтение материала</h3>
+      <div class="reader-controls">
+        <a id="readerPdf" class="reader-btn" href="https://docs.google.com" target="_blank" rel="noopener">Скачать PDF</a>
+        <a id="readerExt" class="reader-btn" href="https://docs.google.com" target="_blank" rel="noopener">Открыть отдельно</a>
+        <button type="button" id="readerClose" class="reader-btn close-btn">Закрыть</button>
+      </div>
+    </div>
+    <iframe id="readerFrame" class="reader-frame" title="Просмотр перевода"></iframe>
+  </div>
 </div>
 
 <div id="toast" class="toast"></div>
@@ -525,7 +619,23 @@ function renderList() {
     const showOrig = it.origName && it.origName.toLowerCase() !== it.trName.toLowerCase();
     let actions = '';
     if (it.trLink) {
-      actions += `<a class="btn-doc" href="${escapeHtml(it.trLink)}" target="_blank" rel="noopener">Открыть перевод</a>`;
+      const gdocM = it.trLink.match(/docs\.google\.com\/document\/d\/([a-zA-Z0-9_-]+)/);
+      const gdriveM = it.trLink.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (gdocM) {
+        const docId = gdocM[1];
+        const prevUrl = `https://docs.google.com/document/d/${docId}/preview`;
+        const pdfUrl = `https://docs.google.com/document/d/${docId}/export?format=pdf`;
+        actions += `<button type="button" class="btn-doc" data-read-url="${prevUrl}" data-pdf-url="${pdfUrl}" data-read-title="${escapeHtml(it.trName)}">Читать здесь</button>`;
+        actions += `<a class="btn-sec" href="${pdfUrl}" target="_blank" rel="noopener">Скачать PDF</a>`;
+      } else if (gdriveM) {
+        const fileId = gdriveM[1];
+        const prevUrl = `https://drive.google.com/file/d/${fileId}/preview`;
+        const dlUrl = `https://drive.google.com/uc?export=download&id=${fileId}`;
+        actions += `<button type="button" class="btn-doc" data-read-url="${prevUrl}" data-pdf-url="${dlUrl}" data-read-title="${escapeHtml(it.trName)}">Читать здесь</button>`;
+        actions += `<a class="btn-sec" href="${dlUrl}" target="_blank" rel="noopener">Скачать</a>`;
+      } else {
+        actions += `<a class="btn-doc" href="${escapeHtml(it.trLink)}" target="_blank" rel="noopener">Открыть перевод</a>`;
+      }
     }
     if (it.origLink) {
       const isYt = it.origLink.includes('youtube.com') || it.origLink.includes('youtu.be');
@@ -552,7 +662,39 @@ function renderList() {
   wrap.appendChild(frag);
 }
 
+function openReader(previewUrl, pdfUrl, title) {
+  $('readerTitle').textContent = title || 'Чтение материала';
+  $('readerFrame').src = previewUrl;
+  $('readerExt').href = previewUrl;
+  $('readerPdf').href = pdfUrl || previewUrl;
+  $('readerModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeReader() {
+  $('readerModal').classList.remove('open');
+  $('readerFrame').src = 'about:blank';
+  document.body.style.overflow = '';
+}
+
+$('readerClose').addEventListener('click', closeReader);
+$('readerModal').addEventListener('click', (e) => {
+  if (e.target === $('readerModal')) closeReader();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && $('readerModal').classList.contains('open')) closeReader();
+});
+
 $('cardsList').addEventListener('click', (e) => {
+  const readBtn = e.target.closest('[data-read-url]');
+  if (readBtn) {
+    openReader(
+      readBtn.getAttribute('data-read-url'),
+      readBtn.getAttribute('data-pdf-url'),
+      readBtn.getAttribute('data-read-title')
+    );
+    return;
+  }
   const btn = e.target.closest('[data-copy-id]');
   if (btn) copyAnchor(btn.getAttribute('data-copy-id'));
 });
