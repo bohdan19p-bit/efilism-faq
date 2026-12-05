@@ -609,16 +609,49 @@
       .road-acc-title { font-size: 15.5px; }
       .cta-btn { width: 100%; justify-content: center; }
     }
-
-    /* Mobile compact single-row header nav */
-    @media (max-width: 768px) {
-      .top-nav-inner, .nav-inner, header nav { flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-      .top-nav-inner::-webkit-scrollbar, .nav-inner::-webkit-scrollbar, header nav::-webkit-scrollbar { display: none; }
-      .top-links, .nav-links { flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px !important; }
-      .top-links::-webkit-scrollbar, .nav-links::-webkit-scrollbar { display: none; }
-      .top-links a, .nav-links a, .top-links button, .nav-links button { flex: 0 0 auto !important; white-space: nowrap !important; }
+  
+  /* Mobile compact 2-column nav grid (no sticky, no hidden horizontal scroll) */
+  @media (max-width: 768px) {
+    .topbar { position: static !important; }
+    .topbar-inner {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      flex-wrap: wrap !important;
+      overflow: visible !important;
+      padding: 10px 12px !important;
+      gap: 8px !important;
     }
-  </style>
+    .topbar .brand {
+      font-size: 14px !important;
+      padding: 2px 2px !important;
+    }
+    .topbar .nav-links {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 6px !important;
+      width: 100% !important;
+      overflow: visible !important;
+      flex-wrap: wrap !important;
+    }
+    .topbar .nav-links a,
+    .topbar .nav-links .theme-btn {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      text-align: center !important;
+      padding: 7px 8px !important;
+      font-size: 12.5px !important;
+      line-height: 1.25 !important;
+      background: rgba(255, 255, 255, 0.06) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      border-radius: 8px !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      margin: 0 !important;
+    }
+  }
+</style>
 </head>
 <body>
 
