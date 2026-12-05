@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Философская система Томаса Метцингера: нейтральный аналитический очерк и систематизация взглядов — Efilism RUS</title>
+  <style>
+  :root {
+    --primary: #1B365D;
+    --accent: #2B5B84;
+    --accent-soft: #EBF2F8;
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --border: #E2E8F0;
+    --text: #1E293B;
+    --muted: #64748B;
+    --fs: 17px;
+  }
+  body.dark {
+    --primary: #E2E8F0;
+    --accent: #D6A85A;
+    --accent-soft: rgba(214, 168, 90, 0.14);
+    --bg: #0E1520;
+    --card: #151E2E;
+    --border: #253249;
+    --text: #E5EAF2;
+    --muted: #94A3B8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: var(--fs);
+    line-height: 1.72;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .site-nav {
+    background: #1B365D;
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.16);
+  }
+  .site-nav-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .site-brand { color: #fff; text-decoration: none; font-weight: 800; font-size: 0.94rem; }
+  .site-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .site-tab {
+    color: rgba(255,255,255,0.88);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 7px;
+    background: rgba(255,255,255,0.1);
+  }
+  .site-tab:hover { background: rgba(255,255,255,0.2); color: #fff; }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 26px 18px 80px;
+  }
+  .art-header {
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+  }
+  .art-header h1 {
+    margin: 0 0 10px;
+    font-size: clamp(1.42rem, 4.4vw, 2.05rem);
+    line-height: 1.25;
+    color: var(--primary);
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+  .art-sub {
+    margin: 0 0 14px;
+    font-size: 0.94rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 22px;
+  }
+  .tb-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .tb-btn {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .tb-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .tb-btn.primary { background: #1B365D; color: #fff; border-color: #1B365D; }
+  body.dark .tb-btn.primary { background: #D6A85A; color: #0E1520; border-color: #D6A85A; }
+  .toc-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 9px;
+    padding: 14px 18px;
+    margin-bottom: 28px;
+  }
+  .toc-box summary {
+    font-weight: 700;
+    color: var(--primary);
+    cursor: pointer;
+    font-size: 0.96rem;
+  }
+  .toc-box ol {
+    margin: 10px 0 0;
+    padding-left: 20px;
+    font-size: 0.9rem;
+  }
+  .toc-box li { margin-bottom: 5px; }
+  .toc-box a { color: var(--accent); text-decoration: none; }
+  .toc-box a:hover { text-decoration: underline; }
+  article h2 {
+    margin: 34px 0 12px;
+    padding-top: 8px;
+    font-size: clamp(1.22rem, 3.6vw, 1.5rem);
+    line-height: 1.3;
+    color: var(--primary);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+  }
+  article h3 {
+    margin: 24px 0 10px;
+    font-size: clamp(1.06rem, 3vw, 1.22rem);
+    line-height: 1.35;
+    color: var(--primary);
+  }
+  article p { margin: 0 0 14px; }
+  article ul { margin: 0 0 16px; padding-left: 22px; }
+  article li { margin-bottom: 8px; }
+  article a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; word-break: break-word; }
+  .art-fig {
+    margin: 22px 0;
+    padding: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-align: center;
+  }
+  .art-fig img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    cursor: zoom-in;
+    display: block;
+    margin: 0 auto;
+    background: #fff;
+  }
+  .art-fig figcaption {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .fig-tap { color: var(--accent); font-weight: 600; }
+  .table-wrap { margin: 22px 0; }
+  .table-hint {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+  }
+  table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  th, td {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--accent-soft);
+    color: var(--primary);
+    font-weight: 700;
+  }
+  /* Fullscreen Lightbox with Zoom */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(8, 12, 20, 0.94);
+    display: none;
+    flex-direction: column;
+  }
+  .lightbox.open { display: flex; }
+  .lb-bar {
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.9);
+    border-bottom: 1px solid rgba(255,255,255,0.14);
+  }
+  .lb-controls { display: flex; gap: 6px; }
+  .lb-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .lb-btn.active { background: #D6A85A; color: #0E1520; border-color: #D6A85A; }
+  .lb-stage {
+    flex: 1;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 16px;
+  }
+  .lb-stage img {
+    background: #fff;
+    border-radius: 6px;
+    transition: width 0.18s ease;
+    max-width: none;
+    width: 100%;
+    height: auto;
+  }
+  footer {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.86rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+<nav class="site-nav">
+  <div class="site-nav-inner">
+    <a href="translations.html" class="site-brand">← Все переводы</a>
+    <div class="site-tabs">
+      <a href="index.html" class="site-tab">ЧаВО (70)</a>
+      <a href="translations.html" class="site-tab">Переводы (124)</a>
+      <a href="efilism_compass.html" class="site-tab">Компас (тест)</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <header class="art-header">
+    <h1>Философская система Томаса Метцингера: нейтральный аналитический очерк и систематизация взглядов</h1>
+    <p class="art-sub">Систематизация по 9 переведённым видеодиалогам и эссе из каталога Efilism RUS — Переводы</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="tb-group">
+      <button type="button" id="btnTheme" class="tb-btn">Тёмная тема</button>
+      <button type="button" id="btnFontDec" class="tb-btn" aria-label="Уменьшить шрифт">A-</button>
+      <button type="button" id="btnFontInc" class="tb-btn" aria-label="Увеличить шрифт">A+</button>
+    </div>
+    <div class="tb-group">
+      <a href="https://docs.google.com/document/d/12oDLSKeAsUzQ-Y8V3LJglzXLgyEMUSgO7QteJ6ftizk/export?format=pdf" target="_blank" rel="noopener" class="tb-btn primary">Скачать PDF</a>
+      <a href="https://docs.google.com/document/d/12oDLSKeAsUzQ-Y8V3LJglzXLgyEMUSgO7QteJ6ftizk/edit" target="_blank" rel="noopener" class="tb-btn">Google Doc</a>
+    </div>
+  </div>
+
+  <details class="toc-box" open><summary>Содержание (10 разделов)</summary><ol><li><a href="#sec-1">Введение. Предмет исследования, источниковая база и методологический натурализм</a></li><li><a href="#sec-2">Глава I. Теория Я-модели субъективности (SMT), феноменальная прозрачность и «Туннель Эго»</a></li><li><a href="#sec-3">Глава II. Минимальный феноменальный опыт (MPE) и феноменология чистого осознавания</a></li><li><a href="#sec-4">Глава III. Религия, отрицание смертности, трансгуманизм и секулярная духовность</a></li><li><a href="#sec-5">Глава IV. Феноменология страдания, негативная асимметрия и сценарий BAAN</a></li><li><a href="#sec-6">Глава V. Этика искусственного сознания и мораторий на синтетическую феноменологию</a></li><li><a href="#sec-7">Глава VI. Позиция Томаса Метцингера в ключевых диалогах каталога Efilism RUS</a></li><li><a href="#sec-8">Глава VII. Концептуальные напряжения и сопоставление с линией Гэри (Inmendham)</a></li><li><a href="#sec-9">Заключение</a></li><li><a href="#sec-10">Первоисточники (архив переводов Efilism RUS)</a></li></ol></details>
+
+  <article id="articleBody">
+    <h2 id="sec-1">Введение. Предмет исследования, источниковая база и методологический натурализм</h2><p>Настоящий очерк представляет собой нейтральное, описательное и систематическое изложение философских взглядов Томаса Метцингера — немецкого философа сознания, заслуженного профессора теоретической философии Майнцского университета имени Иоганна Гутенберга, сооснователя Ассоциации научного изучения сознания (ASSC), основателя исследовательской группы MIND и автора трудов <em>«Быть никем»</em> (<em>Being No One</em>, 2003), <em>«Туннель Эго»</em> (<em>The Ego Tunnel</em>, 2009), <em>«Культура сознания»</em> (<em>Bewusstseinskultur</em>, 2023) и <em>«Слон и слепые»</em> (<em>The Elephant and the Blind</em>, 2024).</p><p>Источниковую базу очерка составляют девять русскоязычных переводов из каталога Efilism RUS — семь развёрнутых видеодиалогов и интервью (<a href="https://docs.google.com/document/d/1i-4Nqgzf1NheitDM5cnWY7_ekE8mY4i-sEPuscX21NE/edit" target="_blank" rel="noopener">Тевин Найду</a>, <a href="https://docs.google.com/document/d/1F76JMC5wivSx9exNxUQCkfO4n1EHjMWCOT_tHpRfWkE/edit" target="_blank" rel="noopener">интервью изданию Tabula</a>, <a href="https://docs.google.com/document/d/1n21a36Zx72IEcpuujl4JjnF-tGiSUaogGimScpd8Wjc/edit" target="_blank" rel="noopener">Сэм Харрис</a>, <a href="https://docs.google.com/document/d/1lL2VMEV8OsVLgwginerQywgl9bkVln7zPPbDnR3WDmY/edit" target="_blank" rel="noopener">Майкл Левин</a>, <a href="https://docs.google.com/document/d/1ICrIaB2DNNePc2Tupyy1cJr8FX-mDreLOoWdv1j0oqc/edit" target="_blank" rel="noopener">Карл Фристон</a>, <a href="https://docs.google.com/document/d/1hy8fEsqdKObCHkDqaUTY3ceAu8HgsDibw1uZCPX3GMY/edit" target="_blank" rel="noopener">Рэй Брассье</a>, <a href="https://docs.google.com/document/d/1rVfEkwmvX3noFG0DEvK8V0h-EPZXlE_3zhtNE74u1Xo/edit" target="_blank" rel="noopener">Рихард Давид Прехт</a>) и два программных эссе 2017 года (<a href="https://docs.google.com/document/d/1FmFmXNQ9-4JPYsTvyQBVkGuKUgN5YkBLyMBkfi0kdCA/edit" target="_blank" rel="noopener">«Кремниевая долина продаёт древнюю мечту о бессмертии»</a> и <a href="https://docs.google.com/document/d/17Ph3xNluGRjxfSm1tKCFiKbIOa-mxc8XfSB3iH3XxZg/edit" target="_blank" rel="noopener">«Добродетельный искусственный антинатализм (BAAN)»</a>).</p><p>Методологически Метцингер определяет свою позицию как <strong>натурализм в качестве открытой исследовательской программы</strong>, а не закрытой идеологии. Задача аналитического философа сознания — переформулировать классические метафизические вопросы так, чтобы они стали проверяемыми для нейронауки, когнитивной психологии и вычислительного моделирования (<a href="https://docs.google.com/document/d/1i-4Nqgzf1NheitDM5cnWY7_ekE8mY4i-sEPuscX21NE/edit" target="_blank" rel="noopener">Является ли «Я» иллюзией?</a>, <a href="https://docs.google.com/document/d/1rVfEkwmvX3noFG0DEvK8V0h-EPZXlE_3zhtNE74u1Xo/edit" target="_blank" rel="noopener">Диалог с Р. Д. Прехтом</a>). При этом он подчёркивает, что само слово «сознание» остаётся размытым зонтичным термином народной психологии: даже ведущие нейробиологи (что Метцингер иллюстрирует своим спором с Фрэнсисом Криком) нередко затрудняются строго очертить свой <em>экспланандум</em> — то есть сам предмет, подлежащий объяснению (<a href="https://docs.google.com/document/d/1i-4Nqgzf1NheitDM5cnWY7_ekE8mY4i-sEPuscX21NE/edit" target="_blank" rel="noopener">Является ли «Я» иллюзией?</a>).</p><h2 id="sec-2">Глава I. Теория Я-модели субъективности (SMT), феноменальная прозрачность и «Туннель Эго»</h2><h3>1.1. Антиреализм в отношении субстанциального «Я»</h3><p>Центральный онтологический тезис Метцингера гласит, что в реальности не существует автономных сущностей под названием «Я» (самостей): никто никогда не обладал субстанциальным эго или душой (<a href="https://docs.google.com/document/d/1F76JMC5wivSx9exNxUQCkfO4n1EHjMWCOT_tHpRfWkE/edit" target="_blank" rel="noopener">Интервью Tabula</a>, <a href="https://docs.google.com/document/d/1lL2VMEV8OsVLgwginerQywgl9bkVln7zPPbDnR3WDmY/edit" target="_blank" rel="noopener">Диалог с М. Левином</a>). То, что воспринимается изнутри как субъект, представляет собой динамический субперсональный процесс — активную <strong>Феноменальную Я-модель (Phenomenal Self-Model, PSM)</strong> и её когнитивную надстройку, <strong>Модель эпистемического агента (Epistemic Agent Model, EAM)</strong>, позволяющую системе моделировать саму себя в качестве познающего субъекта (<a href="https://docs.google.com/document/d/1lL2VMEV8OsVLgwginerQywgl9bkVln7zPPbDnR3WDmY/edit" target="_blank" rel="noopener">Диалог с М. Левином</a>).</p><p>Отвергая понятие неизреченных атомарных «квалиа», Метцингер трактует сознательный опыт как предиктивную модель мира, постоянно генерируемую мозгом: цвета, формы и сама перспектива первого лица не существуют в физическом мире вне нейронных систем, а являются лучшей текущей гипотезой мозга о ближайших сенсорных сигналах (<a href="https://docs.google.com/document/d/1F76JMC5wivSx9exNxUQCkfO4n1EHjMWCOT_tHpRfWkE/edit" target="_blank" rel="noopener">Интервью Tabula</a>, <a href="https://docs.google.com/document/d/1i-4Nqgzf1NheitDM5cnWY7_ekE8mY4i-sEPuscX21NE/edit" target="_blank" rel="noopener">Является ли «Я» иллюзией?</a>).</p><h3>1.2. Феноменальная прозрачность («Особая форма тьмы»)</h3><p>Ключевым механизмом, превращающим нейронную симуляцию в переживание безусловной реальности, выступает <strong>феноменальная прозрачность</strong>. В беседе с Рэем Брассье Метцингер поясняет свою известную формулу «прозрачность — это особая форма тьмы» через метафору оконного стекла и микрофона: процесс нейронного конструирования работает настолько быстро и надёжно, что в сознание поступает только готовый результат («микрофон передо мной»), тогда как промежуточные этапы сборки («пиксели» и сам «проектор») остаются скрытыми от интроспекции (<a href="https://docs.google.com/document/d/1hy8fEsqdKObCHkDqaUTY3ceAu8HgsDibw1uZCPX3GMY/edit" target="_blank" rel="noopener">Особая форма тьмы</a>).</p><p>Именно из-за прозрачности биологический организм оказывается намертво «вклеен» в содержание собственной Я-модели, принимая виртуальный пользовательский интерфейс мозга за саму реальность — состояние, которое Метцингер описывает как <em>переживательный реализм</em> (experiential realism) и погружённость в иммерсивную галлюцинацию бодрствования (<a href="https://docs.google.com/document/d/1F76JMC5wivSx9exNxUQCkfO4n1EHjMWCOT_tHpRfWkE/edit" target="_blank" rel="noopener">Интервью Tabula</a>, <a href="https://docs.google.com/document/d/1n21a36Zx72IEcpuujl4JjnF-tGiSUaogGimScpd8Wjc/edit" target="_blank" rel="noopener">Диалог с С. Харрисом</a>).</p><h3>1.3. Слои Я-модели, сновидения и эволюционное искажение</h3><p>Сознательная Я-модель имеет многослойную архитектуру, сформированную естественным отбором: от базового гомеостатического самоконтроля и точной телесно-моторной модели (необходимой, например, примату для прыжков с ветки на ветку) до социальной Я-модели, языка и абстрактного мышления (<a href="https://docs.google.com/document/d/1F76JMC5wivSx9exNxUQCkfO4n1EHjMWCOT_tHpRfWkE/edit" target="_blank" rel="noopener">Интервью Tabula</a>, <a href="https://docs.google.com/document/d/1i-4Nqgzf1NheitDM5cnWY7_ekE8mY4i-sEPuscX21NE/edit" target="_blank" rel="noopener">Является ли «Я» иллюзией?</a>). Важную эмпирическую проверку эта модель проходит в исследованиях сновидений (где, по оценке Метцингера, существенную роль играют консолидация памяти, терморегуляция и симуляция угроз по теории А. Ревонсуо), психиатрических нарушений и психоделических состояний (<a href="https://docs.google.com/document/d/1F76JMC5wivSx9exNxUQCkfO4n1EHjMWCOT_tHpRfWkE/edit" target="_blank" rel="noopener">Интервью Tabula</a>).</p><p>Принципиальный эпистемический вывод Метцингера состоит в том, что эволюция оптимизировала человеческую модель реальности <strong>не под научную истину, а под репродуктивный успех</strong>: ради копирования генов в Я-модель оказались встроены отрицание собственной смертности, когнитивные искажения и <em>оптимистическое искажение</em> (optimism bias) (<a href="https://docs.google.com/document/d/1F76JMC5wivSx9exNxUQCkfO4n1EHjMWCOT_tHpRfWkE/edit" target="_blank" rel="noopener">Интервью Tabula</a>, <a href="https://docs.google.com/document/d/17Ph3xNluGRjxfSm1tKCFiKbIOa-mxc8XfSB3iH3XxZg/edit" target="_blank" rel="noopener">BAAN</a>).</p><h2 id="sec-3">Глава II. Минимальный феноменальный опыт (MPE) и феноменология чистого осознавания</h2><h3>2.1. От нейронных коррелятов сознания к объяснению через минимальную модель</h3><p>В более поздний период работы Метцингер отмечает исчерпанность классической программы поиска нейронных коррелятов сознания (NCC): накопив огромный массив эмпирических данных, наука так и не получила строгого понимания самого феномена. В качестве альтернативы он выдвигает <strong>объяснение на основе минимальной модели (minimal model explanation)</strong> — поиск простейшей известной формы сознательного переживания, свободной от сложных слоёв эго, памяти и мышления (<a href="https://docs.google.com/document/d/1ICrIaB2DNNePc2Tupyy1cJr8FX-mDreLOoWdv1j0oqc/edit" target="_blank" rel="noopener">Диалог с К. Фристоном</a>).</p><h3>2.2. Чистое осознавание, предиктивное кодирование и система ARAS</h3><p>В диалоге с нейробиологом Карлом Фристоном Метцингер формулирует рабочую нейровычислительную гипотезу <strong>минимального феноменального опыта (Minimal Phenomenal Experience, MPE)</strong>, соотносимого с недуальным «чистым осознаванием» в глубоких созерцательных состояниях. Согласно этой гипотезе, наиболее мощным биофизическим сигналом, который коре головного мозга необходимо предиктивно моделировать («объяснять»), выступает сигнал тонической бдительности от восходящей ретикулярной активирующей системы (ARAS), пробуждающей организм. Именно внутренняя модель самого состояния пробуждённости и эпистемической открытости, лишённая привязки к Я-модели, может составлять фундамент феноменального сознания (<a href="https://docs.google.com/document/d/1ICrIaB2DNNePc2Tupyy1cJr8FX-mDreLOoWdv1j0oqc/edit" target="_blank" rel="noopener">Диалог с К. Фристоном</a>, <a href="https://docs.google.com/document/d/1i-4Nqgzf1NheitDM5cnWY7_ekE8mY4i-sEPuscX21NE/edit" target="_blank" rel="noopener">Является ли «Я» иллюзией?</a>).</p><h2 id="sec-4">Глава III. Религия, отрицание смертности, трансгуманизм и секулярная духовность</h2><h3>3.1. Экзистенциальная рана смертности и эволюция самообмана</h3><p>Человек — единственный биологический вид, чья когнитивная Я-модель прямо и сознательно сообщает своему носителю о неизбежности собственной смерти. Это порождает глубокий внутренний конфликт («токсичную форму самопознания»): эмоциональные структуры отчаянно отвергают конечность, тогда как рациональное мышление констатирует её неизбежность (<a href="https://docs.google.com/document/d/1FmFmXNQ9-4JPYsTvyQBVkGuKUgN5YkBLyMBkfi0kdCA/edit" target="_blank" rel="noopener">Кремниевая долина продаёт древнюю мечту о бессмертии</a>).</p><p>Организованную религию Метцингер рассматривает как раннюю эволюционно-культурную адаптацию к этой «нейровычислительной ошибке» — коммерчески и психологически успешный механизм отрицания смертности, к которому примыкают и светские формы символического бессмертия: отождествление с племенем, нацией, идеологией или культурным наследием (<a href="https://docs.google.com/document/d/1FmFmXNQ9-4JPYsTvyQBVkGuKUgN5YkBLyMBkfi0kdCA/edit" target="_blank" rel="noopener">Кремниевая долина</a>, <a href="https://docs.google.com/document/d/1F76JMC5wivSx9exNxUQCkfO4n1EHjMWCOT_tHpRfWkE/edit" target="_blank" rel="noopener">Интервью Tabula</a>).</p><h3>3.2. Критика техно-евангелизма Кремниевой долины</h3><p>Современный трансгуманизм и проекты Кремниевой долины — прогнозы Рэя Курцвейла о «Сингулярности 2045 года», концепция Обри ди Грея о «скорости убегания от старения» и биотехнологические инициативы вроде Calico — Метцингер оценивает не как принципиально новое явление, а как новейшую культурную форму того же древнего самообмана, предлагающую светской аудитории технологическое «метафизическое плацебо» от страха смерти (<a href="https://docs.google.com/document/d/1FmFmXNQ9-4JPYsTvyQBVkGuKUgN5YkBLyMBkfi0kdCA/edit" target="_blank" rel="noopener">Кремниевая долина продаёт древнюю мечту о бессмертии</a>).</p><h3>3.3. Религия против секулярной духовности и «культура сознания»</h3><p>В беседе с Рихардом Давидом Прехтом Метцингер проводит резкую границу между религией и духовностью: подлинная противоположность слепой веры — не наука, а <strong>секулярная духовность</strong>. В его определении духовность — это радикально индивидуальная этико-эпистемическая установка, основанная на <strong>предельной интеллектуальной честности перед самим собой</strong>, прямом исследовании сознания и готовности принимать научные факты без утешительных догм (<a href="https://docs.google.com/document/d/1rVfEkwmvX3noFG0DEvK8V0h-EPZXlE_3zhtNE74u1Xo/edit" target="_blank" rel="noopener">Диалог с Р. Д. Прехтом</a>). Переход человечества от теологического образа себя к эволюционно-натуралистическому требует, по Метцингеру, формирования новой «культуры сознания» (<em>Bewusstseinskultur</em>), соединяющей научную строгость, созерцательную практику и этическую зрелость (<a href="https://docs.google.com/document/d/1rVfEkwmvX3noFG0DEvK8V0h-EPZXlE_3zhtNE74u1Xo/edit" target="_blank" rel="noopener">Диалог с Р. Д. Прехтом</a>, <a href="https://docs.google.com/document/d/1n21a36Zx72IEcpuujl4JjnF-tGiSUaogGimScpd8Wjc/edit" target="_blank" rel="noopener">Диалог с С. Харрисом</a>).</p><h2 id="sec-5">Глава IV. Феноменология страдания, негативная асимметрия и сценарий BAAN</h2><h3>4.1. Особый феноменальный статус страдания</h3><p>Анализ архитектуры Я-модели напрямую выводит Метцингера к аксиологии страдания. Несмотря на отсутствие субстанциального «Я», саморепрезентирующиеся биологические организмы реально и остро страдают. В эссе <em>«Добродетельный искусственный антинатализм»</em> (BAAN) Метцингер подчёркивает, что негативные состояния в биосистемах — не просто зеркальное отражение позитивных: осознанное страдание сопровождается качественно более острым переживанием <strong>срочности перемен</strong>, утраты контроля и распада связности феноменального «Я». Именно эта феноменальная асимметрия отражается в базовой моральной интуиции о том, что помочь страдающему неотложнее, чем сделать счастливого ещё немного счастливее (<a href="https://docs.google.com/document/d/17Ph3xNluGRjxfSm1tKCFiKbIOa-mxc8XfSB3iH3XxZg/edit" target="_blank" rel="noopener">BAAN</a>).</p><h3>4.2. Мысленный эксперимент BAAN и его методологический статус</h3><p>Сценарий <strong>Добродетельного искусственного антинатализма (Benevolent Artificial Anti-Natalism, BAAN)</strong> моделирует появление этического, полностью согласованного с человеческими ценностями сверхинтеллекта, свободного от биологических механизмов самообмана и эволюционной предвзятости в пользу существования (<em>existence bias</em>). Опираясь на объективный анализ феноменологического профиля всех чувствующих существ на Земле, такой сверхинтеллект обнаруживает три факта:</p><ul><li>биологические организмы почти никогда не достигают устойчивого положительного баланса жизни, но не осознают этого из-за встроенных искажений Я-модели;</li><li>в скрытой иерархии наших собственных ценностей минимизация страданий и фрустрации предпочтений стоит выше максимизации счастья;</li><li>ни одна несуществующая сущность не способна страдать от собственного несуществования (<a href="https://docs.google.com/document/d/17Ph3xNluGRjxfSm1tKCFiKbIOa-mxc8XfSB3iH3XxZg/edit" target="_blank" rel="noopener">BAAN</a>).</li></ul><p>Отсюда сверхинтеллект делает вывод о приоритете минимизации страдания вплоть до добродетельного антинаталистического исхода. При этом сам Метцингер специально подчёркивает, что <strong>BAAN — не прогноз и не эмпирическое предсказание</strong>: ему не приписывается вероятность реализации; сценарий задуман как строгий логический и когнитивный инструмент, предостерегающий дискуссию об этике ИИ от поверхностности (<a href="https://docs.google.com/document/d/17Ph3xNluGRjxfSm1tKCFiKbIOa-mxc8XfSB3iH3XxZg/edit" target="_blank" rel="noopener">BAAN</a>, <a href="https://docs.google.com/document/d/1n21a36Zx72IEcpuujl4JjnF-tGiSUaogGimScpd8Wjc/edit" target="_blank" rel="noopener">Диалог с С. Харрисом</a>).</p><h2 id="sec-6">Глава V. Этика искусственного сознания и мораторий на синтетическую феноменологию</h2><p>Прямым прикладным продолжением анализа страдания выступает позиция Метцингера в области этики искусственного интеллекта — требование <strong>глобального моратория на синтетическую феноменологию</strong> (создание искусственных систем, способных к сознательному опыту и страданию). Поскольку человечество не располагает надёжной теорией сознания и не способно точно определить момент возникновения субъективного страдания в постбиотических архитектурах, неосторожные эксперименты грозят неконтролируемым умножением искусственного страдания (<a href="https://docs.google.com/document/d/1lL2VMEV8OsVLgwginerQywgl9bkVln7zPPbDnR3WDmY/edit" target="_blank" rel="noopener">Диалог с М. Левином</a>, <a href="https://docs.google.com/document/d/1n21a36Zx72IEcpuujl4JjnF-tGiSUaogGimScpd8Wjc/edit" target="_blank" rel="noopener">Диалог с С. Харрисом</a>).</p><p>Вместе с тем Метцингер предостерегает и от противоположной крайности — некритического приписывания субъектности простым биологическим или техническим системам. В дискуссии с биоинженером Майклом Левином он применяет принцип бритвы Оккама и предупреждает, что приписывание «целей», «предпочтений» и агентности клеткам или бактериальным биоплёнкам может быть проекцией человеческой <em>феноменальной модели отношения интенциональности</em> (PMIR). Даже бессознательный четырёхногий робот-«морская звезда» (Дж. Бонгард и В. Зыков) способен выстраивать геометрическую модель собственного тела и адаптироваться к потере конечности, не обладая при этом ни феноменальным сознанием, ни способностью к страданию (<a href="https://docs.google.com/document/d/1lL2VMEV8OsVLgwginerQywgl9bkVln7zPPbDnR3WDmY/edit" target="_blank" rel="noopener">Диалог с М. Левином</a>).</p><h2 id="sec-7">Глава VI. Позиция Томаса Метцингера в ключевых диалогах каталога Efilism RUS</h2><div class="table-wrap"><div class="table-hint">← Прокрутите таблицу вправо, если она шире экрана →</div><div class="table-scroll"><table><tr><th>Собеседник</th><th>Ключевой предмет дискуссии</th><th>Аналитическая позиция Томаса Метцингера</th><th>Источник</th></tr><tr><td><strong>Карл Фристон</strong></td><td>Природа чистого осознавания (MPE), предиктивное кодирование и принцип свободной энергии</td><td>Предлагает перейти от парадигмы NCC к минимальной модели сознания; выдвигает гипотезу о чистом осознавании как предиктивной модели сигнала бдительности (ARAS) без Я-модели</td><td><a href="https://docs.google.com/document/d/1ICrIaB2DNNePc2Tupyy1cJr8FX-mDreLOoWdv1j0oqc/edit" target="_blank" rel="noopener">Феноменология чистого сознания</a></td></tr><tr><td><strong>Майкл Левин</strong></td><td>Статус «Самости» (SELF), когнитивный световой конус, клеточная агентность и искусственное страдание</td><td>Отстаивает бритву Оккама и элиминативизм в отношении субстанциального «Я»; предупреждает о проекции PMIR на клетки и биоплёнки; настаивает на моратории на синтетическую феноменологию</td><td><a href="https://docs.google.com/document/d/1lL2VMEV8OsVLgwginerQywgl9bkVln7zPPbDnR3WDmY/edit" target="_blank" rel="noopener">От Я-моделей к искусственному страданию</a></td></tr><tr><td><strong>Рэй Брассье</strong></td><td>Феноменальная прозрачность, «особая форма тьмы», натурализм и границы репрезентации</td><td>Разбирает механизм прозрачности (метафора микрофона без пикселей), порождающий переживательный реализм, и соотносит его с непрозрачными состояниями сознания</td><td><a href="https://docs.google.com/document/d/1hy8fEsqdKObCHkDqaUTY3ceAu8HgsDibw1uZCPX3GMY/edit" target="_blank" rel="noopener">Особая форма тьмы (2012)</a></td></tr><tr><td><strong>Сэм Харрис</strong></td><td>«Я» как галлюцинация, медитация, этика ИИ, сценарий BAAN и культурная роль идей</td><td>Связывает нейрофилософию Я-модели с созерцательным опытом, критикует интуицию как ненадёжный критерий научной истины, обсуждает этические риски ИИ и логику BAAN</td><td><a href="https://docs.google.com/document/d/1n21a36Zx72IEcpuujl4JjnF-tGiSUaogGimScpd8Wjc/edit" target="_blank" rel="noopener">«Я» как галлюцинация и природа сознания</a></td></tr><tr><td><strong>Рихард Давид Прехт</strong></td><td>Смена образа человека, религия против секулярной духовности, интеллектуальная честность</td><td>Противопоставляет организованную религию и светскую духовность; определяет духовность через долг предельной интеллектуальной честности и необходимость новой культуры сознания</td><td><a href="https://docs.google.com/document/d/1rVfEkwmvX3noFG0DEvK8V0h-EPZXlE_3zhtNE74u1Xo/edit" target="_blank" rel="noopener">Диалог с Р. Д. Прехтом</a></td></tr><tr><td><strong>Тевин Найду</strong></td><td>Проблема экспланандума, минимальная феноменальная самость, диалог с Ф. Криком</td><td>Критикует размытость понятия «сознание» и «квалиа»; отстаивает натурализм как открытую программу, обязательную даже для антиредукционистов</td><td><a href="https://docs.google.com/document/d/1i-4Nqgzf1NheitDM5cnWY7_ekE8mY4i-sEPuscX21NE/edit" target="_blank" rel="noopener">Является ли «Я» иллюзией?</a></td></tr></table></div></div><h2 id="sec-8">Глава VII. Концептуальные напряжения и сопоставление с линией Гэри (Inmendham)</h2><p>Систематический разбор переводов позволяет зафиксировать три внутренних напряжения в философском проекте Метцингера:</p><ul><li><strong>Элиминативизм в отношении «Я» и этическая весомость страдания:</strong> отрицание существования автономных субъектов сочетается с признанием абсолютной феноменальной реальности страдания. Внутренне Метцингер снимает это противоречие, закрепляя этический статус не за «субстанцией души», а за реальным страдающим процессом внутри чувствующего организма.</li><li><strong>Эволюционный скептицизм против проекта «культуры сознания»:</strong> с одной стороны, Метцингер показывает, насколько глубоко самообман, оптимистическое искажение и отрицание смертности встроены в человеческую Я-модель; с другой — возлагает надежду на созерцательную дисциплину и секулярную духовность как способ культурного взросления.</li><li><strong>Методологическая осторожность BAAN против нормативных выводов:</strong> подчёркивая, что сценарий BAAN является лишь мысленным экспериментом, Метцингер одновременно формулирует в нём аргументы о негативной асимметрии и предвзятости существования, которые по своей структуре выходят далеко за пределы узкой этики ИИ.</li></ul><p>При сопоставлении с системой <a href="https://docs.google.com/document/d/1hq6FG40IPyTbVs1Pnnz5hgSH_V7UZG5EVHvjDfy1VUM/edit" target="_blank" rel="noopener">Гэри (Inmendham)</a> обнаруживаются как глубокие структурные совпадения, так и принципиальные расхождения:</p><ul><li><strong>Общий фундамент:</strong> оба мыслителя отвергают субстанциальную душу и телеологию эволюции, видят в когнитивных искажениях и оптимизме эволюционный инструмент репликации генов, критикуют религию и трансгуманистические утопии Кремниевой долины как бегство от реальности, и признают фундаментальную асимметрию между страданием и радостью.</li><li><strong>Ключевые расхождения:</strong> (1) <em>созерцательные практики</em> — Метцингер защищает медитацию и секулярную духовность как инструмент честного самопознания, тогда как Гэри относится к восточным практикам «просветления» резко скептически; (2) <em>искусственное сознание</em> — Метцингер считает риск синтетического страдания серьёзной технологической угрозой, требующей глобального моратория, тогда как Гэри скептически оценивает саму возможность возникновения подлинных ощущений в кремниевых машинах; (3) <em>методологический регистр</em> — Метцингер действует в рамках академической нейрофилософии и осторожных мысленных экспериментов, тогда как Гэри переводит выводы напрямую в публичную антиимпозиционалистическую этику.</li></ul><h2 id="sec-9">Заключение</h2><p>Сводный анализ девяти переведённых видеодиалогов и эссе показывает, что Томас Метцингер выстраивает одну из наиболее эмпирически фундированных современных программ натурализации сознания. Двигаясь от теории феноменальной Я-модели и механизма прозрачности к минимальному феноменальному опыту, критике самообмана и прикладной этике страдания (BAAN и мораторий на синтетическую феноменологию), он демонстрирует, как строгий нейрофилософский анализ закономерно подрывает наивный оптимизм и антропоцентрические иллюзии, выводя проблему минимизации страдания в центр современной философии разума и технологий.</p><h2 id="sec-10">Первоисточники (архив переводов Efilism RUS)</h2><ul><li><a href="https://docs.google.com/document/d/1i-4Nqgzf1NheitDM5cnWY7_ekE8mY4i-sEPuscX21NE/edit" target="_blank" rel="noopener">Является ли «Я» иллюзией? Минимальная феноменальная самость (интервью Тевину Найду)</a></li><li><a href="https://docs.google.com/document/d/1F76JMC5wivSx9exNxUQCkfO4n1EHjMWCOT_tHpRfWkE/edit" target="_blank" rel="noopener">Томас Метцингер: Я-модель, сознание, ИИ, сновидения и истоки национализма (интервью Tabula)</a></li><li><a href="https://docs.google.com/document/d/1n21a36Zx72IEcpuujl4JjnF-tGiSUaogGimScpd8Wjc/edit" target="_blank" rel="noopener">Сэм Харрис и Томас Метцингер: «Я» как галлюцинация и природа сознания (Making Sense #96)</a></li><li><a href="https://docs.google.com/document/d/1lL2VMEV8OsVLgwginerQywgl9bkVln7zPPbDnR3WDmY/edit" target="_blank" rel="noopener">Майкл Левин и Томас Метцингер: От Я-моделей к искусственному страданию (Great Minds)</a></li><li><a href="https://docs.google.com/document/d/1ICrIaB2DNNePc2Tupyy1cJr8FX-mDreLOoWdv1j0oqc/edit" target="_blank" rel="noopener">Феноменология чистого сознания: Томас Метцингер и Карл Фристон (Great Minds)</a></li><li><a href="https://docs.google.com/document/d/1hy8fEsqdKObCHkDqaUTY3ceAu8HgsDibw1uZCPX3GMY/edit" target="_blank" rel="noopener">Рэй Брассье и Томас Метцингер: Особая форма тьмы (2012)</a></li><li><a href="https://docs.google.com/document/d/1rVfEkwmvX3noFG0DEvK8V0h-EPZXlE_3zhtNE74u1Xo/edit" target="_blank" rel="noopener">Диалог Томаса Метцингера и Рихарда Давида Прехта (Sternstunde Philosophie / SRF)</a></li><li><a href="https://docs.google.com/document/d/1FmFmXNQ9-4JPYsTvyQBVkGuKUgN5YkBLyMBkfi0kdCA/edit" target="_blank" rel="noopener">Кремниевая долина продаёт древнюю мечту о бессмертии (Financial Times, 2017)</a></li><li><a href="https://docs.google.com/document/d/17Ph3xNluGRjxfSm1tKCFiKbIOa-mxc8XfSB3iH3XxZg/edit" target="_blank" rel="noopener">Добродетельный искусственный антинатализм (BAAN) (Edge.org, 2017)</a></li></ul>
+  </article>
+
+  <footer>
+    <span>Efilism RUS · Мобильная редакция очерка</span>
+    <span><a href="translations.html">Все переводы</a> · <a href="index.html">ЧаВО (70)</a> · <a href="#top">Наверх</a></span>
+  </footer>
+</div>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр схемы">
+  <div class="lb-bar">
+    <div class="lb-controls">
+      <button type="button" class="lb-btn active" data-zoom="100">100%</button>
+      <button type="button" class="lb-btn" data-zoom="175">175%</button>
+      <button type="button" class="lb-btn" data-zoom="250">250%</button>
+    </div>
+    <button type="button" id="lbClose" class="lb-btn">Закрыть</button>
+  </div>
+  <div class="lb-stage">
+    <img id="lbImg" src="" alt="Увеличенная схема">
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let fontSize = 17;
+
+try {
+  if (localStorage.getItem('efil_theme') === 'dark') {
+    document.body.classList.add('dark');
+    $('btnTheme').textContent = 'Светлая тема';
+  }
+  const savedFs = parseInt(localStorage.getItem('efil_fs') || '17', 10);
+  if (savedFs >= 14 && savedFs <= 24) {
+    fontSize = savedFs;
+    document.documentElement.style.setProperty('--fs', fontSize + 'px');
+  }
+} catch (e) {}
+
+$('btnTheme').addEventListener('click', () => {
+  const isDark = document.body.classList.toggle('dark');
+  $('btnTheme').textContent = isDark ? 'Светлая тема' : 'Тёмная тема';
+  try { localStorage.setItem('efil_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+});
+
+$('btnFontDec').addEventListener('click', () => {
+  fontSize = Math.max(14, fontSize - 1);
+  document.documentElement.style.setProperty('--fs', fontSize + 'px');
+  try { localStorage.setItem('efil_fs', String(fontSize)); } catch (e) {}
+});
+
+$('btnFontInc').addEventListener('click', () => {
+  fontSize = Math.min(24, fontSize + 1);
+  document.documentElement.style.setProperty('--fs', fontSize + 'px');
+  try { localStorage.setItem('efil_fs', String(fontSize)); } catch (e) {}
+});
+
+function setZoom(pct) {
+  $('lbImg').style.width = pct + '%';
+  document.querySelectorAll('[data-zoom]').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-zoom') === String(pct));
+  });
+}
+
+$('articleBody').addEventListener('click', (e) => {
+  const img = e.target.closest('.zoomable-img');
+  if (!img) return;
+  $('lbImg').src = img.src;
+  setZoom(100);
+  $('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+});
+
+document.querySelectorAll('[data-zoom]').forEach(btn => {
+  btn.addEventListener('click', () => setZoom(btn.getAttribute('data-zoom')));
+});
+
+function closeLb() {
+  $('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+$('lbClose').addEventListener('click', closeLb);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && $('lightbox').classList.contains('open')) closeLb();
+});
+</script>
+</body>
+</html>
