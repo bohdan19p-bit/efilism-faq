@@ -442,7 +442,16 @@
       .container { padding: 24px 14px 44px; }
       .card, .stage-card { padding: 16px 16px; }
     }
-  </style>
+  
+  /* Mobile compact single-row header nav */
+  @media (max-width: 768px) {
+    .top-nav-inner, .nav-inner, header nav { flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .top-nav-inner::-webkit-scrollbar, .nav-inner::-webkit-scrollbar, header nav::-webkit-scrollbar { display: none; }
+    .top-links, .nav-links { flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px !important; }
+    .top-links::-webkit-scrollbar, .nav-links::-webkit-scrollbar { display: none; }
+    .top-links a, .nav-links a, .top-links button, .nav-links button { flex: 0 0 auto !important; white-space: nowrap !important; }
+  }
+</style>
 </head>
 <body>
 
@@ -755,10 +764,10 @@
         </div>
         <div class="mini-card">
           <h3>4. Медицина, паллиатив и границы технологий</h3>
-          <p>Лечение, обезболивание, протезирование, паллиативная помощь и законное право взрослого человека на достойный уход заслуживают полной поддержки, поскольку снижают страдания существующих. При этом мы отвергаем бессмертие как самоцель, проекты космического расселения жизни и создание искусственной сентиентности (принцип BAAN).</p>
+          <p>Лечение, обезболивание, протезирование, паллиативная помощь и законное право взрослого человека на достойный уход заслуживают полной поддержки, поскольку снижают страдания существующих. При этом мы отвергаем бессмертие как самоцель, проекты космического расселения жизни и создание искусственной сентиентности (принцип благожелательного искусственного антинатализма).</p>
         </div>
         <div class="mini-card">
-          <h3>5. Сокращение отходов (zero waste) и помощь живущим</h3>
+          <h3>5. Сокращение отходов и помощь живущим</h3>
           <p>Эфилизм не обожествляет биосферу как самоцель, но переработка отходов, сокращение избыточного потребления и отказ от токсичного мусора напрямую снижают болезни и мучения уже живущих людей и животных. Сюда же относятся донорство крови, волонтёрство и реальная взаимопомощь без выгорания.</p>
         </div>
         <div class="mini-card">

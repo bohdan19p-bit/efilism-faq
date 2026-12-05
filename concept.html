@@ -252,6 +252,15 @@
     h1 { font-size: 1.55rem; }
     .step-card { flex-direction: column; gap: 10px; }
   }
+
+  /* Mobile compact single-row nav */
+  @media (max-width: 768px) {
+    .site-nav-inner { padding: 8px 12px !important; gap: 8px !important; flex-wrap: nowrap !important; }
+    .site-brand { font-size: 0.86rem !important; white-space: nowrap; flex-shrink: 0; }
+    .site-tabs { flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 5px !important; padding-bottom: 1px; }
+    .site-tabs::-webkit-scrollbar { display: none; }
+    .site-tab { flex: 0 0 auto !important; white-space: nowrap !important; padding: 5px 10px !important; font-size: 0.84rem !important; }
+  }
 </style>
 </head>
 <body>

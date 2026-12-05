@@ -748,7 +748,16 @@
       justify-content: space-between;
       gap: 10px;
     }
-  </style>
+  
+  /* Mobile compact single-row header nav */
+  @media (max-width: 768px) {
+    .top-nav-inner, .nav-inner, header nav { flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .top-nav-inner::-webkit-scrollbar, .nav-inner::-webkit-scrollbar, header nav::-webkit-scrollbar { display: none; }
+    .top-links, .nav-links { flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px !important; }
+    .top-links::-webkit-scrollbar, .nav-links::-webkit-scrollbar { display: none; }
+    .top-links a, .nav-links a, .top-links button, .nav-links button { flex: 0 0 auto !important; white-space: nowrap !important; }
+  }
+</style>
 </head>
 <body>
   <header class="topbar">

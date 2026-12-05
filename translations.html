@@ -460,7 +460,19 @@
     .reader-shell { border-radius: 0; }
   }
 
-  </style>
+  
+  /* Mobile compact single-row nav */
+  @media (max-width: 768px) {
+    .site-nav-inner { padding: 8px 12px !important; gap: 8px !important; flex-wrap: nowrap !important; }
+    .site-brand { font-size: 0.86rem !important; white-space: nowrap; flex-shrink: 0; }
+    .site-tabs { flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 5px !important; padding-bottom: 1px; }
+    .site-tabs::-webkit-scrollbar { display: none; }
+    .site-tab { flex: 0 0 auto !important; white-space: nowrap !important; padding: 5px 10px !important; font-size: 0.84rem !important; }
+  }
+
+  /* Non-sticky search bar to prevent mobile overlap */
+  .search-bar-wrap { position: static !important; top: auto !important; background: transparent !important; backdrop-filter: none !important; padding: 4px 0 12px !important; }
+</style>
 </head>
 <body>
 <div class="site-nav"><div class="site-nav-inner"><a href="start.html" class="site-brand">Efilism RUS · 2026</a><div class="site-tabs"><a href="start.html" class="site-tab">Старт</a><a href="concept.html" class="site-tab">Концепт</a><a href="index.html" class="site-tab">ЧаВО (70)</a><a href="glossary.html" class="site-tab">Глоссарий (50)</a><a href="wiki.html" class="site-tab">Вики</a><a href="book.html" class="site-tab">Книга</a><a href="roadmap.html" class="site-tab">Дорожная карта</a><a href="translations.html" class="site-tab active">Переводы (126)</a><a href="efilism_compass.html" class="site-tab">Компас (тест)</a><a href="https://bohdan19p-bit.github.io/efilism-atlas/" class="site-tab" target="_blank" rel="noopener">Атлас v3.8</a></div></div></div>
