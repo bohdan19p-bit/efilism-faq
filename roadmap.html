@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Дорожная карта и стратегия эфилизма · Efilism RUS</title>
-  <meta name="description" content="Открытая дорожная карта, принципы законности и ненасилия, пять этапов, прагматические социальные меры и ответы на вопросы о стратегии Efilism RUS.">
+  <meta name="description" content="Открытая дорожная карта, принципы законности и ненасилия, практические шаги на каждый день, пять этапов и ответы на вопросы о стратегии Efilism RUS.">
   <style>
     :root {
       --bg: #f6f8fb;
@@ -113,7 +113,7 @@
     .hero-wrap {
       background: radial-gradient(circle at 20% 0%, rgba(214, 40, 40, 0.18), transparent 48%), var(--hero-bg);
       color: var(--hero-text);
-      padding: 44px 16px 40px;
+      padding: 40px 16px 36px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
     .hero-inner {
@@ -135,14 +135,14 @@
     }
     .hero-inner h1 {
       margin: 0 0 14px;
-      font-size: clamp(26px, 4.4vw, 40px);
+      font-size: clamp(25px, 4.2vw, 38px);
       line-height: 1.18;
       letter-spacing: -0.02em;
       color: #ffffff;
     }
     .hero-lead {
-      margin: 0 0 22px;
-      font-size: 16.5px;
+      margin: 0 0 20px;
+      font-size: 16px;
       color: var(--hero-muted);
       max-width: 760px;
     }
@@ -150,13 +150,13 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
     .pill-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 13px;
+      padding: 8px 14px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
@@ -169,6 +169,14 @@
       border-color: var(--accent);
       color: #ffffff;
       text-decoration: none;
+    }
+    .pill-link.pill-accent {
+      background: rgba(214, 40, 40, 0.22);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #ffffff;
+    }
+    .pill-link.pill-accent:hover {
+      background: rgba(214, 40, 40, 0.34);
     }
     .hero-questions {
       display: grid;
@@ -200,7 +208,7 @@
       padding: 32px 16px 56px;
     }
     .section {
-      margin-bottom: 42px;
+      margin-bottom: 44px;
       scroll-margin-top: 76px;
     }
     .section-head {
@@ -255,6 +263,53 @@
       background: var(--surface-soft);
       color: var(--primary);
       border: 1px solid var(--border);
+    }
+
+    /* TOP-50 CTA Banner */
+    .top50-cta {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .top50-cta-text {
+      flex: 1 1 320px;
+    }
+    .top50-cta-text h3 {
+      margin: 0 0 4px;
+      font-size: 16.5px;
+      color: var(--text);
+    }
+    .top50-cta-text p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #ffffff !important;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: opacity 0.15s, transform 0.15s;
+    }
+    .cta-btn:hover {
+      opacity: 0.92;
+      text-decoration: none;
+      transform: translateY(-1px);
     }
 
     /* Stage Filter Bar */
@@ -345,12 +400,12 @@
     /* Grids */
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 14px;
     }
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 14px;
     }
     .mini-card {
@@ -371,6 +426,114 @@
       font-size: 14.5px;
       color: var(--muted);
     }
+    .mini-card.span-full {
+      grid-column: 1 / -1;
+      border-left: 3px solid var(--primary);
+    }
+
+    /* Accordions (lightweight mobile-friendly Q&A / objections) */
+    .acc-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+    .acc-toggle-all {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .acc-toggle-all:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .acc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .road-acc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      scroll-margin-top: 76px;
+      transition: border-color 0.15s;
+    }
+    .road-acc[open] {
+      border-color: var(--primary);
+    }
+    .road-acc > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      user-select: none;
+    }
+    .road-acc > summary::-webkit-details-marker { display: none; }
+    .road-acc-head {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .road-acc-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+    .road-acc-title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .road-acc-icon {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      transition: transform 0.2s ease, background 0.15s;
+    }
+    .road-acc[open] .road-acc-icon {
+      transform: rotate(180deg);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+    .road-acc-body {
+      padding: 0 20px 20px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+    .road-acc-lead {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .road-acc-body .mini-card {
+      background: var(--surface-soft);
+      box-shadow: none;
+      padding: 15px 16px;
+    }
 
     /* Quote Callout */
     .quote-banner {
@@ -379,8 +542,8 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
       border-radius: var(--radius);
-      padding: 18px 20px;
-      font-size: 15.5px;
+      padding: 16px 20px;
+      font-size: 15px;
       font-weight: 500;
       color: var(--text);
     }
@@ -388,9 +551,9 @@
     /* Progression Strip */
     .levels-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 10px;
-      margin: 16px 0;
+      margin: 16px 0 0;
     }
     .level-step {
       background: var(--surface-soft);
@@ -438,20 +601,24 @@
     @media (max-width: 600px) {
       .topbar-inner { padding: 10px 12px; }
       .nav-links { gap: 9px; font-size: 12.5px; }
-      .hero-wrap { padding: 30px 14px 28px; }
-      .container { padding: 24px 14px 44px; }
-      .card, .stage-card { padding: 16px 16px; }
+      .hero-wrap { padding: 28px 14px 26px; }
+      .container { padding: 22px 14px 44px; }
+      .card, .stage-card, .top50-cta { padding: 16px; }
+      .road-acc > summary { padding: 15px 16px; }
+      .road-acc-body { padding: 14px 16px 16px; }
+      .road-acc-title { font-size: 15.5px; }
+      .cta-btn { width: 100%; justify-content: center; }
     }
-  
-  /* Mobile compact single-row header nav */
-  @media (max-width: 768px) {
-    .top-nav-inner, .nav-inner, header nav { flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-    .top-nav-inner::-webkit-scrollbar, .nav-inner::-webkit-scrollbar, header nav::-webkit-scrollbar { display: none; }
-    .top-links, .nav-links { flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px !important; }
-    .top-links::-webkit-scrollbar, .nav-links::-webkit-scrollbar { display: none; }
-    .top-links a, .nav-links a, .top-links button, .nav-links button { flex: 0 0 auto !important; white-space: nowrap !important; }
-  }
-</style>
+
+    /* Mobile compact single-row header nav */
+    @media (max-width: 768px) {
+      .top-nav-inner, .nav-inner, header nav { flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .top-nav-inner::-webkit-scrollbar, .nav-inner::-webkit-scrollbar, header nav::-webkit-scrollbar { display: none; }
+      .top-links, .nav-links { flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px !important; }
+      .top-links::-webkit-scrollbar, .nav-links::-webkit-scrollbar { display: none; }
+      .top-links a, .nav-links a, .top-links button, .nav-links button { flex: 0 0 auto !important; white-space: nowrap !important; }
+    }
+  </style>
 </head>
 <body>
 
@@ -464,6 +631,8 @@
         <a href="https://bohdan19p-bit.github.io/efilism-faq/concept.html">За 5 минут</a>
         <a href="https://bohdan19p-bit.github.io/efilism-faq/">ЧаВО (73)</a>
         <a href="https://bohdan19p-bit.github.io/efilism-faq/wiki.html">Вики</a>
+        <a href="https://bohdan19p-bit.github.io/efilism-faq/translations.html">Переводы (126)</a>
+        <a href="https://bohdan19p-bit.github.io/efilism-faq/efilism_compass.html">Компас (тест)</a>
         <a href="https://bohdan19p-bit.github.io/efilism-atlas/">Атлас</a>
         <button class="theme-btn" id="themeToggle" type="button">Тема</button>
       </nav>
@@ -473,32 +642,30 @@
   <section class="hero-wrap">
     <div class="hero-inner">
       <span class="eyebrow">Открытая стратегия и практика · Efilism RUS</span>
-      <h1>Дорожная карта и стратегия эфилизма: от сегодняшней реальности к долгосрочным переменам</h1>
+      <h1>Дорожная карта и стратегия эфилизма: от личной практики к долгосрочным переменам</h1>
       <p class="hero-lead">
-        Прозрачная карта принципов, этапов и практических мер: как философская позиция переходит от обсуждений к реальному снижению страданий строго в рамках закона, просвещения и демократического диалога.
+        Прозрачная карта принципов, конкретных действий на каждый день и пяти этапов: как философская позиция переходит от дискуссий к реальному снижению страданий строго в рамках закона, просвещения и демократического диалога.
       </p>
 
       <div class="hero-pills">
         <a class="pill-link" href="#principle">1. Базовый принцип</a>
-        <a class="pill-link" href="#stages">2. Пять этапов</a>
-        <a class="pill-link" href="#paradox">3. Помощь живущим</a>
-        <a class="pill-link" href="#guarantees">4. Вопрос о гарантиях</a>
-        <a class="pill-link" href="#evolution">5. Почему отбор не отсеет</a>
-      
-        <a class="pill-link" href="#practice">7. Практика на каждый день</a></div>
+        <a class="pill-link pill-accent" href="#practice">2. Практика и ТОП-50</a>
+        <a class="pill-link" href="#stages">3. Пять этапов</a>
+        <a class="pill-link" href="#objections">4. Вопросы и возражения</a>
+      </div>
 
       <div class="hero-questions">
         <div class="hq-card">
           <span class="hq-num">Вопрос 1</span>
-          Как философская позиция может перейти от дискуссий к реальным, измеримым изменениям в обществе?
+          Что конкретно можно делать уже сегодня — в личной жизни, в отношении животных и в обществе?
         </div>
         <div class="hq-card">
           <span class="hq-num">Вопрос 2</span>
-          Не противоречит ли забота об уже живущих людях аргументу против создания новых чувствующих существ?
+          Как философская позиция может перейти от дискуссий к измеримым, законным социальным изменениям?
         </div>
         <div class="hq-card">
           <span class="hq-num">Вопрос 3</span>
-          Почему просветительская и системная работа имеет смысл даже без предварительных гарантий глобального результата?
+          Не противоречит ли забота об уже живущих аргументу против создания новых чувствующих существ?
         </div>
       </div>
     </div>
@@ -508,7 +675,7 @@
 
     <section class="section" id="principle">
       <div class="section-head">
-        <div class="section-kicker">Фундамент политики</div>
+        <div class="section-kicker">Фундамент позиции</div>
         <h2>1. Базовый принцип: реализм, законность и ненасилие</h2>
       </div>
       <div class="card principle-box">
@@ -527,11 +694,62 @@
       </div>
     </section>
 
+    <section class="section" id="practice">
+      <div class="section-head">
+        <div class="section-kicker">Прикладной уровень · Что делать уже сейчас</div>
+        <h2>2. Практика на каждый день</h2>
+        <p class="section-sub">Эфилизм не сводится к кабинетной теории и не требует ждать глобальных перемен. Снижение страданий начинается с конкретных, законных и ненасильственных шагов.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h3>1. Личный репродуктивный выбор и автономия</h3>
+          <p>Главное практическое следствие абсолютного антинатализма — личный отказ от создания новых носителей риска. Мы поддерживаем доступную контрацепцию, право на безопасный аборт и добровольную стерилизацию, а также защиту от репродуктивного насилия. Эту позицию можно принять и после рождения ребёнка: забота об уже рождённых детях и усыновление помогают тем, кто уже нуждается в поддержке.</p>
+        </div>
+        <div class="mini-card">
+          <h3>2. Веганство и отказ от эксплуатации животных</h3>
+          <p>В логике сентиоцентрического эфилизма нет лазеек для оправдания карнизма: важно искать реальные возможности перейти на веганство и не транслировать публично оправдания эксплуатации животных. При этом мы учитываем медицинские противопоказания (включая РПП), бюджет и условия жизни: посильное сокращение продуктов животного происхождения тоже уменьшает вред, а догматическая травля по типу питания неприемлема.</p>
+        </div>
+        <div class="mini-card">
+          <h3>3. Приюты, стерилизация и отказ от разведения</h3>
+          <p>Конкретная помощь уже живущим животным включает поддержку приютов, гуманную стерилизацию бездомных животных, категорический отказ от покупки питомцев у коммерческих заводчиков и отказ от поддержки эксплуатации животных в развлечениях.</p>
+        </div>
+        <div class="mini-card">
+          <h3>4. Медицина, паллиатив и границы технологий</h3>
+          <p>Лечение, обезболивание, протезирование, паллиативная помощь и законное право взрослого человека на достойный уход заслуживают полной поддержки, поскольку снижают страдания существующих. При этом мы отвергаем бессмертие как самоцель, проекты космического расселения жизни и создание искусственной сентиентности (принцип благожелательного искусственного антинатализма).</p>
+        </div>
+        <div class="mini-card">
+          <h3>5. Сокращение отходов и помощь живущим</h3>
+          <p>Эфилизм не обожествляет биосферу как самоцель, но переработка отходов, сокращение избыточного потребления и отказ от токсичного мусора напрямую снижают болезни и мучения уже живущих людей и животных. Сюда же относятся донорство крови, волонтёрство и реальная взаимопомощь без выгорания.</p>
+        </div>
+        <div class="mini-card">
+          <h3>6. Просвещение и качественная аргументация</h3>
+          <p>Переводы, научно-популярные материалы о биологии и нейронауке, честные разборы возражений и спокойный диалог без агрессии создают культурную почву, на которой осознанный отказ от воспроизводства страданий перестаёт быть табу.</p>
+        </div>
+        <div class="mini-card span-full">
+          <h3>7. Личная устойчивость и психогигиена</h3>
+          <p>Трезвый взгляд на масштаб страданий не требует жить в состоянии хронического отчаяния, озлобленности или выгорания. Эфилисту важно беречь собственный ресурс: следить за сном и здоровьем, при необходимости обращаться к врачам и психотерапевтам, дозировать поток тяжёлых новостей и вовремя выходить из токсичных сетевых споров. Спокойный, устойчивый и сострадательный человек приносит миру куда больше реальной пользы, чем истощённый и замкнутый в мизантропии.</p>
+        </div>
+      </div>
+
+      <div class="top50-cta">
+        <div class="top50-cta-text">
+          <h3>Нужен подробный чек-лист? ТОП-50 практических шагов эфилиста</h3>
+          <p>Собрали в отдельном открытом документе 50 конкретных, законных и посильных шагов — от быта и помощи животным до просвещения, финансов и психогигиены.</p>
+        </div>
+        <a class="cta-btn" href="https://docs.google.com/document/d/1uvJZMRuMsUzcaS4TrTgdIIOXGJxeQGgGJqlQhbfOQ1Y/edit" target="_blank" rel="noopener">Открыть ТОП-50 шагов →</a>
+      </div>
+
+      <div class="quote-banner">
+        Эфилизм категорически отвергает промортализм, насилие и принуждение. Его практическая формула проста: беречь и поддерживать уже существующих субъектов и не запускать новых носителей уязвимости.
+      </div>
+    </section>
+
     <section class="section" id="stages">
       <div class="section-head">
         <div class="section-kicker">Пошаговое движение</div>
-        <h2>2. Пять этапов дорожной карты</h2>
-        <p class="section-sub">От систематизации аргументов и просвещения к прагматическим реформам и зрелому общественному консенсусу.</p>
+        <h2>3. Пять этапов дорожной карты</h2>
+        <p class="section-sub">От систематизации аргументов и просвещения к прагматическим реформам и зрелому общественному консенсусу. Выберите этап ниже или просмотрите весь маршрут целиком.</p>
       </div>
 
       <div class="stage-filter" id="stageFilter" role="group" aria-label="Фильтр этапов">
@@ -614,169 +832,163 @@
       </div>
     </section>
 
-    <section class="section" id="paradox">
+    <section class="section" id="objections">
       <div class="section-head">
-        <div class="section-kicker">Этическая последовательность</div>
-        <h2>3. Почему помощь живущим не противоречит антинатализму</h2>
-        <p class="section-sub">Иногда спрашивают: если эфилисты поддерживают медицину, образование и права человека, не делает ли это мир более привлекательным для деторождения?</p>
-      </div>
-      <div class="grid-3">
-        <div class="mini-card">
-          <h3>Один этический принцип</h3>
-          <p>Стремление предотвращать тяжёлый вред обязывает облегчать положение тех, кто уже существует и уязвим, и по той же самой причине — воздерживаться от создания новых носителей риска.</p>
-        </div>
-        <div class="mini-card">
-          <h3>Практическая эмпатия</h3>
-          <p>Реальная забота о качестве жизни, обезболивании и правах живущих людей наглядно показывает, что эфилизм опирается на сострадание и ответственность, а не на враждебность к людям.</p>
-        </div>
-        <div class="mini-card">
-          <h3>Подтверждённый демографический факт</h3>
-          <p>История и статистика однозначно показывают: именно рост образования, медицины, личной свободы и уровня жизни ведёт к наиболее быстрому добровольному снижению рождаемости, тогда как бедность и бесправие закрепляют высокую рождаемость.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="guarantees">
-      <div class="section-head">
-        <div class="section-kicker">Рациональная мотивация</div>
-        <h2>4. Вопрос о гарантиях: почему эта работа имеет смысл</h2>
-        <p class="section-sub">Возражение «раз нет стопроцентной гарантии глобального успеха, начинать бессмысленно» опирается на две ошибки:</p>
-      </div>
-      <div class="grid-2">
-        <div class="mini-card">
-          <h3>Смешение причинности с фатализмом</h3>
-          <p>В причинном мире будущее формируется в том числе нашими действиями. Ни у сторонников отмены рабства, ни у создателей современной медицины не было заранее гарантированной победы. Книги, переводы, аргументы и общественные инициативы сами становятся действующими причинами, меняющими траекторию событий.</p>
-        </div>
-        <div class="mini-card">
-          <h3>Ложная дилемма «всё или ничего»</h3>
-          <p>В этике снижения вреда промежуточные результаты никогда не пропадают даром. Каждый ясный аргумент, каждая реформа в области образования, медицины или защиты животных и каждое осознанное решение отказаться от необдуманного размножения — это уже конкретные судьбы, избавленные от предотвратимых страданий.</p>
-        </div>
-      </div>
-      <div class="quote-banner">
-        «Единственная гарантированная неудача — отказаться от разумных действий в ожидании готовых гарантий. Задача состоит в том, чтобы шаг за шагом выстраивать систему знаний, открытый диалог и практические решения, снижающие объём страданий».
-      </div>
-    </section>
-
-    <section class="section" id="evolution">
-      <div class="section-head">
-        <div class="section-kicker">Разбор главного возражения</div>
-        <h2>5. Почему эволюция не сможет «отсеять» антинатализм</h2>
-        <p class="section-sub">Один из самых частых доводов: «Антинаталисты не оставляют потомства, значит, естественный отбор просто отсеет их через пару поколений». При проверке этот тезис несостоятелен по трём причинам.</p>
+        <div class="section-kicker">Разбор возражений и стандарт дискуссий</div>
+        <h2>4. Частые вопросы о стратегии</h2>
+        <p class="section-sub">Нажмите на нужную тему, чтобы раскрыть подробный разбор — так страница остаётся компактной и удобной на телефоне.</p>
       </div>
 
-      <div class="grid-3">
-        <div class="mini-card">
-          <h3>1. Идеи передаются культурно, а не генетически</h3>
-          <p>Философские взгляды не записаны в ДНК: подавляющее большинство современных антинаталистов и эфилистов выросло в обычных пронаталистических семьях. Смена одного биологического поколения занимает 25–30 лет, тогда как книга или убедительный аргумент охватывают миллионы людей за считаные дни.</p>
-        </div>
-        <div class="mini-card">
-          <h3>2. «Естественно» не означает «хорошо»</h3>
-          <p>Природное происхождение процесса не делает его благим. Болезни, паразитизм и стихийные бедствия так же естественны, как и репликация ДНК. Медицина, гигиена, очки и контрацепция тоже вмешиваются в природный ход вещей — именно в этом заключается ценность разума.</p>
-        </div>
-        <div class="mini-card">
-          <h3>3. Разум как новый уровень развития</h3>
-          <p>Биологическая эволюция — не единственная сила, определяющая поведение человека. Обретя способность к рефлексии, разум может критически оценивать саму программу, которая его породила, и сознательно выбирать более гуманные решения.</p>
-        </div>
+      <div class="acc-toolbar">
+        <button type="button" class="acc-toggle-all" id="toggleAllAcc">Раскрыть все разделы</button>
       </div>
 
-      <div class="levels-grid" aria-label="Уровни развития сложности">
-        <div class="level-step">
-          <strong>1. Физика</strong>
-          <span>Базовые законы материи и энергии</span>
-        </div>
-        <div class="level-step">
-          <strong>2. Химия</strong>
-          <span>Сложные соединения и молекулы</span>
-        </div>
-        <div class="level-step">
-          <strong>3. Биология (ДНК)</strong>
-          <span>Самокопирование и естественный отбор</span>
-        </div>
-        <div class="level-step">
-          <strong>4. Сентиентность</strong>
-          <span>Нервная система и переживание боли</span>
-        </div>
-        <div class="level-step">
-          <strong>5. Разум и этика</strong>
-          <span>Рефлексия, наука, культура и эмпатия</span>
-        </div>
-        <div class="level-step">
-          <strong>6. Технологии</strong>
-          <span>Осознанное снижение вреда и автономия</span>
-        </div>
-      </div>
+      <div class="acc-list" id="accList">
 
-      <div class="quote-banner">
-        Пока существуют мышление, язык и открытый обмен знаниями, никакая биологическая инерция не способна «отсеять» способность человека к эмпатии и трезвому этическому анализу.
-      </div>
-    </section>
+        <details class="road-acc" id="paradox">
+          <summary>
+            <div class="road-acc-head">
+              <span class="road-acc-tag">Этическая последовательность</span>
+              <span class="road-acc-title">Почему помощь живущим не противоречит антинатализму?</span>
+            </div>
+            <span class="road-acc-icon" aria-hidden="true">▾</span>
+          </summary>
+          <div class="road-acc-body">
+            <p class="road-acc-lead">Иногда спрашивают: если эфилисты поддерживают медицину, образование и права человека, не делает ли это мир более привлекательным для деторождения?</p>
+            <div class="grid-3">
+              <div class="mini-card">
+                <h3>Один этический принцип</h3>
+                <p>Стремление предотвращать тяжёлый вред обязывает облегчать положение тех, кто уже существует и уязвим, и по той же самой причине — воздерживаться от создания новых носителей риска.</p>
+              </div>
+              <div class="mini-card">
+                <h3>Практическая эмпатия</h3>
+                <p>Реальная забота о качестве жизни, обезболивании и правах живущих людей наглядно показывает, что эфилизм опирается на сострадание и ответственность, а не на враждебность к людям.</p>
+              </div>
+              <div class="mini-card">
+                <h3>Подтверждённый демографический факт</h3>
+                <p>История и статистика однозначно показывают: именно рост образования, медицины, личной свободы и уровня жизни ведёт к наиболее быстрому добровольному снижению рождаемости, тогда как бедность и бесправие закрепляют высокую рождаемость.</p>
+              </div>
+            </div>
+          </div>
+        </details>
 
+        <details class="road-acc" id="guarantees">
+          <summary>
+            <div class="road-acc-head">
+              <span class="road-acc-tag">Рациональная мотивация</span>
+              <span class="road-acc-title">Вопрос о гарантиях: почему эта работа имеет смысл?</span>
+            </div>
+            <span class="road-acc-icon" aria-hidden="true">▾</span>
+          </summary>
+          <div class="road-acc-body">
+            <p class="road-acc-lead">Возражение «раз нет стопроцентной гарантии глобального успеха, начинать бессмысленно» опирается на две ошибки:</p>
+            <div class="grid-2">
+              <div class="mini-card">
+                <h3>Смешение причинности с фатализмом</h3>
+                <p>В причинном мире будущее формируется в том числе нашими действиями. Ни у сторонников отмены рабства, ни у создателей современной медицины не было заранее гарантированной победы. Книги, переводы, аргументы и общественные инициативы сами становятся действующими причинами, меняющими траекторию событий.</p>
+              </div>
+              <div class="mini-card">
+                <h3>Ложная дилемма «всё или ничего»</h3>
+                <p>В этике снижения вреда промежуточные результаты никогда не пропадают даром. Каждый ясный аргумент, каждая реформа в области образования, медицины или защиты животных и каждое осознанное решение отказаться от необдуманного размножения — это уже конкретные судьбы, избавленные от предотвратимых страданий.</p>
+              </div>
+            </div>
+            <div class="quote-banner">
+              «Единственная гарантированная неудача — отказаться от разумных действий в ожидании готовых гарантий. Задача состоит в том, чтобы шаг за шагом выстраивать систему знаний, открытый диалог и практические решения, снижающие объём страданий».
+            </div>
+          </div>
+        </details>
 
-    <section class="section" id="hygiene">
-      <div class="section-head">
-        <div class="section-kicker">Культура диалога и стандарт Efilism RUS</div>
-        <h2>6. Гигиена дискуссий: 4 частые ошибки, которых мы избегаем</h2>
-        <p class="section-sub">В сетевых спорах вокруг антинатализма и эфилизма оппоненты чаще всего атакуют не саму философию, а неудачные риторические ходы отдельных комментаторов. Ниже зафиксированы четыре типовые ошибки прошлых дискуссий и рабочий стандарт нашей площадки.</p>
-      </div>
-      <div class="grid-2">
-        <div class="mini-card">
-          <h3>1. Подмена мысленного эксперимента программой действий</h3>
-          <p><strong>Ошибка:</strong> использовать мысленный тест «Красной кнопки» как лозунг в спорах без пояснения контекста — это даёт критикам и СМИ повод приравнивать философию к экстремизму или промортализму.</p>
-          <p style="margin-top:8px;"><strong>Наш стандарт:</strong> строго разводить мысленный тест на масштаб страданий (этика оценки) и практическую этику средств — безусловное ненасилие, законность, уважение автономии живущих и добровольный выбор.</p>
-        </div>
-        <div class="mini-card">
-          <h3>2. Агрессивный тон и мизантропия вместо эмпатии</h3>
-          <p><strong>Ошибка:</strong> переходить на личности, вешать оскорбительные ярлыки на родителей или обычных людей. Внешний читатель видит в этом не сострадание к уязвимым существам, а озлобленность.</p>
-          <p style="margin-top:8px;"><strong>Наш стандарт:</strong> принцип «стального человека» и спокойная аналитика — мы критикуем структуру риска и когнитивные искажения, а не людей, и с той же строгостью проверяем собственные доводы.</p>
-        </div>
-        <div class="mini-card">
-          <h3>3. Пораженческий фатализм или наивный техноутопизм</h3>
-          <p><strong>Ошибка:</strong> впадать в две одинаково бесполезные крайности — либо заявлять, что «всё бесполезно и ничего не изменить», либо надеяться, что сильный ИИ или сингулярность «решат всё сами».</p>
-          <p style="margin-top:8px;"><strong>Наш стандарт:</strong> трезвый реализм (детерминизм не равен фатализму) — образование, демографический переход, паллиативная помощь и мораторий на искусственную сентиентность уже сегодня реально снижают объём вреда.</p>
-        </div>
-        <div class="mini-card">
-          <h3>4. Недопроверенные цитаты и устаревшие ярлыки</h3>
-          <p><strong>Ошибка:</strong> опираться на обрывки чужих постов без проверки первоисточников или использовать размытые, устаревшие и ненаучные ярлыки (вроде «промортализма» или бытового «инстинкта размножения»).</p>
-          <p style="margin-top:8px;"><strong>Наш стандарт:</strong> точный понятийный аппарат (абсолютный сентиоцентрический антинатализм, биологические программы и влечения) и проверяемые ссылки на исследования, <a href="translations.html" class="site-tab">Переводы (126)</a><a href="efilism_compass.html" class="site-tab">Компас (тест)</a><a href="https://bohdan19p-bit.github.io/efilism-atlas/" target="_blank" rel="noopener">Атлас v3.8</a> и первоисточники.</p>
-        </div>
-      </div>
-    </section>
+        <details class="road-acc" id="evolution">
+          <summary>
+            <div class="road-acc-head">
+              <span class="road-acc-tag">Разбор главного возражения</span>
+              <span class="road-acc-title">Почему эволюция не сможет «отсеять» антинатализм?</span>
+            </div>
+            <span class="road-acc-icon" aria-hidden="true">▾</span>
+          </summary>
+          <div class="road-acc-body">
+            <p class="road-acc-lead">Один из самых частых доводов: «Антинаталисты не оставляют потомства, значит, естественный отбор просто отсеет их через пару поколений». При проверке этот тезис несостоятелен по трём причинам.</p>
+            <div class="grid-3">
+              <div class="mini-card">
+                <h3>1. Идеи передаются культурно, а не генетически</h3>
+                <p>Философские взгляды не записаны в ДНК: подавляющее большинство современных антинаталистов и эфилистов выросло в обычных пронаталистических семьях. Смена одного биологического поколения занимает 25–30 лет, тогда как книга или убедительный аргумент охватывают миллионы людей за считаные дни.</p>
+              </div>
+              <div class="mini-card">
+                <h3>2. «Естественно» не означает «хорошо»</h3>
+                <p>Природное происхождение процесса не делает его благим. Болезни, паразитизм и стихийные бедствия так же естественны, как и репликация ДНК. Медицина, гигиена, очки и контрацепция тоже вмешиваются в природный ход вещей — именно в этом заключается ценность разума.</p>
+              </div>
+              <div class="mini-card">
+                <h3>3. Разум как новый уровень развития</h3>
+                <p>Биологическая эволюция — не единственная сила, определяющая поведение человека. Обретя способность к рефлексии, разум может критически оценивать саму программу, которая его породила, и сознательно выбирать более гуманные решения.</p>
+              </div>
+            </div>
+            <div class="levels-grid" aria-label="Уровни развития сложности">
+              <div class="level-step">
+                <strong>1. Физика</strong>
+                <span>Базовые законы материи и энергии</span>
+              </div>
+              <div class="level-step">
+                <strong>2. Химия</strong>
+                <span>Сложные соединения и молекулы</span>
+              </div>
+              <div class="level-step">
+                <strong>3. Биология (ДНК)</strong>
+                <span>Самокопирование и естественный отбор</span>
+              </div>
+              <div class="level-step">
+                <strong>4. Сентиентность</strong>
+                <span>Нервная система и переживание боли</span>
+              </div>
+              <div class="level-step">
+                <strong>5. Разум и этика</strong>
+                <span>Рефлексия, наука, культура и эмпатия</span>
+              </div>
+              <div class="level-step">
+                <strong>6. Технологии</strong>
+                <span>Осознанное снижение вреда и автономия</span>
+              </div>
+            </div>
+            <div class="quote-banner">
+              Пока существуют мышление, язык и открытый обмен знаниями, никакая биологическая инерция не способна «отсеять» способность человека к эмпатии и трезвому этическому анализу.
+            </div>
+          </div>
+        </details>
 
+        <details class="road-acc" id="hygiene">
+          <summary>
+            <div class="road-acc-head">
+              <span class="road-acc-tag">Культура диалога и стандарт Efilism RUS</span>
+              <span class="road-acc-title">Гигиена дискуссий: 4 частые ошибки, которых мы избегаем</span>
+            </div>
+            <span class="road-acc-icon" aria-hidden="true">▾</span>
+          </summary>
+          <div class="road-acc-body">
+            <p class="road-acc-lead">В сетевых спорах вокруг антинатализма и эфилизма оппоненты чаще всего атакуют не саму философию, а неудачные риторические ходы отдельных комментаторов. Ниже зафиксированы четыре частые ошибки прошлых дискуссий и рабочий стандарт нашей площадки.</p>
+            <div class="grid-2">
+              <div class="mini-card">
+                <h3>1. Подмена мысленного эксперимента программой действий</h3>
+                <p><strong>Ошибка:</strong> использовать мысленный тест «Красной кнопки» как лозунг в спорах без пояснения контекста — это даёт критикам и СМИ повод приравнивать философию к экстремизму или промортализму.</p>
+                <p style="margin-top:8px;"><strong>Наш стандарт:</strong> строго разводить мысленный тест на масштаб страданий (этика оценки) и практическую этику средств — безусловное ненасилие, законность, уважение автономии живущих и добровольный выбор.</p>
+              </div>
+              <div class="mini-card">
+                <h3>2. Агрессивный тон и мизантропия вместо эмпатии</h3>
+                <p><strong>Ошибка:</strong> переходить на личности, вешать оскорбительные ярлыки на родителей или обычных людей. Внешний читатель видит в этом не сострадание к уязвимым существам, а озлобленность.</p>
+                <p style="margin-top:8px;"><strong>Наш стандарт:</strong> принцип «стального человека» и спокойная аналитика — мы критикуем структуру риска и когнитивные искажения, а не людей, и с той же строгостью проверяем собственные доводы.</p>
+              </div>
+              <div class="mini-card">
+                <h3>3. Пораженческий фатализм или наивный техноутопизм</h3>
+                <p><strong>Ошибка:</strong> впадать в две одинаково бесполезные крайности — либо заявлять, что «всё бесполезно и ничего не изменить», либо надеяться, что сильный ИИ или сингулярность «решат всё сами».</p>
+                <p style="margin-top:8px;"><strong>Наш стандарт:</strong> трезвый реализм (детерминизм не равен фатализму) — образование, демографический переход, паллиативная помощь и мораторий на искусственную сентиентность уже сегодня реально снижают объём вреда.</p>
+              </div>
+              <div class="mini-card">
+                <h3>4. Недопроверенные цитаты и устаревшие ярлыки</h3>
+                <p><strong>Ошибка:</strong> опираться на обрывки чужих постов без проверки первоисточников или использовать размытые, устаревшие и ненаучные ярлыки (вроде «промортализма» или бытовых штампов о «природном долге»).</p>
+                <p style="margin-top:8px;"><strong>Наш стандарт:</strong> точный понятийный аппарат (абсолютный сентиоцентрический антинатализм, биологические программы и влечения) и проверяемые ссылки на исследования, <a href="https://bohdan19p-bit.github.io/efilism-atlas/" target="_blank" rel="noopener">Атлас v3.8</a> и первоисточники.</p>
+              </div>
+            </div>
+          </div>
+        </details>
 
-    <section class="section" id="practice">
-      <div class="section-head">
-        <div class="section-kicker">Прикладной уровень · Демаркация и действие</div>
-        <h2>7. Практика на каждый день: что можно делать уже сейчас</h2>
-        <p class="section-sub">Эфилизм не сводится к кабинетной теории и не требует ждать глобальных перемен. Снижение страданий начинается с конкретных, законных и ненасильственных шагов на уровне личной жизни и общества.</p>
-      </div>
-      <div class="grid-2">
-        <div class="mini-card">
-          <h3>1. Личный репродуктивный выбор и автономия</h3>
-          <p>Главное практическое следствие абсолютного антинатализма — личный отказ от создания новых носителей риска. Мы поддерживаем доступную контрацепцию, право на безопасный аборт и добровольную стерилизацию, а также защиту от репродуктивного насилия. Эту позицию можно принять и после рождения ребёнка: забота об уже рождённых детях и усыновление помогают тем, кто уже нуждается в поддержке.</p>
-        </div>
-        <div class="mini-card">
-          <h3>2. Веганство и отказ от эксплуатации животных</h3>
-          <p>В логике сентиоцентрического эфилизма нет лазеек для оправдания карнизма: важно искать реальные возможности перейти на веганство и не транслировать публично оправдания эксплуатации животных. При этом мы учитываем медицинские противопоказания (включая РПП), бюджет и условия жизни: посильное сокращение продуктов животного происхождения тоже уменьшает вред, а догматическая травля по типу питания неприемлема.</p>
-        </div>
-        <div class="mini-card">
-          <h3>3. Приюты, стерилизация и отказ от разведения</h3>
-          <p>Конкретная помощь уже живущим животным включает поддержку приютов, гуманную стерилизацию бездомных животных, категорический отказ от покупки питомцев у коммерческих заводчиков и отказ от поддержки эксплуатации животных в развлечениях.</p>
-        </div>
-        <div class="mini-card">
-          <h3>4. Медицина, паллиатив и границы технологий</h3>
-          <p>Лечение, обезболивание, протезирование, паллиативная помощь и законное право взрослого человека на достойный уход заслуживают полной поддержки, поскольку снижают страдания существующих. При этом мы отвергаем бессмертие как самоцель, проекты космического расселения жизни и создание искусственной сентиентности (принцип благожелательного искусственного антинатализма).</p>
-        </div>
-        <div class="mini-card">
-          <h3>5. Сокращение отходов и помощь живущим</h3>
-          <p>Эфилизм не обожествляет биосферу как самоцель, но переработка отходов, сокращение избыточного потребления и отказ от токсичного мусора напрямую снижают болезни и мучения уже живущих людей и животных. Сюда же относятся донорство крови, волонтёрство и реальная взаимопомощь без выгорания.</p>
-        </div>
-        <div class="mini-card">
-          <h3>6. Просвещение и качественная аргументация</h3>
-          <p>Переводы, научно-популярные материалы о биологии и нейронауке, честные разборы возражений и спокойный диалог без агрессии создают культурную почву, на которой осознанный отказ от воспроизводства страданий перестаёт быть табу.</p>
-        </div>
-      </div>
-      <div class="quote-banner">
-        Эфилизм категорически отвергает промортализм, насилие и принуждение. Его практическая формула проста: беречь и поддерживать уже существующих субъектов и не запускать новых носителей уязвимости.
       </div>
     </section>
 
@@ -790,6 +1002,8 @@
         <a href="https://bohdan19p-bit.github.io/efilism-faq/book.html">Книга 2026</a>
         <a href="https://bohdan19p-bit.github.io/efilism-faq/">ЧаВО (73)</a>
         <a href="https://bohdan19p-bit.github.io/efilism-faq/wiki.html">Вики</a>
+        <a href="https://bohdan19p-bit.github.io/efilism-faq/translations.html">Переводы (126)</a>
+        <a href="https://bohdan19p-bit.github.io/efilism-faq/efilism_compass.html">Компас</a>
         <a href="https://bohdan19p-bit.github.io/efilism-atlas/">Атлас</a>
         <a href="https://t.me/efilism_RUS" target="_blank" rel="noopener">Telegram @efilism_RUS</a>
       </div>
@@ -847,6 +1061,41 @@
           });
         });
       }
+
+      // Accordions: expand/collapse all + auto-open on anchor hash
+      const accItems = Array.from(document.querySelectorAll('.road-acc'));
+      const toggleAllBtn = document.getElementById('toggleAllAcc');
+
+      function syncToggleAllLabel() {
+        if (!toggleAllBtn) return;
+        const allOpen = accItems.length > 0 && accItems.every(function(el) { return el.open; });
+        toggleAllBtn.textContent = allOpen ? 'Свернуть все разделы' : 'Раскрыть все разделы';
+      }
+
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener('click', function() {
+          const allOpen = accItems.every(function(el) { return el.open; });
+          accItems.forEach(function(el) { el.open = !allOpen; });
+          syncToggleAllLabel();
+        });
+      }
+
+      accItems.forEach(function(el) {
+        el.addEventListener('toggle', syncToggleAllLabel);
+      });
+
+      function openHashTarget() {
+        const hash = window.location.hash ? window.location.hash.slice(1) : '';
+        if (!hash) return;
+        const target = document.getElementById(hash);
+        if (target && target.classList.contains('road-acc')) {
+          target.open = true;
+          syncToggleAllLabel();
+        }
+      }
+
+      window.addEventListener('hashchange', openHashTarget);
+      openHashTarget();
     })();
   </script>
 </body>
