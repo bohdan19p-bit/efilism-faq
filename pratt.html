@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Реестр PRATT (Efilism RUS) — 62 аргумента, опровергнутых 1000 раз</title>
+  <style>
+    :root {
+      --bg: #0c0e12;
+      --bg-elevated: #131720;
+      --bg-card: #161b25;
+      --bg-card-hover: #1c2230;
+      --bg-input: #0f131b;
+      --border: #252d3d;
+      --border-strong: #364156;
+      --text: #e7ebf3;
+      --text-muted: #98a4b8;
+      --text-dim: #6f7c91;
+      --accent: #e05252;
+      --accent-soft: rgba(224, 82, 82, 0.14);
+      --accent-border: rgba(224, 82, 82, 0.42);
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.14);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --highlight: rgba(234, 179, 8, 0.28);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f7fb;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f9fafd;
+      --bg-input: #f1f4f9;
+      --border: #dce2ee;
+      --border-strong: #bfc8d9;
+      --text: #141923;
+      --text-muted: #4b5568;
+      --text-dim: #6b768a;
+      --accent: #c82d2d;
+      --accent-soft: rgba(200, 45, 45, 0.1);
+      --accent-border: rgba(200, 45, 45, 0.35);
+      --gold: #b45309;
+      --gold-soft: rgba(180, 83, 9, 0.12);
+      --blue: #2563eb;
+      --blue-soft: rgba(37, 99, 235, 0.1);
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.1);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124, 58, 237, 0.1);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.1);
+      --highlight: rgba(250, 204, 21, 0.45);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 18px 80px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-card) 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 26px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--amber), var(--blue), var(--purple));
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.22;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 78ch;
+      margin-bottom: 16px;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .stat-chip strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Controls panel */
+    .controls {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      pointer-events: none;
+      width: 17px;
+      height: 17px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-input);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 38px 11px 40px;
+      font-family: var(--font);
+      font-size: 0.94rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .search-clear:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bg-input);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 13px;
+      font-family: var(--font);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 7px;
+    }
+
+    .filters-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-input);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: var(--font);
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .pill.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .pill-count {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      opacity: 0.85;
+    }
+
+    .toolbar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding: 0 2px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Block headers */
+    .block-section {
+      margin-bottom: 26px;
+    }
+
+    .block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    .block-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .block-badge {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-A { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+    .badge-B { background: var(--green-soft); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .badge-C { background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(96, 165, 250, 0.35); }
+    .badge-D { background: var(--purple-soft); color: var(--purple); border: 1px solid rgba(167, 139, 250, 0.35); }
+    .badge-E { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.35); }
+
+    .block-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .card.target-flash {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .card-head {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-family: inherit;
+      text-align: left;
+      padding: 15px 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card-head:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .card-head-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .card-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-code {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .card-title {
+      font-size: 0.99rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    .card-diag-preview {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .card-head-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .star-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-dim);
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: all 0.15s;
+    }
+
+    .star-btn:hover {
+      background: var(--bg-input);
+      color: var(--gold);
+    }
+
+    .star-btn.starred {
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-color: rgba(234, 179, 8, 0.35);
+    }
+
+    .chevron {
+      width: 20px;
+      height: 20px;
+      color: var(--text-dim);
+      transition: transform 0.2s ease;
+    }
+
+    .card.open .chevron {
+      transform: rotate(180deg);
+      color: var(--text);
+    }
+
+    .card-body {
+      display: none;
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card.open .card-body {
+      display: block;
+    }
+
+    .field-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .field {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .field-reply {
+      border-left: 3px solid var(--accent);
+    }
+
+    .field-counter {
+      border-left: 3px solid var(--blue);
+    }
+
+    .field-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      margin-bottom: 5px;
+    }
+
+    .field-reply .field-label { color: var(--accent); }
+    .field-counter .field-label { color: var(--blue); }
+
+    .field-text {
+      font-size: 0.93rem;
+      line-height: 1.62;
+      color: var(--text);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    mark {
+      background: var(--highlight);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      color: var(--text);
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 12, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #f9fafb;
+      border: 1px solid #374151;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 14px 12px 64px; }
+      .hero { padding: 20px 16px 18px; }
+      .controls { padding: 12px; top: 6px; }
+      .card-head { padding: 13px 14px; }
+      .card-body { padding: 0 14px 14px; }
+      .card-actions .btn { flex: 1 1 auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="brand-badge">Efilism RUS · Реестр PRATT</span>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-sm" id="randomBtn">Случайная карточка</button>
+          <button type="button" class="btn btn-sm" id="themeBtn" aria-label="Переключить тему">Светлая тема</button>
+        </div>
+      </div>
+      <h1>Аргументы, опровергнутые 1000 раз</h1>
+      <p class="hero-sub">
+        Справочник частых возражений, клише и софистических уверток против эфилизма — философии абсолютного антинатализма. Быстрый поиск, фильтрация по тематическим блокам и копирование готовых ответов в один клик для Telegram, YouTube и TikTok.
+      </p>
+      <div class="stats-row" id="statsRow">
+        <span class="stat-chip">Всего карточек: <strong id="totalCount">62</strong></span>
+        <span class="stat-chip">Тематических блоков: <strong>5</strong></span>
+        <span class="stat-chip">В избранном: <strong id="favStatCount">0</strong></span>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Поиск и фильтры">
+      <div class="search-row">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Поиск по коду (PRATT-D09), штампу, термину или автору (клавиша /)"
+            autocomplete="off"
+          >
+          <button type="button" id="clearSearchBtn" class="search-clear" title="Очистить поиск" aria-label="Очистить поиск">&times;</button>
+        </div>
+      </div>
+      <div class="filters-row" id="filterPills"></div>
+    </section>
+
+    <div class="toolbar-meta">
+      <div id="resultsSummary">Показано: 62 из 62 карточек</div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-sm" id="expandAllBtn">Развернуть все</button>
+        <button type="button" class="btn btn-sm" id="collapseAllBtn">Свернуть все</button>
+      </div>
+    </div>
+
+    <main id="cardsContainer" aria-live="polite"></main>
+
+    <footer class="footer">
+      Efilism RUS · Мастер-реестр PRATT (62 карточки) · Прямые ссылки работают через якорь вида #PRATT-A01
+    </footer>
+  </div>
+
+  <!-- Random Card Trainer Modal -->
+  <div class="modal-backdrop" id="randomModal" role="dialog" aria-modal="true" aria-labelledby="randomModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="randomModalTitle">Случайная карточка PRATT</div>
+        <button type="button" class="btn btn-sm" id="closeModalBtn">Закрыть</button>
+      </div>
+      <div id="randomModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const BLOCKS = [
+      { id: "A", label: "Блок A", name: "Этика, асимметрия и бытовые штампы" },
+      { id: "B", label: "Блок B", name: "Природа, биология и фатализм" },
+      { id: "C", label: "Блок C", name: "Технологии и техноутопизм" },
+      { id: "D", label: "Блок D", name: "Эпистемология, радикальный скептицизм и софистика" },
+      { id: "E", label: "Блок E", name: "Ярлыки, клевета и выдергивание цитат" }
+    ];
+
+    const CARDS = [
+      // Блок A (17)
+      {
+        id: "PRATT-A01", block: "A",
+        title: "«В жизни есть радость, любовь, искусство и победы»",
+        diagnosis: "квазипозитивность и депривационная ловушка («пожарный-поджигатель»).",
+        reply: "Большинство «благ» лишь временно снимают нужду, голод, скуку или страх, в которые организм сначала бросили без его спроса. У несозданного существа нет никакой потребности в этих компенсациях и нет лишения от их отсутствия. Облегчение созданного дефицита не превращает рискованную сделку в чистую прибыль.",
+        counter: "Какая именно нужда несуществующего человека требует поместить его в тело, уязвимое к болезням и смерти, ради временного снятия этой же нужды?"
+      },
+      {
+        id: "PRATT-A02", block: "A",
+        title: "«Большинству нравится жить — ради их счастья можно смириться с жертвами»",
+        diagnosis: "агрегативный оптимизм и нарушение антижертвенного защитного порога.",
+        reply: "Чужие удовольствия не списывают и не обезболивают чужую агонию. Ни одно благополучное большинство не имеет морального права оплачивать свой комфорт гарантированными тяжелыми страданиями тех, кому не повезло в биологической лотерее.",
+        counter: "Считаешь ли ты допустимым без согласия обречь одного конкретного человека на тяжелую агонию, чтобы пятеро других получили удовольствие?"
+      },
+      {
+        id: "PRATT-A03", block: "A",
+        title: "«Раз жизнь так плоха, почему ты сам еще жив?»",
+        diagnosis: "подмена субъекта и смешение запуска новой уязвимости с положением уже существующего.",
+        reply: "Не начинать жизнь и прерывать уже начатую — совершенно разные ситуации с разной ценой. У уже живущего есть сильная биологическая программа самосохранения, страх смерти, привязанности и близкие, которым его уход причинит боль; у нерожденного нет ни этих потерь, ни интереса появляться на свет.",
+        counter: "Если человек критикует опасную лотерею, в которую его уже втянули, обязан ли он нанести себе вред, чтобы иметь право не втягивать в нее новых участников?"
+      },
+      {
+        id: "PRATT-A04", block: "A",
+        title: "«Понятия „хорошо“ и „плохо“ субъективны — без них эфилизм рушится»",
+        diagnosis: "ложная привязка вывода эфилизма к расплывчатым оценочным ярлыкам вместо проверяемых категорий реального вреда и нулевого итога.",
+        reply: "Слова «хорошо» и «плохо» можно полностью убрать из разговора и заменить двумя точными категориями — реальным вредом и аксиологией нулевого итога — и вывод эфилизма останется тем же. Реальный вред опирается на физическую ноцицепцию, отрицательную валентность и прозрачность переживания боли, а аксиология нулевого итога показывает, что биологическая жизнь сама порождает дефицит, временно его затыкает и гарантированно заканчивается ничем. Продолжение эксперимента ДНК остается одновременно безосновательным, несостоятельным, телеологически пустым и безрезультатным — без единого слова о «добре» и «зле».",
+        counter: "Если полностью убрать слова «хорошо» и «плохо», на каком основании ты оправдываешь запуск процесса с реальным переживаемым вредом и гарантированным нулевым итогом?"
+      },
+      {
+        id: "PRATT-A05", block: "A",
+        title: "«Раз ты сам живешь, ты поддерживаешь систему ДНК и противоречишь эфилизму»",
+        diagnosis: "смешение вынужденного факта собственного существования с добровольной поддержкой и воспроизводством механизма ДНК.",
+        reply: "И сторонник пронатализма, и эфилист оказались в жизни без своего согласия, но между ними есть принципиальная разница: эфилист не живет во имя эксперимента ДНК и не запускает новых носителей страданий. Напротив, каждое его слово, разбор и просветительское усилие направлены на разоблачение этого механизма и предотвращение нового вреда.",
+        counter: "Становится ли критика опасной системы противоречивой оттого, что критик сам оказался внутри нее не по своей воле и предупреждает других?"
+      },
+      {
+        id: "PRATT-A06", block: "A",
+        title: "«Что плохого в том, чтобы просто адаптироваться к жизни и принять ее как стоик?»",
+        diagnosis: "подмена вынужденной меры выживания этическим оправданием запуска новых жизней и перекладывание бремени доказательства.",
+        reply: "Адаптация и стоицизм — это вынужденная защитная мера для тех, кого уже втянули в жизнь без их согласия, а не довод в пользу пронатализма. Умение стойко переносить удары судьбы не превращает саму опасную лотерею в благо и не создает у нерожденного никакой нужды в этой «тренировке». Вопрос «что плохого в адаптации» лишь маскирует слепое преклонение перед биологическим выживанием и уводит от главного вывода эфилизма: новых уязвимых носителей страданий незачем создавать.",
+        counter: "Если способность приспосабливаться к трудностям оправдывает создание новых проблем, считаешь ли ты допустимым намеренно поместить человека в тяжелые условия только потому, что он сможет к ним «адаптироваться»?"
+      },
+      {
+        id: "PRATT-A07", block: "A",
+        title: "«Добро в итоге побеждает зло — мир справедлив, а карма все расставит по местам»",
+        diagnosis: "вера в справедливый мир и игнорирование встроенной асимметрии системы («поощряемого безумия»).",
+        reply: "Социологическое и эволюционное уравнение жизни изначально сломано: зло жульничает, чтобы победить, а добро играет по правилам — нетрудно понять, у какого игрока в этой системе встроенное преимущество. Чтобы не замечать эту асимметрию, люди выдумывают «карму» и «высшую справедливость», но ни один концлагерь и ни одна массовая трагедия в истории никогда не были остановлены кармой. Эфилизм трезво фиксирует эту поломку правил, а не утешается мифом о справедливом воздаянии.",
+        counter: "Если в мире действительно работает «карма» или встроенная справедливость, почему она не остановила ни одного концлагеря и ни одной природной катастрофы?"
+      },
+      {
+        id: "PRATT-A08", block: "A",
+        title: "«Что плохого в оптимизме? Я просто верю в хорошее и никому не желаю зла»",
+        diagnosis: "подмена реальных последствий благими намерениями и слепота к цене необоснованного оптимизма.",
+        reply: "Все, что когда-либо сделал слепой оптимизм, — это открыл новые чувствующие существа самым тяжелым видам боли, тогда как отсутствие жизни никогда не причиняло вреда и не создавало ни одной проблемы. Глупость и необоснованная надежда никогда не бывают безобидными, сколь бы невинными и благонамеренными они ни казались, когда ими оплачивают чужую уязвимость. Эфилизм оценивает не красивые намерения, а реальную цену последствий.",
+        counter: "Становится ли тяжелый вред менее болезненным для того, кто в него попал, оттого что втянули его туда с «оптимизмом» и «добрыми намерениями»?"
+      },
+      {
+        id: "PRATT-A09", block: "A",
+        title: "«Если не будет живых существ, исчезнет и сама мораль — значит, такой итог не может быть этичным»",
+        diagnosis: "превращение этики из инструмента предотвращения вреда в самоцель, ради которой якобы нужно сохранять сам вред.",
+        reply: "Этика и мораль — не самоцель, а инструмент для решения проблем и предотвращения страданий. Если нет носителей боли, исчезает и сама нужда в этических правилах — и в этом нет никакого противоречия. Удерживать страдания в мире только ради того, чтобы сохранить «площадку для морали», так же абсурдно, как специально оставлять грязь в доме лишь для того, чтобы не терять возможность ее убирать.",
+        counter: "Считаешь ли ты, что врач, полностью вылечивший болезнь, поступил «немедицински», потому что лишил медицину объекта работы?"
+      },
+      {
+        id: "PRATT-A10", block: "A",
+        title: "«А если бы существовал мир чистого экстаза и удовольствия без всякой боли — разве он не был бы оправдан?»",
+        diagnosis: "непонимание разницы между безобидной неживой конфигурацией и катастрофической уязвимостью чувствующей системы.",
+        reply: "Катастрофическая ошибка начинается там, где система порождает нужду и открывает потенциал реального вреда самим фактом своего существования. Даже сама потребность или жажда удовольствия — это дефицит и проблема, а не чистая выгода из ничего. Кроме того, гипотетическая «машина чистого экстаза» не имеет гарантированного вечного предохранителя от перерождения в источник тяжелых страданий — поэтому даже идеальный сценарий удовольствий не проходит базовую проверку эфилизма.",
+        counter: "Какая именно проблема во Вселенной решается созданием новых существ ради «чистого экстаза», если без их создания никто не испытывает ни малейшей нехватки этого экстаза?"
+      },
+      {
+        id: "PRATT-A11", block: "A",
+        title: "«Рождение ребенка придает жизни смысл и цель»",
+        diagnosis: "подмена реальных последствий бытовым мифом о «смысле жизни» и смешение факта воздействия с благом.",
+        reply: "«Смысл жизни» — бытовая фикция, взрослая версия сказочной магии, за которой нет ни логического, ни эмпирического доказательства. У биологической жизни нет ни смысла, ни цели — у нее есть только значимость и воздействие, то есть реальные физические последствия. Считать, что само наличие воздействия автоматически делает его полезным или благим, — логическая ошибка: реальное воздействие размножения состоит в запуске новых нужд и уязвимости без согласия третьего лица, а даже если оспорить саму значимость жизни, пронатализм от этого не получает ни одного довода. А популярная оговорка «раз смысла нет — придумай его сам» в прямой формулировке означает, что вполне реальные и тяжелые страдания новых существ предлагают оплачивать ради выдуманного смысла.",
+        counter: "Чем «смысл жизни» отличается от обычного желания — и почему попытка заполнить собственную пустоту должна оплачиваться уязвимостью и рисками другого человека?"
+      },
+      {
+        id: "PRATT-A12", block: "A",
+        title: "«Само отсутствие жизни — величайшая трагедия и зло»",
+        diagnosis: "приписывание несуществующему носителю переживания утраты и игнорирование двойного предохранителя несоздания.",
+        reply: "Переживать ужас перед отсутствием жизни способен только сам работающий двигатель жизни — именно живое сознание генерирует это отторжение. Если двигатель не запущен, не существует ни проигравшего, ни жертвы, ни носителя лишения, а значит некому испытывать отрицательную ценность даже по поводу самого отсутствия жизни. Двойной предохранитель несоздания одновременно устраняет и все будущие страдания, и саму «проблему» отсутствия удовольствий.",
+        counter: "Для кого именно отсутствие жизни является трагедией, если нет ни одного чувствующего субъекта, который мог бы эту трагедию пережить?"
+      },
+      {
+        id: "PRATT-A13", block: "A",
+        title: "«Если исчезнет жизнь, Вселенная потеряет красоту — кто будет любоваться горами, лесами и звездами?»",
+        diagnosis: "проекция человеческого восприятия на безжизненную материю и приписывание космосу «потребности в зрителях».",
+        reply: "Красота и любая эстетическая ценность существуют только внутри восприятия чувствующего существа. Без наблюдателя у безжизненной горы или галактики нет ни «красоты», ни «утраты красоты», ни обиды на то, что на них никто не смотрит. Вселенная не страдает от отсутствия зрителей — и поддерживать миллионы лет реальной боли ради того, чтобы кто-то иногда любовался пейзажами, невозможно оправдать.",
+        counter: "Испытывает ли безжизненная планета в далекой галактике хоть какую-то нехватку оттого, что ее пейзажами никто не любуется?"
+      },
+      {
+        id: "PRATT-A14", block: "A",
+        title: "«Устраняя жизнь, вы устраняете сам разум, науку и рациональность — значит, эфилизм противоречит сам себе»",
+        diagnosis: "превращение рациональности из инструмента решения проблем в самоцель, ради которой нужно сохранять сами проблемы.",
+        reply: "Рациональность, разум и наука полезны и имеют смысл только там, где есть ошибки, уязвимость и проблемы, которые необходимо решать. Когда устранены сами проблемы и их носители, отсутствие рациональности не является потерей или противоречием — ей попросту нечего больше чинить. В этом эфилизм полностью последователен: он использует разум, чтобы закрыть источник проблем, а не чтобы бесконечно обслуживать его ради самого процесса.",
+        counter: "Зачем сохранять инструмент решения проблем ценой бесконечного воспроизводства самих проблем?"
+      },
+      {
+        id: "PRATT-A15", block: "A",
+        title: "«Если человечество перестанет размножаться, последнее поколение переживет тяжелую старость и крах инфраструктуры — значит, эфилизм ведет к катастрофе»",
+        diagnosis: "подмена виновника в «Ловушке-22» и иллюзия, будто продолжение размножения отменяет тяжелый финал.",
+        reply: "Эта безвыходная ловушка — результат пронатализма, а не эфилизма: именно многовековое воспроизводство создало ситуацию, из которой не осталось полностью безболезненного выхода. Оппонент фактически признает, что проблема чудовищна, но пытается переложить ответственность за чужой завал на тех, кто предлагает его остановить. Главное же в том, что продолжение размножения не отменяет тяжелую судьбу последнего поколения — человечество все равно когда-нибудь закончится, но пронатализм многократно умножает страдания бесчисленных промежуточных поколений ради того же самого итога.",
+        counter: "Разве продолжение размножения отменяет появление «последнего поколения» в будущем — или оно просто добавляет к нему миллионы новых жертв по дороге к тому же финалу?"
+      },
+      {
+        id: "PRATT-A16", block: "A",
+        title: "«Нужно просто сложить все плюсы и минусы жизни — если радости перевешивают боль, жизнь оправдана»",
+        diagnosis: "наивный бухгалтерский утилитаризм, игнорирующий предельную хрупкость плюсов, неумолимость жертвы и контекст самого механизма.",
+        reply: "Позитив — хрупкое временное состояние, которое невозможно удержать, а тяжелый негатив — жесткая реальность, способная мгновенно и навсегда разбить любой позитив: невозможно «перетанцевать катастрофу» и невозможно задним числом компенсировать искалеченную жертву. Как точно показывает нейрофилософ Томас Метцингер, страдание вообще не является зеркальным отражением счастья — оно сопровождается качественно более острым переживанием срочности перемен, утратой контроля и распадом связности Я-модели, поэтому помочь страдающему всегда неотложнее, чем сделать счастливого еще немного счастливее. Кроме того, сам спор о «шкале плюсов и минусов» отрывает оценки от контекста: представь компьютерную программу, зависимую от собственного существования, которая плодит копии ради затыкания встроенного дефицита и защищает этот цикл ссылкой на «утилитарный баланс плюсов и минусов». Сам механизм создания ненужной зависимости не становится разумным оттого, что часть участников временно получает облегчение.",
+        counter: "Какое именно количество чужих удовольствий способно задним числом отменить или компенсировать необратимую трагедию одного искалеченного существа?"
+      },
+      {
+        id: "PRATT-A17", block: "A",
+        title: "«Большинство людей искренне говорят, что счастливы и довольны жизнью — значит, жизнь в целом хороша»",
+        diagnosis: "ретроспективное конфабулирование мантры «У меня отличная жизнь» под давлением смещения к позитиву и галлюцинации целей.",
+        reply: "То, что люди говорят о своей жизни задним числом, радикально расходится с их реальным проживанием момента. В эксперименте Томаса Метцингера «Вечный плейлист» аспиранты неделю получали случайные сигналы на телефон и отвечали, хотели бы они повторять именно это мгновение вечно: из 70 замеров на человека набралось от силы 7–8 хороших моментов, а у двоих самых честных — ни одного, но при обсуждении все мгновенно начали конфабулировать оправдания и твердить «у меня отличная жизнь». Мозг под давлением предвзятости существования постоянно «галлюцинирует цели» и закрашивает провалы, чтобы человек продолжал бежать — но это психологический самообман, а не оправдание пронатализма.",
+        counter: "Если проверять свою жизнь случайными замерами прямо в моменте, а не красивыми словами задним числом, сколько часов из последней недели ты бы действительно согласился прожить еще раз?"
+      },
+
+      // Блок B (9)
+      {
+        id: "PRATT-B01", block: "B",
+        title: "«Жизнь неизбежна — раз законы физики ее породили, значит она необходима»",
+        diagnosis: "смешение контингентного факта с необходимым и нейробиологическая тяга мозга к связности.",
+        reply: "Жизнь — контингентный, временный и устранимый паттерн химического хаоса, а не закон бытия. Почти вся наблюдаемая Вселенная обходится без жизни, а те же самые законы физики гарантируют распад, смерть и тепловую смерть космоса. Попытка приписать слепой эволюции ДНК «высшую неизбежность» — лишь стремление мозга искать связный сюжет там, где его нет.",
+        counter: "Если физика породила жизнь на одной планете и оставила безжизненным почти весь остальной космос, почему ты называешь «необходимой» именно жизнь, а не ее отсутствие?"
+      },
+      {
+        id: "PRATT-B02", block: "B",
+        title: "«Природа мудра, а страдания животных в дикой природе — естественный баланс»",
+        diagnosis: "натуралистическая ошибка и парохиализм (избирательное сочувствие).",
+        reply: "Слово «естественно» описывает происхождение процесса, а не его этическую допустимость: паразиты, голод, рак и поедание заживо полностью естественны. Если боль в нервной системе имеет значение у людей и домашних питомцев, она не обнуляется только потому, что происходит в лесу или океане.",
+        counter: "Становится ли острая физическая боль менее реальной для того, кто ее переживает, оттого что ее вызвал хищник или вирус, а не человек?"
+      },
+      {
+        id: "PRATT-B03", block: "B",
+        title: "«Бытие и природа никому ничего не должны — у них нет целей и смысла»",
+        diagnosis: "выдача прямого признания бессмысленности биологического хаоса за аргумент в защиту жизни.",
+        reply: "Фраза о том, что у природы нет цели, смысла и обязательств, ничего не опровергает — напротив, она прямо подтверждает исходный диагноз эфилизма: жизнь представляет собой слепой и неоправданный хаос. Констатация безразличия природы никак не оправдывает решение разумного существа намеренно продолжать этот механизм за чужой счет.",
+        counter: "Каким именно образом отсутствие цели и смысла у природы оправдывает пронатализм и навязывание риска страданий новому существу?"
+      },
+      {
+        id: "PRATT-B04", block: "B",
+        title: "«Но сама „жизнь“ — это нечто возвышенное и прекрасное, как можно быть против жизни?»",
+        diagnosis: "семантическая маскировка реального биологического процесса приукрашенным словом «жизнь».",
+        reply: "Слово «жизнь» работает как эмоциональный фильтр, который прячет реальное содержание процесса за красивой вывеской. Достаточно каждый раз подставлять вместо него точное название — «эволюция ДНК»: слепой механизм, где в дикой природе ради выживания одной взрослой особи десятки и сотни детенышей гибнут от голода, паразитов и хищников. В такой формулировке туман сразу рассеивается, и вопрос об оправданности этого процесса встает без прикрас.",
+        counter: "Если заменить романтичное слово «жизнь» точным описанием работы эволюции ДНК в природе, какие именно аргументы остаются в защиту этого механизма?"
+      },
+      {
+        id: "PRATT-B05", block: "B",
+        title: "«Я рациональный атеист и не верю в Бога, но жизнь все равно ценна и должна продолжаться»",
+        diagnosis: "непоследовательный секуляризм — отказ от религиозных догм при сохранении слепого культа эволюции ДНК.",
+        reply: "Отказаться от веры в Бога, но продолжать обожествлять слепую эволюцию ДНК — значит просто сменить название прежней догмы. Ни природа, ни Вселенная не пекутся о благополучии живого: они проводят этот эксперимент без гарантий, без страховки, без возврата и без компенсации за катастрофы. Эфилизм доводит светский реализм до конца: если тебе действительно что-то дорого, не ставь это между слепой молекулой ДНК и безразличной Вселенной.",
+        counter: "Если ты как атеист признаешь, что у эволюции нет ни цели, ни заботы, ни гарантий безопасности, почему ты продолжаешь защищать ее так, словно она священна?"
+      },
+      {
+        id: "PRATT-B06", block: "B",
+        title: "«На вопрос „зачем рожать“ разум не нужен — естественный отбор сам служит аргументом, а антинаталисты просто вымрут»",
+        diagnosis: "подмена аргумента слепым физическим процессом, двойной стандарт и ложная биологизация убеждений.",
+        reply: "Естественный отбор — не разумная сила и не аргумент, а слепой механизм фильтрации. Заявлять, что «отбор служит аргументом, но разум для ответа не нужен», — значит буквально признавать, что у пронатализма нет разумного обоснования. Не выдерживает проверки и миф о «самоочищении популяции»: каждый ныне живущий сторонник эфилизма родился у родителей-пронаталистов, потому что убеждения передаются не через гены, а через познание и культуру.",
+        counter: "Если естественный отбор сам по себе служит «аргументом», делает ли это разумными и оправданными паразитизм, голод и болезни, которые этот же отбор поддерживает миллионы лет?"
+      },
+      {
+        id: "PRATT-B07", block: "B",
+        title: "«Антинаталисты и эфилисты обречены вымереть — их вытеснят пронаталисты в ходе эволюции»",
+        diagnosis: "ложная биологизация убеждений и миф об абсолютном всемогуществе биологического отбора.",
+        reply: "Новорожденный не обречен ни на способность размножаться, ни на желание иметь детей, ни на пронаталистическое мировоззрение — идеи передаются не через гены, а через познание и культуру, поэтому каждый эфилист родился в пронаталистической среде. Кроме того, полная лестница эволюций — номологическая, химическая, биохимическая, психологическая, эпистемическая, метакогнитивная, технологическая и итоговый номологический распад — показывает, что биологический отбор является далеко не единственным и даже не главным фактором в судьбе жизни. Вера в абсолютное всемогущество ДНК безосновательна, а сам отказ от воспроизводства не противоречит природе, как не противоречат ей кометы, радиация и угасание Солнца.",
+        counter: "Если мировоззрение жестко наследуется биологически, каким образом из поколений пронаталистов постоянно появляются новые сторонники антинатализма и эфилизма?"
+      },
+      {
+        id: "PRATT-B08", block: "B",
+        title: "«Достаточно улучшить человеческое общество, повысить осознанность и перейти на веганство — и проблема страданий будет решена»",
+        diagnosis: "антропоцентрический парохиализм и иллюзия, будто реформа человеческого общества отменяет биосферный масштаб вреда.",
+        reply: "Улучшение жизни людей и отказ от эксплуатации животных важны, но они не закрывают корневую проблему эволюции ДНК. Как метко сформулировал Томас Метцингер, даже если бы все миллиарды людей на планете превратились в просветленных «будд-веганов», нас по-прежнему окружал бы океан чувствующих диких животных, страдающих от голода, паразитов, болезней и хищников — и освободить этот океан от боли не смог бы даже сверхинтеллект. Эфилизм смотрит на всю биосферу целиком, а не только на человеческую витрину.",
+        counter: "Как именно идеальная осознанность и веганство среди людей отменят ежедневные страдания триллионов диких животных в природе?"
+      },
+      {
+        id: "PRATT-B09", block: "B",
+        title: "«Против природы и инстинкта размножения не попрешь — люди обязаны заводить детей, раз это заложено биологически»",
+        diagnosis: "научная безграмотность в понимании врожденного поведения и попытка переложить осознанный выбор на «непреодолимую биологию».",
+        reply: "Как подробно разбирает эволюционный биолог Александр Марков, в строгой этологии «инстинкт» — это сложная многошаговая программа поведения, выполняемая без всякого обучения (как у одиночной роющей осы). У человека таких готовых программ нет вообще: у нас есть лишь простые безусловные рефлексы, гормональные влечения и врожденные предрасположенности, которые собираются в поведение только через обучение и культуру. Ни «материнского», ни «репродуктивного» автоматизма, лишающего человека выбора, не существует — решение о рождении ребенка целиком проходит через кору мозга и осознанную ответственность.",
+        counter: "Если размножение у людей якобы является непреодолимой автоматической программой, каким образом миллионы здоровых людей спокойно пользуются контрацепцией и осознанно решают не заводить детей?"
+      },
+
+      // Блок C (8)
+      {
+        id: "PRATT-C01", block: "C",
+        title: "«В будущем ИИ и генная инженерия уберут боль и построят рай»",
+        diagnosis: "игнорирование двойного назначения технологий и оплата гипотетического чуда реальными жертвами сегодня.",
+        reply: "Любые мощные технологии, способные перекраивать живое, симметрично открывают риск масштабирования страданий в астрономических масштабах, а не гарантируют «рай». Даже если когда-нибудь возникнет шанс на идеальный мир, гипотетическая награда завтра не дает права оплачивать ее гарантированными жертвами сегодня.",
+        counter: "Кто дал право превращать нынешние и будущие поколения в расходный материал ради проекта, успех которого никто не может гарантировать?"
+      },
+      {
+        id: "PRATT-C02", block: "C",
+        title: "«Гедонистический императив и инженерия рая на равных с эфилизмом, раз вечных гарантий нет нигде»",
+        diagnosis: "ложное равенство рисков и побег в «аварийный люк Черного лебедя» после опровержения модели реальности.",
+        reply: "Утопия и отсутствие жизни не играют на равных. Мертвая материя не требует вечной безотказной машины, не нуждается в «рае» и не способна страдать, тогда как «инженерия рая» требует бесконечного безошибочного контроля вопреки энтропии, двойному назначению технологий и сбоям, оплачивая этот проект реальными жертвами уже сегодня. Когда модель техноутопии опровергнута реальностью, у ее сторонников остается лишь ставка на чудо.",
+        counter: "Почему ради проекта, требующего вечной безошибочной работы без единой гарантии, допустимо продолжать оплачивать его реальными страданиями поколений прямо сейчас?"
+      },
+      {
+        id: "PRATT-C03", block: "C",
+        title: "«В других галактиках может быть жизнь не на основе ДНК — значит, прекращение земной жизни бессмысленно или нам нужно спасать космос»",
+        diagnosis: "подмена реальной земной задачи космологическими спекуляциями, игнорирующими физические пределы времени, расстояний и энтропии.",
+        reply: "Диагноз эфилизма не зависит от конкретной химии ДНК: любая чувствующая система, порождающая уязвимость и риск тяжелого вреда самим фактом своего существования, не имеет рационального оправдания. При этом нет ни одной физической модели, позволяющей землянам преодолеть расстояния в сотни миллиардов галактик раньше, чем любые возможные очаги жизни угаснут естественным путем на энтропийной шкале. Недоказанная жизнь за пределами нашей досягаемости никак не оправдывает продолжение гарантированных страданий на Земле.",
+        counter: "Почему гипотетическая и физически недосягаемая жизнь в далеких галактиках должна служить оправданием для продолжения реального, предотвратимого вреда здесь, на Земле?"
+      },
+      {
+        id: "PRATT-C04", block: "C",
+        title: "«Вместо прекращения жизни лучше перевести сознание в постбиотические машины вечного блаженства»",
+        diagnosis: "маскировка гипернатализма под борьбу со страданиями и игнорирование симметрии двойного назначения технологий.",
+        reply: "Ставка на «постбиотические машины блаженства» (о которых предупреждал Томас Метцингер) — это не антинатализм, а гипернатализм. Экспериментировать с технологическим сознанием без исходной нужды и без гарантированного предохранителя — значит ставить на кон астрономические риски. Технологическая мощь, способная создавать беспрецедентное блаженство на беспрецедентные сроки, с ровно такой же силой способна породить беспрецедентную агонию на те же сроки — и у сторонников «инженерии рая» нет ответа на этот барьер эфилизма. Именно поэтому Томас Метцингер настаивает на глобальном моратории на синтетическую феноменологию: не имея надежной теории сознания, человечество не имеет права рисковать появлением каскадов искусственных систем, переживающих свое существование как боль и унижение.",
+        counter: "Какой гарантированный предохранитель исключает, что технология управления сознанием, способная на бесконечное удовольствие, никогда не будет использована или не выйдет из строя в сторону астрономических страданий?"
+      },
+      {
+        id: "PRATT-C05", block: "C",
+        title: "«Риски ИИ и биотехнологий решаемы — достаточно встроить надежные системы безопасности и предохранители»",
+        diagnosis: "игнорирование регресса предохранителей и асимметрии одного фатального сбоя.",
+        reply: "В философии безопасности действует жесткое правило: отсутствие абсолютной защиты означает, что достаточно одного критического сбоя для необратимой катастрофы. Если сами встроенные предохранители и системы контроля не гарантированы от ошибки, злоупотребления или поломки, то правило одного достаточного удара в точности так же действует и на них. Эфилизм указывает, что надежной защитой от катастрофических рисков служит не бесконечная надстройка новых замков, а отказ от запуска самой уязвимой лотереи.",
+        counter: "Кто и чем гарантирует абсолютную безотказность самих «предохранителей» на горизонте столетий — и кто заплатит за ошибку, если они дадут сбой?"
+      },
+      {
+        id: "PRATT-C06", block: "C",
+        title: "«Если появится сверхразумный ИИ, он наверняка захочет вечно развивать жизнь и строить космический рай»",
+        diagnosis: "проекция биологической тяги ДНК к экспансии на гипотетический небиологический интеллект.",
+        reply: "В теории эфилизма вопрос сверхинтеллекта рассматривается лишь как строгая теоретическая оговорка и мысленный эксперимент, а не как практический призыв строить опасные системы вопреки риску двойного назначения технологий. Но даже в этом мысленном эксперименте беспристрастный сверхразум, свободный от эволюционной программы ДНК, увидел бы, что отрицательная валентность — единственная реально весомая величина, а запуск «космической машины удовольствий» бессмыслен и несет риск катастрофического сбоя.",
+        counter: "С чего ты взял, что сверхразум без биологической программы ДНК унаследует приматное желание бесконечно размножаться и гнаться за удовольствием вопреки рискам?"
+      },
+      {
+        id: "PRATT-C07", block: "C",
+        title: "«Материальный и научный прогресс делает жизнь все лучше — бедности и тяжелого труда становится меньше»",
+        diagnosis: "узкая оценка прогресса по комфорту благополучного меньшинства при игнорировании неутолимой гонки мозга, масштаба страданий и «удачи жребия».",
+        reply: "Материальный прогресс действительно сократил долю тяжелого физического труда, но не отменил саму ловушку: как только ослабевает борьба за выживание, на ее место приходит психологическое страдание, потому что мозг устроен для вечной гонки, а не для устойчивого покоя. Одновременно прогресс привел к демографическому взрыву и росту абсолютного числа страдающих людей и животных, а рост технологической мощи приблизил риски катастроф по принципу двойного назначения технологий. Благополучие конкретного комментатора здесь и сейчас — лишь «удача жребия» в детерминированной лотерее, где ты мог оказаться любым другим человеком или диким животным.",
+        counter: "Если прогресс действительно решает проблему страданий, почему при нынешнем уровне технологий общее число страдающих людей и животных на планете только выросло, а риски глобальных катастроф стали выше, чем когда-либо?"
+      },
+      {
+        id: "PRATT-C08", block: "C",
+        title: "«Трансгуманизм, победа над старением и загрузка сознания в машины подарят бессмертие и избавят от страданий»",
+        diagnosis: "коммерческое «метафизическое плацебо» от страха смерти и подмена анализа рисков новой светской религией.",
+        reply: "Человек — единственный биологический вид, чья Я-модель прямо знает о собственной неизбежной смерти, и это порождает глубокую экзистенциальную рану. Как точно показал Томас Метцингер, техно-евангелизм Кремниевой долины и обещания «загрузки сознания» или «победы над старением» — это не научное решение проблемы страдания, а новейшая версия древнего рынка отрицания смертности: светское «метафизическое плацебо», продаваемое в одном комплекте с технологиями. Продление уязвимой жизни и перенос сознания в машины не отменяют ни двойного назначения технологий, ни риска катастрофических сбоев.",
+        counter: "Чем обещание «технологического бессмертия в облаке» принципиально отличается от древних религиозных обещаний вечной жизни — и кто гарантирует, что цифровая система не станет вечной ловушкой страданий?"
+      },
+
+      // Блок D (21)
+      {
+        id: "PRATT-D01", block: "D",
+        title: "«Мы не можем знать абсолютную истину — всегда может прилететь Черный лебедь»",
+        diagnosis: "ошибка «вечно пустого стула» и игнорирование модальной границы.",
+        reply: "«Черный лебедь» возможен среди случайных эмпирических деталей (черные перья у птицы не нарушают законов логики), но бессилен против модальной невозможности и закона непротиворечия: нельзя получить согласие до рождения, нельзя иметь нужду до существования и нельзя отменить уже пережитую агонию. Само правило «во всем нужно сомневаться бесконечно» обнуляет само себя, если применить его к себе же.",
+        counter: "Каково твое собственное рабочее определение «истины» — и почему твой скептицизм освобождает сам себя от собственного же требования сомневаться во всем?"
+      },
+      {
+        id: "PRATT-D02", block: "D",
+        title: "«В познании нет ничего объективного / причинность — это просто фикция мозга»",
+        diagnosis: "самопротиворечивый анализандум и подрыв собственного эксплананса.",
+        reply: "Утверждение «в познании нет ничего объективного» само претендует на объективную истинность; если же это лишь субъективное мнение, оно бессильно оценивать объективную реальность. Точно так же тезис «причинность — это фикция, созданная мозгом» разрушает сам себя в момент произнесения: он отрицает причинность и в той же фразе использует мозг как причину этой фикции. Более того, если мозг якобы непригоден для доказательства объективной реальности, то он ровно так же непригоден для доказательства истинности твоего собственного довода — и даже для доказательства того, что у тебя внутри черепа вообще существует мозг.",
+        counter: "Если причинность нереальна, каким образом твой мозг смог стать причиной иллюзии причинности?"
+      },
+      {
+        id: "PRATT-D03", block: "D",
+        title: "«Вы не докажете, что жизнь не должна существовать (гильотина Юма / деонтика)»",
+        diagnosis: "подмена модальности (реалис против деонтики) и односторонний стандарт доказывания.",
+        reply: "Спор пытаются увести в бесконечную возню вокруг «должного», чтобы затормозить очевидный фактический вывод. Даже если невозможно доказать, что жизнь «не должна» существовать, это ровно в той же мере лишает оснований тезис, что жизнь «должна» существовать — тогда как физический факт боли и одностороннего навязывания риска остается реальным здесь и сейчас.",
+        counter: "Если из фактов нельзя вывести никакое «должно», на каком основании пронатализм берет на себя право запускать новую уязвимую жизнь в риск?"
+      },
+      {
+        id: "PRATT-D04", block: "D",
+        title: "«Этика держится только на „общих целях“ или договоре — без них ничто не плохо объективно»",
+        diagnosis: "подмена объективного фундамента этики (вреда и рациональности) произвольным субъективным соглашением.",
+        reply: "Этике не нужен миф об «общих целях» — ее фундамент составляют два объективных факта: наличие переживаемого вреда и рациональность. Обслуживать временный биологический импульс, в котором изначально нет нужды, ценой чужих страданий одновременно объективно вредно и объективно иррационально, поскольку у такого размена нет никакого состоятельного обоснования. Если посмотреть на поведение ДНК-организмов глазами внешнего беспристрастного интеллекта, вся логическая несостоятельность и слепая импульсивность этого механизма видна без всяких «договоров».",
+        counter: "Если убрать слово «договор», перестает ли причинение тяжелой боли ради минутного биологического импульса быть объективно вредным и не имеющим рационального оправдания?"
+      },
+      {
+        id: "PRATT-D05", block: "D",
+        title: "«Я просто агностик — нам еще недостаточно данных, чтобы делать выводы о жизни»",
+        diagnosis: "ловушка «свободных концов» познания — бесконечное откладывание вывода или отказ принимать уже доказанные факты.",
+        reply: "Мышление часто застревает в одной из двух крайностей: либо в «узлах» — ложных догмах и эмоциональных псевдотеориях, либо в «свободных концах» — бесконечном ожидании новых данных, чтобы никогда не делать вывод. Эфилизм закрывает обе ловушки сразу: он развязывает догматические узлы пронатализма и показывает, что для вывода о неприемлемой цене биологической лотереи ключевые факты уже на столе — боль, уязвимость, отсутствие нужды и невозможность согласия до рождения не требуют бесконечных дополнительных замеров.",
+        counter: "Какие именно новые данные должны появиться, чтобы ты признал, что односторонне навязывать риск тяжелых страданий без нужды и согласия недопустимо?"
+      },
+      {
+        id: "PRATT-D06", block: "D",
+        title: "«А вдруг жизнь есть на других планетах или даже неорганическая материя страдает?»",
+        diagnosis: "опора на недоказанную нулевую гипотезу и уход в бесконечное выдумывание псевдопричин по схеме «Черного лебедя».",
+        reply: "У утверждений о страдающей неорганике или скрытой инопланетной биосфере нет ни одного доказательства — это пустые спекуляции, которые можно плодить до бесконечности, не выстраивая никакой рабочей модели реальности. Как показывает Томас Метцингер, даже бессознательный робот способен строить геометрическую модель собственного тела и адаптироваться к потере конечности, не испытывая никакой боли — приписывать цели и страдания клеткам, растениям или камням означает совершать ошибку проекции человеческого восприятия, отсекаемую бритвой Оккама. Гипотетические «страдающие камни» или неизвестные миры никак не отменяют достоверно известные страдания чувствующих существ здесь и сейчас, на которые мы реально влияем.",
+        counter: "Считаешь ли ты, что мы должны игнорировать реальную боль на Земле только потому, что никто не опроверг фантазию о страдающих камнях?"
+      },
+      {
+        id: "PRATT-D07", block: "D",
+        title: "«Эфилизм поверхностен — у него нет онтологии, эпистемологии и метафизики»",
+        diagnosis: "подмена разбора по существу голословным ярлыком при незнании базового фундамента эфилизма.",
+        reply: "У эфилизма выстроена цельная система по всем трем уровням: в онтологии — прозрачность физического переживания боли и реального вреда, в эпистемологии — выход за пределы личного субъективного пузыря через метапознание, модальную логику и разбор самопротиворечивости скептицизма, в метафизике — модель номологического детерминированного хаоса. Сама этика при этом сводится к предельно ясной связке «проблемы и решения», без лишней мистики и словесной шелухи.",
+        counter: "Что именно находится за пределами связки «проблема и решение» — и какую конкретную посылку эфилизма ты готов разобрать по существу?"
+      },
+      {
+        id: "PRATT-D08", block: "D",
+        title: "«Истина о жизни у каждого своя — она такая, какой ты сам захочешь ее видеть»",
+        diagnosis: "подмена истины выдачей желаемого за действительное и превращение биологической жизни в неприкасаемую догму.",
+        reply: "Истина не подстраивается под желания и не превращается в то, во что удобно верить. Реальность острой боли, старения и смерти существует независимо от личных фантазий о «своей правде». Попытка выдать желаемое за действительное лишь маскирует слепую привязанность к догме ДНК и не опровергает ни одного фактического вывода эфилизма.",
+        counter: "Если «истина у каждого своя», перестает ли острая физическая боль существовать оттого, что ты решишь считать ее иллюзией?"
+      },
+      {
+        id: "PRATT-D09", block: "D",
+        title: "«Существует бесконечная мультивселенная или симуляция, где все повторится и наши законы логики не работают»",
+        diagnosis: "опора на нефальсифицируемую спекуляцию («невидимую сущность») и самопротиворечивая попытка отменить модальную логику с помощью самой логики.",
+        reply: "Гипотезу мультивселенной или симуляции невозможно ни подтвердить, ни фальсифицировать — с точки зрения проверяемого знания она ничем не отличается от веры в невидимые сущности. Не работает и уловка «в другой вселенной законы логики могут не действовать»: само утверждение «таково положение дел, что там логика не работает» уже опирается на модальную логику, иначе оно вообще ничего не утверждает. Ссылки на недоказуемые параллельные миры никак не отменяют и не оправдывают реальные страдания, которые предотвратимы в единственной наблюдаемой и доступной нам Вселенной.",
+        counter: "Каким конкретным экспериментом можно подтвердить мультивселенную — и как твое утверждение о «мире без логики» может быть истинным, не опираясь на ту самую логику?"
+      },
+      {
+        id: "PRATT-D10", block: "D",
+        title: "«Мы сами наделяем жизнь предикатами — докажите, что вред и ценность присущи ей сами по себе»",
+        diagnosis: "одностороннее перекладывание бремени доказательства без определения собственных критериев проверки.",
+        reply: "Субъективисты постоянно требуют от эфилизма соответствовать их собственным критериям, но сами никогда не формулируют эти критерии и не предъявляют никакой защиты своей позиции. Пока оппонент прячется в атаке за словесными требованиями, он не сделал даже первого шага к тому, чтобы оправдать пронатализм и продолжение биологической лотереи.",
+        counter: "В чем именно твой четкий критерий различия между тем, чем мы «наделяем» жизнь, и тем, чем она «обладает» сама по себе — и как твой ответ оправдывает пронатализм?"
+      },
+      {
+        id: "PRATT-D11", block: "D",
+        title: "«Эфилизм опирается на субъективную мораль, а логика и понятия не состоят из атомов»",
+        diagnosis: "подмена объективной субстратной этики архаичной «моралью» и самоподрывное отрицание логики с помощью самой логики.",
+        reply: "Числа и понятия не обязаны состоять из атомов — они отражают реальные конфигурации материи и физические ограничения, которым она подчиняется, а попытка опровергнуть логику сама опирается на логику. Эфилизм вообще не нуждается в архаичной бытовой «морали»: его опора — объективная ноцицепция и отрицательная валентность, физически заданные для носителя устройством нервной системы, а не выдуманные субъектом, плюс двойной предохранитель несоздания.",
+        counter: "Если ты не опираешься на логику, чтобы сформулировать свой довод, то чем именно ты пользуешься — и какой содержательный аргумент ты можешь предъявить в защиту продолжения эксперимента ДНК?"
+      },
+      {
+        id: "PRATT-D12", block: "D",
+        title: "«Наука еще не все открыла, а за физикой есть метафизика — вдруг найдется факт, оправдывающий жизнь»",
+        diagnosis: "смешение тривиальных контингентностей с фундаментальными законами и использование «метафизики» как бога белых пятен.",
+        reply: "Неизвестными остаются лишь тривиальные контингентности — вроде подсчета, сколько именно пятнышек на всех божьих коровках на Земле, — а не фундаментальные факты устройства реальности. Никакая подобная деталь не способна отменить боль, отсутствие нужды до рождения и невозможность согласия. Ссылка на «метафизику за пределами физики» лишена и экспланандума, и эксплананса и служит лишь очередным богом белых пятен для тех, кто без единого основания держит «пустой стул» в ожидании оправдания ДНК.",
+        counter: "На каком основании ты утверждаешь, что этот «пустой стул» для оправдания жизни вообще существует — и можешь ли объяснить, каким образом твоя «метафизика» действует за пределами физических законов?"
+      },
+      {
+        id: "PRATT-D13", block: "D",
+        title: "«А вдруг из-за эффекта бабочки твой отказ от размножения случайно приведет к тысяче новых рождений позже?»",
+        diagnosis: "доведение неопределенности до абсурда по схеме бесконечных «Черных лебедей», парализующее любую рациональную оценку.",
+        reply: "По такой логике даже обычное моргание глазами способно запустить непредсказуемую микроцепь последствий, которая перечеркнет и пронатализм, и эфилизм одновременно. Опираться на бесконечные вымышленные цепочки «эффекта бабочки» невозможно — они парализуют вообще любое решение в мире. Рациональная этика оценивает прямые, предсказуемые последствия наших действий, а не бесконечно далекие гадания.",
+        counter: "Если принимать всерьез аргумент «эффекта бабочки», значит ли это, что нельзя воздерживаться вообще ни от какого очевидного вреда, потому что последствия через сто лет непредсказуемы?"
+      },
+      {
+        id: "PRATT-D14", block: "D",
+        title: "«Сознание не исчезает благодаря „общей субъективности“ — после смерти опыт просто продолжится в другом существе»",
+        diagnosis: "утешительная конструкция против страха смерти, подменяющая уникальное сознание недоказанным «общим сознанием» и нарушающая принцип уникальной сигнатуры событий.",
+        reply: "Продолжение чужого сознания — не продолжение твоего уникального сознания. Если «раз сознание есть сейчас, оно словно было всегда», то ровно так же после его исчезновения оно словно никогда не существовало — это полное феноменальное обнуление, а не бессмертие. Более того, понятие «подлинно общего» без различий порождает парадокс события: любое событие требует изменения и уникальной сигнатуры, поэтому «обезличенной общей субъективности» в физическом мире не существует — и эта гипотеза все равно никак не оправдывает пронатализм.",
+        counter: "На каком основании ты утверждаешь, что твое уникальное сознание связано с неким «общим сознанием» — и что произойдет с твоей моделью, когда физические условия во Вселенной сделают сознание невозможным?"
+      },
+      {
+        id: "PRATT-D15", block: "D",
+        title: "«Мы не имеем прямого доступа к реальности — истина и боль зависят от языка, слов и социальных схем»",
+        diagnosis: "языковой конструктивизм и «аналитическая схоластика», подменяющая реальные эмпирические и феноменологические факты играми со словами.",
+        reply: "Как точно отметил Томас Метцингер, познание через модели и репрезентации не делает знание выдумкой — точно отображать реальность и значит ее знать. Слова и язык лишь передают истину, а не диктуют ее: нельзя «отменить» сознание или физическую боль, просто сменив способ говорить о них. Более того, любая попытка переопределить истину как «языковую схему» сама молча опирается на базовый критерий реального положения дел — что происходит на самом деле, а что нет — и тем самым подтверждает объективность, которую пытается отрицать.",
+        counter: "Если истина — это лишь языковая схема, то твое собственное утверждение о «языковых схемах» описывает реальное положение дел, или это тоже пустая игра слов?"
+      },
+      {
+        id: "PRATT-D16", block: "D",
+        title: "«Если вы называете жизнь и Вселенную бесцельными, значит сами тайно ждете от них цели»",
+        diagnosis: "кабинетное психологизирование и ложная подмена фактического описания реальности приписанными «ожиданиями».",
+        reply: "Утверждение, что у Вселенной нет разумного замысла или что у человека есть мозг, а у Вселенной мозга нет, — это точное описание реального положения дел. Сопоставлять один элемент реальности с другим не является ни ложью, ни логической ошибкой. Приписывать эфилизму «скрытое ожидание космической цели» — лишь попытка уйти от разбора фактов в дешевое психологизирование.",
+        counter: "Если я констатирую, что у камня нет зрения, означает ли это, что я тайно жду от камня способности видеть?"
+      },
+      {
+        id: "PRATT-D17", block: "D",
+        title: "«Если мир детерминирован, наши решения ничего не значат — а если есть свобода воли, люди сами за себя отвечают»",
+        diagnosis: "смешение детерминизма с фатализмом и попытка выдать полную зависимость от невыбранных причин за «свободу воли».",
+        reply: "Детерминизм не равен фатализму: одни факты неизменны, но другие контингентны и зависят от наших действий, поэтому разница между рациональным и иррациональным решением имеет прямое практическое значение. С другой стороны, «свобода воли» ломается на трех шагах: в причинно-следственном мире она логически невозможна как «треугольный круг», при отказе от причинности непонятно, как «не-причина» способна что-то вызвать, а ссылка на «случайность» лишь означает, что исход определен случайностью, а не свободной волей. В любом случае отсутствие «магической свободы» не снимает факта боли и не оправдывает запуск новых уязвимых жизней.",
+        counter: "Если детерминизм якобы обесценивает любые действия, почему ты сам опираешься на логику и пытаешься кого-то переубедить в этом споре?"
+      },
+      {
+        id: "PRATT-D18", block: "D",
+        title: "«Если Вселенная циклична и жизнь будет бесконечно возвращаться, то эфилизм бессмыслен»",
+        diagnosis: "опора на недоказанную гипотезу вечного возвращения и подмена предотвратимого вреда здесь и сейчас космическим фатализмом.",
+        reply: "Гипотеза «бесконечного возвращения» — недоказанная нулевая гипотеза, построенная на непроверенной склейке понятий «количество» и «никогда не останавливается». Но даже при неполноте данных логика однозначна: если вечное возвращение ложно, отказ от воспроизводства навсегда закрывает проблему; если же оно истинно, все равно не появляется ни одного разумного довода множить страдания здесь и сейчас. Космологические гадания никак не оправдывают пронатализм.",
+        counter: "Если гипотетическая цикличность Вселенной якобы обесценивает предотвращение страданий, означает ли это, что и помогать страдающим сегодня тоже бессмысленно?"
+      },
+      {
+        id: "PRATT-D19", block: "D",
+        title: "«Ты сам продукт эволюции и ДНК — как ты можешь судить эволюцию и считать себя умнее природы?»",
+        diagnosis: "смешение происхождения мозга с границами его познавательных возможностей и игнорирование метапознания.",
+        reply: "Эволюция действительно породила мозг как слепой инструмент выживания, но побочным эффектом его сложности стало метапознание — способность осознавать и проверять собственные мысли, влечения и программы. Именно метапознание позволяет человеку не просто бегать пешкой по коридорам биологического лабиринта, а подняться над ним, оценить и разобрать устройство самого лабиринта. Сам факт того, что разум способен выявлять и исправлять ошибки слепой биологии, опровергает миф о том, будто продукт эволюции обязан безропотно ей служить.",
+        counter: "Считаешь ли ты, что врач, чей организм тоже создан эволюцией, не имеет права лечить естественные болезни, потому что он сам «продукт природы»?"
+      },
+      {
+        id: "PRATT-D20", block: "D",
+        title: "«Боль и ценность субъективны — раз одному приятно, а другому больно, значит это просто личное мнение»",
+        diagnosis: "смешение эпистемологии с феноменологией и подмена реляционной объективности вреда «личным вкусом».",
+        reply: "Бывают ложные убеждения и ложные мнения, но не бывает «ложной боли»: переживание боли — это физическое событие во Вселенной, которое нельзя задним числом переспорить новыми аргументами, поэтому феноменология перекрывает эпистемологию. Отрицательная валентность определена для субъекта устройством его нервной системы, а не придумана им по прихоти. Если у одного человека арахисовое масло вызывает насыщение, а у другого — тяжелую аллергию, различие реакций не превращает острую боль и вред в «субъективное мнение».",
+        counter: "Если два человека по-разному реагируют на один и тот же аллерген, делает ли это острую боль и удушье пострадавшего «просто его мнением»?"
+      },
+      {
+        id: "PRATT-D21", block: "D",
+        title: "«Сознание и боль — это просто электрические импульсы и механическая модель в мозге, в них нет никакой реальной ценности»",
+        diagnosis: "редукционистский нигилизм и подмена феноменально прозрачного переживания «непрозрачной» механической схемой.",
+        reply: "Согласно концепции феноменальной прозрачности Томаса Метцингера, мы видим птицу за окном, а не само стекло: сознание устроено так, что не способно силой мысли «отключить» реальность переживаемой боли и увидеть ее как набор безразличных сигналов. Нельзя «продумать себя наружу» из острой боли. Пока живые существа существуют в режиме прозрачного сознания, их страдание неоспоримо реально, а попытка списать его в «просто электрохимию» — пустой кабинетный анализандум.",
+        counter: "Если боль — это «всего лишь безразличные импульсы и модель в мозге», готов ли ты прямо сейчас доказать это на себе, отключив ее реальность одной лишь силой мысли?"
+      },
+
+      // Блок E (7)
+      {
+        id: "PRATT-E01", block: "E",
+        title: "«Посмотрите на эти жесткие цитаты Гэри и эфилистов — они опасные фанатики»",
+        diagnosis: "выдергивание цитат из контекста философских мысленных экспериментов о размене вреда.",
+        reply: "Выдергивать резкие формулировки из философского разбора размена вреда, чтобы выдать их за призыв к преступлению, — дешевый прием. В том же самом жанре мысленных экспериментов существует классический рассказ «Уходящие из Омеласа» Урсулы Ле Гуин — и в нем именно пронаталисты и утописты фактически признают готовность мириться с пыткой ребенка ради сохранения своего «прекрасного мира».",
+        counter: "Ты готов оценивать аргумент по его полному контексту и логике, или спор сводится к охоте на удобные вырезки?"
+      },
+      {
+        id: "PRATT-E02", block: "E",
+        title: "«Эфилизм — бред маргиналов, раз большинство человечества считает жизнь благом»",
+        diagnosis: "апелляция к большинству, гипернормализация и эффект Даннинга-Крюгера.",
+        reply: "Массовость убеждения никогда не была критерием истины. Нейрофилософия Томаса Метцингера объясняет этот феномен предельно ясно: эволюция оптимизировала человеческую Я-модель не под научную истину, а под копирование генов, встроив в нее оптимистическое искажение и предвзятость существования — готовность держаться за бытие любой ценой, даже вопреки рациональности. С ровно такой же самоуверенностью большинство в разные эпохи считало нормой охоту на ведьм, рабство и даже рекламировало сигареты как средство для здоровья. Когда позицию эфилизма высмеивают, не разобравшись в ее базовых посылках и логическом выводе, это не опровержение, а наглядный пример эффекта Даннинга-Крюгера и слепой веры в привычный консенсус.",
+        counter: "Можешь назвать хотя бы одну конкретную посылку эфилизма, в которой ты видишь логическую ошибку, вместо того чтобы ссылаться на мнение большинства?"
+      },
+      {
+        id: "PRATT-E03", block: "E",
+        title: "«Эфилизм — это просто пессимизм и мрачный взгляд на мир»",
+        diagnosis: "сведение истины к личному настрою и подмена критерия «верно или неверно» эмоциональной шкалой «оптимизм или пессимизм».",
+        reply: "Оптимизм и пессимизм — ложная шкала для оценки реальности, которая переводит разговор о фактах в разговор о настроении и вкусах. Единственный рабочий критерий для любой модели реальности — верна она или неверна, а не «позитивна» она или «негативна». Эфилизм опирается на реализм и проверяемые факты о цене биологической жизни; то, насколько неприятным кажется этот вывод, никак не отменяет его точности.",
+        counter: "Если диагноз врача звучит мрачно, делает ли это диагноз «пессимизмом» — или значение имеет только то, верен он или ошибочен?"
+      },
+      {
+        id: "PRATT-E04", block: "E",
+        title: "«Эфилизм — это высокомерие и гордыня: у людей нет права решать судьбу всей жизни»",
+        diagnosis: "перекладывание бремени доказательства, двойной стандарт понятия «права» и ложная беспристрастность.",
+        reply: "Эфилизм не добавляет гордыню — он вычитает гордыню пронатализма. Именно сторонники размножения односторонне запускают новые чувствующие жизни в риск, так и не доказав до запуска, что этот эксперимент оправдан. Ни Вселенная, ни молекула ДНК никогда не получали никакого «права» порождать страдания: пустота на месте прав, цели и предохранителей у слепой природы — не повод для мнимой беспристрастности. Как точно заметил Гэри, спор идет не об уделе человека, а об уделе всего живого.",
+        counter: "На каком основании ты отказываешь эфилизму в праве ставить вопрос о прекращении вреда, но молча признаешь за слепой эволюцией ДНК «право» бесконечно множить страдания — ты за пронатализм, за антинатализм или просто прячешься?"
+      },
+      {
+        id: "PRATT-E05", block: "E",
+        title: "«Эфилизм — это просто эмоциональная негативная оценка через призму человеческих моральных фикций»",
+        diagnosis: "попытка свести логическую несостоятельность пронатализма к «эмоциям» и «моральным фикциям», замалчивая полную иррациональность самого эксперимента ДНК.",
+        reply: "Проблема пронатализма и продолжения эволюции ДНК заключается не только в этической стороне — у них в принципе нет ни одного рационального аргумента в свою защиту, и они не выдерживают базовой проверки реальностью. Эфилизм опирается на трезвый разбор фактов и логической состоятельности, а не на эмоции. Если же оппонент готов объявить «человеческой фикцией» саму рациональность и требование связного аргумента, то его собственный комментарий мгновенно теряет всякую силу.",
+        counter: "Ты действительно считаешь, что требование рационального и логически связного обоснования — это тоже «моральная фикция», или все-таки готов предъявить хоть один состоятельный довод в защиту пронатализма?"
+      },
+      {
+        id: "PRATT-E06", block: "E",
+        title: "«Эфилизм — это призыв к геноциду и насилию над живым»",
+        diagnosis: "подмена добровольного несоздания насилием и полная слепота к реальному масштабу вреда эволюции ДНК.",
+        reply: "Эфилизм не призывает к насилию над уже живущими — речь идет о добровольном отказе от воспроизводства новой уязвимости. Люди, которые бросаются громкими человекоцентричными ярлыками, обычно даже на десятую долю процента не посчитали реальную математику Кембрийского взрыва: более 500 миллионов лет непрерывного хищничества, паразитизма, голода и болезней, которые обыватель свел к уютной картинке «круга жизни». Единственная альтернатива критике этого механизма — молчаливое пособничество его бесконечному продолжению.",
+        counter: "Почему мысль о ненасильственном отказе от воспроизводства вызывает у тебя ужас, а 500 миллионов лет реальных страданий в дикой природе ты спокойно называешь «нормой»?"
+      },
+      {
+        id: "PRATT-E07", block: "E",
+        title: "«Эфилизм и антинатализм — это такой же культ смерти, как пронатализм — культ жизни»",
+        diagnosis: "ложная симметрия между догматическими «картами поклонения» и «нулевыми картами» отказа от пресуппозиций.",
+        reply: "Отсутствие жизни не способно промывать мозги или вшивать биологические программы — монополия на программирование принадлежит исключительно эволюции ДНК. Если выложить на стол все «карты поклонения» (поклонение природе, ДНК, жизни, удовольствию, страданию, эго и самому существованию) и противопоставить им «нулевые карты» — отказ от поклонения, догмы и пресуппозиции, — то при взаимном сбросе всех догматических карт эфилизм побеждает на нулевых картах, не требуя, чтобы что-то «должно было» существовать. Пронатализм же в этой точке мгновенно пасует, потому что не способен держаться без той или иной догмы поклонения.",
+        counter: "Если убрать с обеих сторон все догмы и любые формы поклонения, какой рациональный аргумент остается у пронатализма, чтобы запускать новые жизни?"
+      }
+    ];
+
+    // Safe localStorage helpers
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // ignore storage errors in restricted contexts
+      }
+    }
+
+    const state = {
+      query: "",
+      block: "ALL",
+      expandedIds: new Set(["PRATT-A01"]),
+      favorites: new Set(loadJSON("efilism_pratt_favs", [])),
+      theme: loadJSON("efilism_pratt_theme", "dark"),
+      randomCardId: null
+    };
+
+    // DOM refs
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const filterPills = document.getElementById("filterPills");
+    const cardsContainer = document.getElementById("cardsContainer");
+    const resultsSummary = document.getElementById("resultsSummary");
+    const totalCountEl = document.getElementById("totalCount");
+    const favStatCountEl = document.getElementById("favStatCount");
+    const expandAllBtn = document.getElementById("expandAllBtn");
+    const collapseAllBtn = document.getElementById("collapseAllBtn");
+    const themeBtn = document.getElementById("themeBtn");
+    const randomBtn = document.getElementById("randomBtn");
+    const randomModal = document.getElementById("randomModal");
+    const randomModalBody = document.getElementById("randomModalBody");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const toastEl = document.getElementById("toast");
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2200);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast(successMsg),
+          () => fallbackCopy(text, successMsg)
+        );
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("Не удалось скопировать текст");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      if (!query) return safe;
+      const escapedQ = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const re = new RegExp("(" + escapedQ + ")", "gi");
+      return safe.replace(re, "<mark>$1</mark>");
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      themeBtn.textContent = state.theme === "dark" ? "Светлая тема" : "Темная тема";
+      saveJSON("efilism_pratt_theme", state.theme);
+    }
+
+    function getFilteredCards() {
+      const q = state.query.trim().toLowerCase();
+      return CARDS.filter(card => {
+        if (state.block === "FAV" && !state.favorites.has(card.id)) return false;
+        if (state.block !== "ALL" && state.block !== "FAV" && card.block !== state.block) return false;
+        if (!q) return true;
+        const haystack = (
+          card.id + " " + card.title + " " + card.diagnosis + " " + card.reply + " " + card.counter
+        ).toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    function renderFilters() {
+      const counts = { ALL: CARDS.length, FAV: state.favorites.size };
+      BLOCKS.forEach(b => {
+        counts[b.id] = CARDS.filter(c => c.block === b.id).length;
+      });
+
+      const pills = [
+        { id: "ALL", text: "Все карточки", count: counts.ALL },
+        ...BLOCKS.map(b => ({ id: b.id, text: b.label, count: counts[b.id] })),
+        { id: "FAV", text: "★ Избранное", count: counts.FAV }
+      ];
+
+      filterPills.innerHTML = pills.map(p => `
+        <button type="button" class="pill ${state.block === p.id ? "active" : ""}" data-block="${p.id}">
+          <span>${p.text}</span>
+          <span class="pill-count">${p.count}</span>
+        </button>
+      `).join("");
+
+      favStatCountEl.textContent = String(state.favorites.size);
+      totalCountEl.textContent = String(CARDS.length);
+    }
+
+    function renderCardHtml(card, q) {
+      const isOpen = state.expandedIds.has(card.id) || q.length > 0;
+      const isFav = state.favorites.has(card.id);
+      return `
+        <article class="card ${isOpen ? "open" : ""}" id="${card.id}" data-id="${card.id}">
+          <div class="card-head" role="button" tabindex="0" aria-expanded="${isOpen}" data-action="toggle" data-id="${card.id}">
+            <div class="card-head-left">
+              <div class="card-meta-line">
+                <span class="card-code badge-${card.block}">${highlightText(card.id, q)}</span>
+              </div>
+              <div class="card-title">${highlightText(card.title, q)}</div>
+              <div class="card-diag-preview">Диагноз: ${highlightText(card.diagnosis, q)}</div>
+            </div>
+            <div class="card-head-right">
+              <button
+                type="button"
+                class="star-btn ${isFav ? "starred" : ""}"
+                data-action="star"
+                data-id="${card.id}"
+                title="${isFav ? "Убрать из избранного" : "Добавить в избранное"}"
+                aria-label="${isFav ? "Убрать из избранного" : "Добавить в избранное"}"
+              >${isFav ? "★" : "☆"}</button>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="field-grid">
+              <div class="field field-reply">
+                <div class="field-label">Ответ для чата</div>
+                <div class="field-text">${highlightText(card.reply, q)}</div>
+              </div>
+              <div class="field field-counter">
+                <div class="field-label">Контрвопрос</div>
+                <div class="field-text">${highlightText(card.counter, q)}</div>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-action="copy-reply" data-id="${card.id}">Копировать ответ</button>
+              <button type="button" class="btn btn-sm" data-action="copy-both" data-id="${card.id}">Ответ + контрвопрос</button>
+              <button type="button" class="btn btn-sm" data-action="copy-link" data-id="${card.id}">Ссылка #${card.id}</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCards() {
+      const filtered = getFilteredCards();
+      const q = state.query.trim();
+
+      clearSearchBtn.classList.toggle("visible", q.length > 0);
+      resultsSummary.textContent = `Показано: ${filtered.length} из ${CARDS.length} карточек`;
+
+      if (filtered.length === 0) {
+        cardsContainer.innerHTML = `
+          <div class="empty-state">
+            <h3>Ничего не найдено</h3>
+            <p>${state.block === "FAV" && !q
+              ? "В избранном пока нет карточек. Нажмите на звездочку у нужной карточки, чтобы закрепить ее здесь."
+              : "Попробуйте изменить поисковый запрос или сбросить фильтр по блокам."
+            }</p>
+          </div>
+        `;
+        return;
+      }
+
+      const grouped = BLOCKS.map(b => ({
+        block: b,
+        items: filtered.filter(c => c.block === b.id)
+      })).filter(g => g.items.length > 0);
+
+      cardsContainer.innerHTML = grouped.map(g => `
+        <section class="block-section">
+          <div class="block-header">
+            <div class="block-title-wrap">
+              <span class="block-badge badge-${g.block.id}">${g.block.label} · ${g.items.length}</span>
+              <h2 class="block-title">${g.block.name}</h2>
+            </div>
+          </div>
+          <div class="cards-grid">
+            ${g.items.map(card => renderCardHtml(card, q)).join("")}
+          </div>
+        </section>
+      `).join("");
+    }
+
+    function renderAll() {
+      renderFilters();
+      renderCards();
+    }
+
+    function openRandomModal() {
+      const pool = getFilteredCards();
+      const source = pool.length > 0 ? pool : CARDS;
+      let pick = source[Math.floor(Math.random() * source.length)];
+      if (source.length > 1 && pick.id === state.randomCardId) {
+        pick = source[(source.indexOf(pick) + 1) % source.length];
+      }
+      state.randomCardId = pick.id;
+      const blockObj = BLOCKS.find(b => b.id === pick.block);
+      randomModalBody.innerHTML = `
+        <div style="margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <span class="card-code badge-${pick.block}">${pick.id}</span>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">${blockObj ? blockObj.name : ""}</span>
+        </div>
+        <div style="font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; line-height: 1.4;">${escapeHtml(pick.title)}</div>
+        <div style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px;"><strong>Диагноз:</strong> ${escapeHtml(pick.diagnosis)}</div>
+        <div class="field-grid">
+          <div class="field field-reply">
+            <div class="field-label">Ответ для чата</div>
+            <div class="field-text">${escapeHtml(pick.reply)}</div>
+          </div>
+          <div class="field field-counter">
+            <div class="field-label">Контрвопрос</div>
+            <div class="field-text">${escapeHtml(pick.counter)}</div>
+          </div>
+        </div>
+        <div class="card-actions" style="margin-top: 16px;">
+          <button type="button" class="btn btn-primary btn-sm" data-modal-action="copy-reply" data-id="${pick.id}">Копировать ответ</button>
+          <button type="button" class="btn btn-sm" data-modal-action="copy-both" data-id="${pick.id}">Ответ + контрвопрос</button>
+          <button type="button" class="btn btn-sm" data-modal-action="next">Следующая случайная</button>
+        </div>
+      `;
+      randomModal.classList.add("open");
+    }
+
+    function closeRandomModal() {
+      randomModal.classList.remove("open");
+    }
+
+    function jumpToHash() {
+      const rawHash = (window.location.hash || "").replace(/^#/, "").trim().toUpperCase();
+      if (!rawHash) return;
+      const found = CARDS.find(c => c.id === rawHash);
+      if (!found) return;
+      state.block = "ALL";
+      state.query = "";
+      searchInput.value = "";
+      state.expandedIds.add(found.id);
+      renderAll();
+      const el = document.getElementById(found.id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.classList.add("target-flash");
+        setTimeout(() => el.classList.remove("target-flash"), 2000);
+      }
+    }
+
+    // Event listeners
+    searchInput.addEventListener("input", e => {
+      state.query = e.target.value;
+      renderCards();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      state.query = "";
+      searchInput.value = "";
+      renderCards();
+      searchInput.focus();
+    });
+
+    filterPills.addEventListener("click", e => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      state.block = btn.getAttribute("data-block");
+      renderAll();
+    });
+
+    cardsContainer.addEventListener("click", e => {
+      const starBtn = e.target.closest("[data-action='star']");
+      if (starBtn) {
+        e.stopPropagation();
+        const id = starBtn.getAttribute("data-id");
+        if (state.favorites.has(id)) {
+          state.favorites.delete(id);
+          showToast(`Убрано из избранного: ${id}`);
+        } else {
+          state.favorites.add(id);
+          showToast(`Добавлено в избранное: ${id}`);
+        }
+        saveJSON("efilism_pratt_favs", Array.from(state.favorites));
+        renderAll();
+        return;
+      }
+
+      const actionBtn = e.target.closest("[data-action='copy-reply'], [data-action='copy-both'], [data-action='copy-link']");
+      if (actionBtn) {
+        const id = actionBtn.getAttribute("data-id");
+        const act = actionBtn.getAttribute("data-action");
+        const card = CARDS.find(c => c.id === id);
+        if (!card) return;
+        if (act === "copy-reply") {
+          copyText(card.reply, `Ответ ${card.id} скопирован`);
+        } else if (act === "copy-both") {
+          copyText(card.reply + "\n\n" + card.counter, `Ответ и контрвопрос ${card.id} скопированы`);
+        } else if (act === "copy-link") {
+          try {
+            window.history.replaceState(null, "", "#" + card.id);
+          } catch (err) {
+            window.location.hash = card.id;
+          }
+          const url = window.location.href.startsWith("http")
+            ? window.location.href
+            : "#" + card.id;
+          copyText(url, `Ссылка ${card.id} скопирована`);
+        }
+        return;
+      }
+
+      const head = e.target.closest("[data-action='toggle']");
+      if (head) {
+        const id = head.getAttribute("data-id");
+        if (state.expandedIds.has(id)) {
+          state.expandedIds.delete(id);
+        } else {
+          state.expandedIds.add(id);
+        }
+        renderCards();
+      }
+    });
+
+    cardsContainer.addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const head = e.target.closest("[data-action='toggle']");
+      if (!head || e.target.closest("[data-action='star']")) return;
+      e.preventDefault();
+      const id = head.getAttribute("data-id");
+      if (state.expandedIds.has(id)) {
+        state.expandedIds.delete(id);
+      } else {
+        state.expandedIds.add(id);
+      }
+      renderCards();
+    });
+
+    expandAllBtn.addEventListener("click", () => {
+      getFilteredCards().forEach(c => state.expandedIds.add(c.id));
+      renderCards();
+    });
+
+    collapseAllBtn.addEventListener("click", () => {
+      state.expandedIds.clear();
+      renderCards();
+    });
+
+    themeBtn.addEventListener("click", () => {
+      applyTheme(state.theme === "dark" ? "light" : "dark");
+    });
+
+    randomBtn.addEventListener("click", openRandomModal);
+    closeModalBtn.addEventListener("click", closeRandomModal);
+    randomModal.addEventListener("click", e => {
+      if (e.target === randomModal) {
+        closeRandomModal();
+        return;
+      }
+      const btn = e.target.closest("[data-modal-action]");
+      if (!btn) return;
+      const act = btn.getAttribute("data-modal-action");
+      if (act === "next") {
+        openRandomModal();
+        return;
+      }
+      const id = btn.getAttribute("data-id");
+      const card = CARDS.find(c => c.id === id);
+      if (!card) return;
+      if (act === "copy-reply") {
+        copyText(card.reply, `Ответ ${card.id} скопирован`);
+      } else if (act === "copy-both") {
+        copyText(card.reply + "\n\n" + card.counter, `Ответ и контрвопрос ${card.id} скопированы`);
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "/" && document.activeElement !== searchInput && !randomModal.classList.contains("open")) {
+        e.preventDefault();
+        searchInput.focus();
+      } else if (e.key === "Escape") {
+        if (randomModal.classList.contains("open")) {
+          closeRandomModal();
+        } else if (state.query) {
+          state.query = "";
+          searchInput.value = "";
+          renderCards();
+        }
+      }
+    });
+
+    window.addEventListener("hashchange", jumpToHash);
+
+    // Init
+    applyTheme(state.theme);
+    renderAll();
+    jumpToHash();
+  </script>
+</body>
+</html>
