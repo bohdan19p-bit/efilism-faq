@@ -909,6 +909,113 @@
       [data-theme="light"] .site-tab { border-color: #d8dee9; }
       .blocks-grid { grid-template-columns: 1fr; }
     }
+
+    /* Mobile & Desktop UX Polish */
+    .stat-btn {
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      font-family: inherit;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+    .stat-btn:hover {
+      border-color: var(--accent, #60a5fa);
+      transform: translateY(-1px);
+    }
+    .controls {
+      top: 6px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .search-row {
+      margin-bottom: 8px;
+    }
+    .quick-pills-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .quick-pills-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .quick-pills-scroll .pill {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+    }
+    .blocks-directory {
+      background: var(--bg-elevated, #121722);
+      border: 1px solid var(--border, #252f42);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    [data-theme="light"] .blocks-directory {
+      background: #ffffff;
+      border-color: #dce3ee;
+    }
+    .blocks-dir-summary {
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      padding: 12px 15px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text, #e6edf7);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .blocks-dir-summary::-webkit-details-marker { display: none; }
+    .dir-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted, #9aa8bf);
+      transition: transform 0.18s ease;
+      flex-shrink: 0;
+    }
+    .blocks-directory[open] .dir-chevron {
+      transform: rotate(180deg);
+    }
+    .blocks-directory .blocks-grid {
+      padding: 0 12px 12px;
+    }
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 60;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--border, #252f42);
+      background: var(--bg-elevated, #161d2b);
+      color: var(--text, #e6edf7);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .scroll-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    [data-theme="light"] .scroll-top-btn {
+      background: #1B365D;
+      color: #ffffff;
+      border-color: #1B365D;
+    }
   </style>
 </head>
 <body>
@@ -927,9 +1034,9 @@
         Справочник частых возражений, клише и софистических уверток против эфилизма — философии абсолютного антинатализма. Быстрый поиск, фильтрация по тематическим блокам и копирование готовых ответов в один клик для Telegram, YouTube и TikTok.
       </p>
       <div class="stats-row" id="statsRow">
-        <span class="stat-chip">Всего карточек: <strong id="totalCount">62</strong></span>
-        <span class="stat-chip">Тематических блоков: <strong>5</strong></span>
-        <span class="stat-chip">В избранном: <strong id="favStatCount">0</strong></span>
+        <button type="button" class="stat-chip stat-btn" id="statAllBtn">Всего разборов: <strong id="totalCount">62</strong></button>
+        <button type="button" class="stat-chip stat-btn" id="statBlocksBtn">Тематических блоков: <strong>5</strong></button>
+        <button type="button" class="stat-chip stat-btn" id="statFavBtn">В избранном: <strong id="favStatCount">0</strong></button>
       </div>
     </header>
 
@@ -950,9 +1057,19 @@
           <button type="button" id="clearSearchBtn" class="search-clear" title="Очистить поиск" aria-label="Очистить поиск">&times;</button>
         </div>
       </div>
-      <div class="quick-bar"><div class="quick-pills" id="filterPills"></div></div>
-      <div class="blocks-grid" id="blocksGrid"></div>
+      <div class="quick-pills-scroll" id="filterPills"></div>
     </section>
+
+    <details class="blocks-directory" id="blocksDirectory">
+      <summary class="blocks-dir-summary">
+        <span>Тематический указатель блоков (5) · описания и теги</span>
+        <svg class="dir-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </summary>
+      <div class="blocks-grid" id="blocksGrid"></div>
+    </details>
+
     <div class="active-block-banner" id="activeBlockBanner"></div>
 
     <div class="toolbar-meta">
@@ -981,6 +1098,7 @@
     </div>
   </div>
 
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Наверх" title="Наверх">↑</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1613,7 +1731,8 @@
       });
 
       const topPills = [
-        { id: "ALL", text: "Все разборы", count: counts.ALL },
+        { id: "ALL", text: "Все", count: counts.ALL },
+        ...BLOCKS.map(b => ({ id: b.id, text: b.label, count: counts[b.id] })),
         { id: "FAV", text: "★ Избранное", count: counts.FAV }
       ];
 
@@ -2025,6 +2144,78 @@
     });
 
     window.addEventListener("hashchange", jumpToHash);
+
+
+    // Interactive hero stats, mobile directory behavior & scroll-to-top
+    const blocksDirectory = document.getElementById("blocksDirectory");
+    const statAllBtn = document.getElementById("statAllBtn");
+    const statBlocksBtn = document.getElementById("statBlocksBtn");
+    const statFavBtn = document.getElementById("statFavBtn");
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+    if (window.innerWidth >= 860 && blocksDirectory) {
+      blocksDirectory.open = true;
+    }
+
+    function scrollToResults() {
+      const target = activeBlockBanner.classList.contains("visible") ? activeBlockBanner : cardsContainer;
+      if (target) {
+        const y = target.getBoundingClientRect().top + window.scrollY - 125;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }
+    }
+
+    if (statAllBtn) {
+      statAllBtn.addEventListener("click", () => {
+        state.block = "ALL";
+        state.query = "";
+        searchInput.value = "";
+        renderAll();
+        scrollToResults();
+      });
+    }
+    if (statBlocksBtn) {
+      statBlocksBtn.addEventListener("click", () => {
+        if (blocksDirectory) {
+          blocksDirectory.open = true;
+          const y = blocksDirectory.getBoundingClientRect().top + window.scrollY - 125;
+          window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        }
+      });
+    }
+    if (statFavBtn) {
+      statFavBtn.addEventListener("click", () => {
+        state.block = "FAV";
+        renderAll();
+        scrollToResults();
+      });
+    }
+
+    // Auto-close directory on mobile when choosing a block card or tag
+    blocksGrid.addEventListener("click", () => {
+      if (window.innerWidth < 860 && blocksDirectory) {
+        blocksDirectory.open = false;
+      }
+      setTimeout(scrollToResults, 40);
+    });
+
+    filterPills.addEventListener("click", e => {
+      if (e.target.closest(".pill")) {
+        setTimeout(scrollToResults, 30);
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      if (scrollTopBtn) {
+        scrollTopBtn.classList.toggle("visible", window.scrollY > 420);
+      }
+    }, { passive: true });
+
+    if (scrollTopBtn) {
+      scrollTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
 
     // Init
     applyTheme(state.theme);
