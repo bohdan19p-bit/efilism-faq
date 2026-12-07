@@ -319,18 +319,8 @@
   }
 </style>
 </head>
-<body>
-<nav class="site-nav">
-  <div class="site-nav-inner">
-    <a href="translations.html" class="site-brand">← Все переводы</a>
-    <div class="site-tabs">
-      <a href="index.html" class="site-tab">ЧаВО (73)</a>
-      <a href="translations.html" class="site-tab">Переводы (126)</a>
-      <a href="efilism_compass.html" class="site-tab">Компас (тест)</a>
-      <a href="pratt.html" class="site-tab">Возражения (62)</a>
-    </div>
-  </div>
-</nav>
+<body class="ef-auto-dark">
+<div id="efilism-site-nav"></div>
 
 <div class="container">
   <header class="art-header">
@@ -439,5 +429,6 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && $('lightbox').classList.contains('open')) closeLb();
 });
 </script>
+  <script src="nav.js"></script>
 </body>
 </html>
