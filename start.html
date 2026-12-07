@@ -541,6 +541,12 @@
       text-overflow: ellipsis !important;
     }
   }
+
+  @media (max-width: 720px) {
+    .site-tabs .site-tab:last-child:nth-child(odd) {
+      grid-column: 1 / -1 !important;
+    }
+  }
 </style>
 </head>
 <body id="top">
@@ -550,7 +556,7 @@
     <a href="#top" class="site-brand">Efilism RUS · 2026</a>
     <div class="site-tabs">
       <a href="#top" class="site-tab active">Старт</a>
-      <a href="https://bohdan19p-bit.github.io/efilism-faq/concept.html" class="site-tab">Концепт (5 мин)</a>
+      <a href="https://bohdan19p-bit.github.io/efilism-faq/concept.html" class="site-tab">Концепт</a>
       <a href="https://bohdan19p-bit.github.io/efilism-faq/" class="site-tab">ЧаВО (73)</a>
       <a href="https://bohdan19p-bit.github.io/efilism-faq/glossary.html" class="site-tab">Глоссарий (50)</a>
       <a href="https://bohdan19p-bit.github.io/efilism-faq/wiki.html" class="site-tab">Вики</a>
@@ -591,7 +597,7 @@
   <section class="hub-section" data-section="start">
     <div class="section-head">
       <h2 class="section-title">1. С чего начать (база)</h2>
-      <span class="section-count">6 материалов</span>
+      <span class="section-count">7 материалов</span>
     </div>
     <div class="link-list">
       <a class="link-card featured" href="https://bohdan19p-bit.github.io/efilism-faq/concept.html">
@@ -620,6 +626,22 @@
             <span class="pill-tag soft">73 вопроса</span>
           </div>
           <div class="card-sub">Интерактивный справочник с поиском по всем темам и частым возражениям</div>
+        </div>
+        <div class="card-arrow" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <a class="link-card" href="https://bohdan19p-bit.github.io/efilism-faq/pratt.html">
+        <div class="card-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <span class="card-title">Реестр возражений</span>
+            <span class="pill-tag soft">62 разбора</span>
+          </div>
+          <div class="card-sub">Аргументы, опровергнутые 1000 раз: диагноз ошибки, готовый ответ, контрвопрос и тренажер</div>
         </div>
         <div class="card-arrow" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>

@@ -1016,7 +1016,19 @@
       color: #ffffff;
       border-color: #1B365D;
     }
-  </style>
+  
+  @media (max-width: 720px) {
+    .site-tabs .site-tab:last-child:nth-child(odd) {
+      grid-column: 1 / -1 !important;
+    }
+  }
+</style>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Efilism RUS">
+  <meta property="og:title" content="Возражения против эфилизма (62 разбора) · Efilism RUS">
+  <meta property="og:description" content="Интерактивный реестр 62 главных возражений: диагноз логической ошибки, готовый ответ, контрвопрос и тренажер.">
+  <meta property="og:url" content="https://bohdan19p-bit.github.io/efilism-faq/pratt.html">
+  <meta name="twitter:card" content="summary">
 </head>
 <body>
   <div class="site-nav"><div class="site-nav-inner"><a href="start.html" class="site-brand">Efilism RUS · 2026</a><div class="site-tabs"><a href="start.html" class="site-tab">Старт</a><a href="concept.html" class="site-tab">Концепт</a><a href="index.html" class="site-tab">ЧаВО (73)</a><a href="glossary.html" class="site-tab">Глоссарий (50)</a><a href="wiki.html" class="site-tab">Вики</a><a href="book.html" class="site-tab">Книга</a><a href="roadmap.html" class="site-tab">Дорожная карта</a><a href="translations.html" class="site-tab">Переводы (126)</a><a href="efilism_compass.html" class="site-tab">Компас (тест)</a><a href="pratt.html" class="site-tab active">Возражения (62)</a><a href="https://bohdan19p-bit.github.io/efilism-atlas/" class="site-tab" target="_blank" rel="noopener">Атлас v3.8</a></div></div></div>
@@ -1623,7 +1635,7 @@
       block: "ALL",
       expandedIds: new Set(["PRATT-A01"]),
       favorites: new Set(loadJSON("efilism_pratt_favs", [])),
-      theme: loadJSON("efilism_pratt_theme", "dark"),
+      theme: loadJSON("efilism_pratt_theme", "light"),
       randomCardId: null,
       trainerReveal: false
     };

@@ -114,9 +114,77 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
-  </style>
+  
+    .site-nav {
+      background: #FFFFFF;
+      border-bottom: 1px solid #E2E8F0;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    html.dark .site-nav, [data-theme="dark"] .site-nav {
+      background: #121722;
+      border-bottom-color: #252f42;
+    }
+    .site-nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .site-brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #1B365D;
+      text-decoration: none;
+    }
+    html.dark .site-brand, [data-theme="dark"] .site-brand { color: #e6edf7; }
+    .site-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .site-tab {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #475569;
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .site-tab:hover { color: #1B365D; background: #F1F5F9; }
+    .site-tab.active { background: #1B365D; color: #FFFFFF; }
+    html.dark .site-tab, [data-theme="dark"] .site-tab { color: #9aa8bf; }
+    html.dark .site-tab:hover, [data-theme="dark"] .site-tab:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    html.dark .site-tab.active, [data-theme="dark"] .site-tab.active { background: #2B5B84; color: #fff; }
+    @media (max-width: 720px) {
+      .site-nav-inner { flex-direction: column; align-items: stretch; padding: 10px 12px; gap: 8px; }
+      .site-brand { display: block; font-size: 13.5px; padding: 2px; }
+      .site-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
+      .site-tab {
+        display: flex; align-items: center; justify-content: center; text-align: center;
+        padding: 7px 8px; font-size: 12.5px; line-height: 1.25;
+        border: 1px solid #d8dee9; border-radius: 9px;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      html.dark .site-tab, [data-theme="dark"] .site-tab { border-color: #252f42; }
+      .site-tabs .site-tab:last-child:nth-child(odd) { grid-column: 1 / -1 !important; }
+    }
+</style>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Efilism RUS">
+  <meta property="og:title" content="Этический компас (тест) · Efilism RUS">
+  <meta property="og:description" content="Интерактивный тест для определения философского профиля по этике страданий, антинатализму и эфилизму.">
+  <meta property="og:url" content="https://bohdan19p-bit.github.io/efilism-faq/efilism_compass.html">
+  <meta name="twitter:card" content="summary">
 </head>
 <body class="antialiased">
+  <div class="site-nav"><div class="site-nav-inner"><a href="start.html" class="site-brand">Efilism RUS · 2026</a><div class="site-tabs"><a href="start.html" class="site-tab">Старт</a><a href="concept.html" class="site-tab">Концепт</a><a href="index.html" class="site-tab">ЧаВО (73)</a><a href="glossary.html" class="site-tab">Глоссарий (50)</a><a href="wiki.html" class="site-tab">Вики</a><a href="book.html" class="site-tab">Книга</a><a href="roadmap.html" class="site-tab">Дорожная карта</a><a href="translations.html" class="site-tab">Переводы (126)</a><a href="efilism_compass.html" class="site-tab active">Компас (тест)</a><a href="pratt.html" class="site-tab">Возражения (62)</a><a href="https://bohdan19p-bit.github.io/efilism-atlas/" class="site-tab" target="_blank" rel="noopener">Атлас v3.8</a></div></div></div>
   <div class="max-w-3xl mx-auto px-4 py-6 sm:py-10">
     <!-- Top Brand Header -->
     <header class="flex flex-wrap items-center justify-between gap-3 pb-4">
