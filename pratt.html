@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Реестр PRATT (Efilism RUS) — 62 аргумента, опровергнутых 1000 раз</title>
+  <title>Возражения против эфилизма (62 разбора) · Efilism RUS</title>
   <style>
     :root {
       --bg: #0c0e12;
@@ -724,9 +724,7 @@
       color: var(--text, #e6edf7);
       text-decoration: none;
     }
-    [data-theme="light"] .site-brand {
-      color: #1B365D;
-    }
+    [data-theme="light"] .site-brand { color: #1B365D; }
     .site-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -743,71 +741,184 @@
       border: 1px solid transparent;
       transition: background 0.15s ease, color 0.15s ease;
     }
-    .site-tab:hover {
+    .site-tab:hover { color: var(--text, #ffffff); background: rgba(255, 255, 255, 0.08); }
+    .site-tab.active { background: #2B5B84; color: #FFFFFF; }
+    [data-theme="light"] .site-tab { color: #475569; }
+    [data-theme="light"] .site-tab:hover { color: #1B365D; background: #F1F5F9; }
+    [data-theme="light"] .site-tab.active { background: #1B365D; color: #FFFFFF; }
+
+    /* Interactive Block Overview Grid */
+    .quick-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .quick-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .blocks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .block-card {
+      text-align: left;
+      background: var(--bg-card, #161d2b);
+      border: 1px solid var(--border, #252f42);
+      border-radius: 12px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      color: inherit;
+      font-family: inherit;
+    }
+    .block-card:hover {
+      border-color: var(--accent, #60a5fa);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+    }
+    .block-card.active {
+      border-color: var(--accent, #60a5fa);
+      box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.25);
+      background: var(--bg-elevated, #1a2334);
+    }
+    [data-theme="light"] .block-card {
+      background: #ffffff;
+      border-color: #dce3ee;
+    }
+    [data-theme="light"] .block-card.active {
+      background: #f0f6ff;
+      border-color: #1B365D;
+      box-shadow: 0 0 0 2px rgba(27, 54, 93, 0.15);
+    }
+    .block-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .block-card-title {
+      font-size: 0.93rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text, #e6edf7);
+    }
+    .block-card-desc {
+      font-size: 0.8rem;
+      line-height: 1.42;
+      color: var(--text-muted, #9aa8bf);
+    }
+    .block-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+    .topic-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--text-muted, #9aa8bf);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .topic-tag:hover {
+      background: rgba(96, 165, 250, 0.18);
       color: var(--text, #ffffff);
-      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(96, 165, 250, 0.35);
     }
-    .site-tab.active {
-      background: #2B5B84;
-      color: #FFFFFF;
-    }
-    [data-theme="light"] .site-tab {
+    [data-theme="light"] .topic-tag {
+      background: #f1f5f9;
       color: #475569;
     }
-    [data-theme="light"] .site-tab:hover {
+    [data-theme="light"] .topic-tag:hover {
+      background: #e0ecff;
       color: #1B365D;
-      background: #F1F5F9;
+      border-color: #93c5fd;
     }
-    [data-theme="light"] .site-tab.active {
-      background: #1B365D;
-      color: #FFFFFF;
+
+    /* Active Block Context Banner */
+    .active-block-banner {
+      background: var(--bg-card, #161d2b);
+      border: 1px solid var(--border, #252f42);
+      border-left: 4px solid var(--accent, #60a5fa);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: none;
     }
+    .active-block-banner.visible { display: block; }
+    [data-theme="light"] .active-block-banner {
+      background: #f8fafc;
+      border-color: #dce3ee;
+      border-left-color: #1B365D;
+    }
+    .abb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .abb-title { font-size: 1rem; font-weight: 700; }
+    .abb-desc { font-size: 0.86rem; color: var(--text-muted, #9aa8bf); line-height: 1.48; margin-bottom: 6px; }
+    .abb-tactic { font-size: 0.83rem; line-height: 1.45; }
+    .abb-tactic strong { color: var(--accent, #60a5fa); }
+    [data-theme="light"] .abb-tactic strong { color: #1B365D; }
+
+    /* Trainer Blur/Reveal */
+    .trainer-hidden {
+      display: none;
+    }
+    .trainer-prompt-box {
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px dashed var(--border, #2e3b52);
+      background: rgba(96, 165, 250, 0.06);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .trainer-prompt-box p {
+      margin: 0 0 10px;
+      font-size: 0.86rem;
+      color: var(--text-muted, #9aa8bf);
+    }
+
     @media (max-width: 720px) {
-      .site-nav-inner {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 10px 12px;
-        gap: 8px;
-      }
-      .site-brand {
-        display: block;
-        font-size: 13.5px;
-        padding: 2px;
-      }
-      .site-tabs {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px;
-        width: 100%;
-      }
+      .site-nav-inner { flex-direction: column; align-items: stretch; padding: 10px 12px; gap: 8px; }
+      .site-brand { display: block; font-size: 13.5px; padding: 2px; }
+      .site-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; width: 100%; }
       .site-tab {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        padding: 7px 8px;
-        font-size: 12.5px;
-        line-height: 1.25;
-        border: 1px solid var(--border, #252f42);
-        border-radius: 9px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        display: flex; align-items: center; justify-content: center; text-align: center;
+        padding: 7px 8px; font-size: 12.5px; line-height: 1.25;
+        border: 1px solid var(--border, #252f42); border-radius: 9px;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
-      [data-theme="light"] .site-tab {
-        border-color: #d8dee9;
-      }
+      [data-theme="light"] .site-tab { border-color: #d8dee9; }
+      .blocks-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="site-nav"><div class="site-nav-inner"><a href="start.html" class="site-brand">Efilism RUS · 2026</a><div class="site-tabs"><a href="start.html" class="site-tab">Старт</a><a href="concept.html" class="site-tab">Концепт</a><a href="index.html" class="site-tab">ЧаВО (73)</a><a href="glossary.html" class="site-tab">Глоссарий (50)</a><a href="wiki.html" class="site-tab">Вики</a><a href="book.html" class="site-tab">Книга</a><a href="roadmap.html" class="site-tab">Дорожная карта</a><a href="translations.html" class="site-tab">Переводы (126)</a><a href="efilism_compass.html" class="site-tab">Компас (тест)</a><a href="pratt.html" class="site-tab active">PRATT (62)</a><a href="https://bohdan19p-bit.github.io/efilism-atlas/" class="site-tab" target="_blank" rel="noopener">Атлас v3.8</a></div></div></div>
+  <div class="site-nav"><div class="site-nav-inner"><a href="start.html" class="site-brand">Efilism RUS · 2026</a><div class="site-tabs"><a href="start.html" class="site-tab">Старт</a><a href="concept.html" class="site-tab">Концепт</a><a href="index.html" class="site-tab">ЧаВО (73)</a><a href="glossary.html" class="site-tab">Глоссарий (50)</a><a href="wiki.html" class="site-tab">Вики</a><a href="book.html" class="site-tab">Книга</a><a href="roadmap.html" class="site-tab">Дорожная карта</a><a href="translations.html" class="site-tab">Переводы (126)</a><a href="efilism_compass.html" class="site-tab">Компас (тест)</a><a href="pratt.html" class="site-tab active">Возражения (62)</a><a href="https://bohdan19p-bit.github.io/efilism-atlas/" class="site-tab" target="_blank" rel="noopener">Атлас v3.8</a></div></div></div>
   <div class="container">
     <header class="hero">
       <div class="hero-top">
-        <span class="brand-badge">Efilism RUS · Реестр PRATT</span>
+        <span class="brand-badge">Efilism RUS · Реестр возражений</span>
         <div class="hero-actions">
-          <button type="button" class="btn btn-sm" id="randomBtn">Случайная карточка</button>
+          <button type="button" class="btn btn-sm" id="randomBtn">Тренажер (случайная)</button>
           <button type="button" class="btn btn-sm" id="themeBtn" aria-label="Переключить тему">Светлая тема</button>
         </div>
       </div>
@@ -833,14 +944,16 @@
             type="text"
             id="searchInput"
             class="search-input"
-            placeholder="Поиск по коду (PRATT-D09), штампу, термину или автору (клавиша /)"
+            placeholder="Поиск по коду (Г-09), штампу, термину или автору (клавиша /)"
             autocomplete="off"
           >
           <button type="button" id="clearSearchBtn" class="search-clear" title="Очистить поиск" aria-label="Очистить поиск">&times;</button>
         </div>
       </div>
-      <div class="filters-row" id="filterPills"></div>
+      <div class="quick-bar"><div class="quick-pills" id="filterPills"></div></div>
+      <div class="blocks-grid" id="blocksGrid"></div>
     </section>
+    <div class="active-block-banner" id="activeBlockBanner"></div>
 
     <div class="toolbar-meta">
       <div id="resultsSummary">Показано: 62 из 62 карточек</div>
@@ -853,7 +966,7 @@
     <main id="cardsContainer" aria-live="polite"></main>
 
     <footer class="footer">
-      Efilism RUS · Мастер-реестр PRATT (62 карточки) · Прямые ссылки работают через якорь вида #PRATT-A01
+      Efilism RUS · Реестр возражений (62 разбора) · Прямые ссылки работают через якорь вида #А-01
     </footer>
   </div>
 
@@ -861,7 +974,7 @@
   <div class="modal-backdrop" id="randomModal" role="dialog" aria-modal="true" aria-labelledby="randomModalTitle">
     <div class="modal">
       <div class="modal-header">
-        <div class="modal-title" id="randomModalTitle">Случайная карточка PRATT</div>
+        <div class="modal-title" id="randomModalTitle">Тренажер возражений</div>
         <button type="button" class="btn btn-sm" id="closeModalBtn">Закрыть</button>
       </div>
       <div id="randomModalBody"></div>
@@ -871,12 +984,56 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+    const BLOCK_RU = { A: "А", B: "Б", C: "В", D: "Г", E: "Д" };
+    const RU_TO_LAT = { "А": "A", "Б": "B", "В": "C", "Г": "D", "Д": "E" };
+
+    function toRuCode(id) {
+      const m = /^PRATT-([A-E])(\d+)$/i.exec(id);
+      if (!m) return id;
+      return (BLOCK_RU[m[1].toUpperCase()] || m[1]) + "-" + m[2];
+    }
+
     const BLOCKS = [
-      { id: "A", label: "Блок A", name: "Этика, асимметрия и бытовые штампы" },
-      { id: "B", label: "Блок B", name: "Природа, биология и фатализм" },
-      { id: "C", label: "Блок C", name: "Технологии и техноутопизм" },
-      { id: "D", label: "Блок D", name: "Эпистемология, радикальный скептицизм и софистика" },
-      { id: "E", label: "Блок E", name: "Ярлыки, клевета и выдергивание цитат" }
+      {
+        id: "A",
+        label: "Блок А",
+        name: "Этика, асимметрия и бытовые штампы",
+        desc: "Радости жизни, смысл, согласие, свобода выбора, парадокс последнего поколения, вечный плейлист и конфабуляция.",
+        tactic: "Разворот бремени доказательства, снятие квазипозитивности и антижертвенный защитный порог.",
+        tags: ["асимметрия", "смысл", "Метцингер", "согласие"]
+      },
+      {
+        id: "B",
+        label: "Блок Б",
+        name: "Природа, биология и фатализм",
+        desc: "Миф о гармонии природы, страдания диких животных, отбор ДНК, эволюционный фатализм и разбор мифа об инстинктах по Маркову.",
+        tactic: "Снятие натуралистической ошибки, лестница эволюций и контингентность жизни.",
+        tags: ["дикая природа", "ДНК", "Марков", "отбор"]
+      },
+      {
+        id: "C",
+        label: "Блок В",
+        name: "Технологии и техноутопизм",
+        desc: "Обещания инженерии рая, генного редактирования, загрузки сознания, ИИ и метафизического плацебо трансгуманизма.",
+        tactic: "Двойное назначение технологий, регресс предохранителей и асимметрия утопии.",
+        tags: ["технологии", "ИИ", "плацебо", "утопия"]
+      },
+      {
+        id: "D",
+        label: "Блок Г",
+        name: "Эпистемология, скептицизм и софистика",
+        desc: "Гильотина Юма, моральный нигилизм, солипсизм, пирронизм, Черный лебедь, отрицание причинности и прозрачность боли.",
+        tactic: "Бумеранг взаимного обнуления, модальная граница и переворот экзаменатора.",
+        tags: ["нигилизм", "скептицизм", "Юм", "прозрачность"]
+      },
+      {
+        id: "E",
+        label: "Блок Д",
+        name: "Ярлыки, клевета и выдергивание цитат",
+        desc: "Мифы о культе небытия, высокомерии, насилии, эффекте Даннинга-Крюгера и подмене этического разбора эмоциями.",
+        tactic: "Вычитание гордыни, карты поклонения против нулевых карт и жесткий принцип ненасилия.",
+        tags: ["ненасилие", "культ", "гордыня", "цитаты"]
+      }
     ];
 
     const CARDS = [
@@ -1349,13 +1506,16 @@
       expandedIds: new Set(["PRATT-A01"]),
       favorites: new Set(loadJSON("efilism_pratt_favs", [])),
       theme: loadJSON("efilism_pratt_theme", "dark"),
-      randomCardId: null
+      randomCardId: null,
+      trainerReveal: false
     };
 
     // DOM refs
     const searchInput = document.getElementById("searchInput");
     const clearSearchBtn = document.getElementById("clearSearchBtn");
     const filterPills = document.getElementById("filterPills");
+    const blocksGrid = document.getElementById("blocksGrid");
+    const activeBlockBanner = document.getElementById("activeBlockBanner");
     const cardsContainer = document.getElementById("cardsContainer");
     const resultsSummary = document.getElementById("resultsSummary");
     const totalCountEl = document.getElementById("totalCount");
@@ -1438,8 +1598,9 @@
         if (state.block === "FAV" && !state.favorites.has(card.id)) return false;
         if (state.block !== "ALL" && state.block !== "FAV" && card.block !== state.block) return false;
         if (!q) return true;
+        const ru = toRuCode(card.id);
         const haystack = (
-          card.id + " " + card.title + " " + card.diagnosis + " " + card.reply + " " + card.counter
+          card.id + " " + ru + " " + card.title + " " + card.diagnosis + " " + card.reply + " " + card.counter
         ).toLowerCase();
         return haystack.includes(q);
       });
@@ -1451,18 +1612,49 @@
         counts[b.id] = CARDS.filter(c => c.block === b.id).length;
       });
 
-      const pills = [
-        { id: "ALL", text: "Все карточки", count: counts.ALL },
-        ...BLOCKS.map(b => ({ id: b.id, text: b.label, count: counts[b.id] })),
+      const topPills = [
+        { id: "ALL", text: "Все разборы", count: counts.ALL },
         { id: "FAV", text: "★ Избранное", count: counts.FAV }
       ];
 
-      filterPills.innerHTML = pills.map(p => `
+      filterPills.innerHTML = topPills.map(p => `
         <button type="button" class="pill ${state.block === p.id ? "active" : ""}" data-block="${p.id}">
           <span>${p.text}</span>
           <span class="pill-count">${p.count}</span>
         </button>
       `).join("");
+
+      blocksGrid.innerHTML = BLOCKS.map(b => `
+        <div class="block-card ${state.block === b.id ? "active" : ""}" role="button" tabindex="0" data-block-card="${b.id}">
+          <div class="block-card-top">
+            <span class="block-badge badge-${b.id}">${b.label} · ${counts[b.id]}</span>
+          </div>
+          <div class="block-card-title">${escapeHtml(b.name)}</div>
+          <div class="block-card-desc">${escapeHtml(b.desc)}</div>
+          <div class="block-card-tags">
+            ${b.tags.map(t => `<button type="button" class="topic-tag" data-tag="${escapeHtml(t)}">#${escapeHtml(t)}</button>`).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      const activeBlockObj = BLOCKS.find(b => b.id === state.block);
+      if (activeBlockObj) {
+        activeBlockBanner.className = "active-block-banner visible";
+        activeBlockBanner.innerHTML = `
+          <div class="abb-top">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="block-badge badge-${activeBlockObj.id}">${activeBlockObj.label} · ${counts[activeBlockObj.id]}</span>
+              <span class="abb-title">${escapeHtml(activeBlockObj.name)}</span>
+            </div>
+            <button type="button" class="btn btn-sm" id="resetBlockBtn">Показать все блоки</button>
+          </div>
+          <div class="abb-desc">${escapeHtml(activeBlockObj.desc)}</div>
+          <div class="abb-tactic"><strong>Ключевая тактика блока:</strong> ${escapeHtml(activeBlockObj.tactic)}</div>
+        `;
+      } else {
+        activeBlockBanner.className = "active-block-banner";
+        activeBlockBanner.innerHTML = "";
+      }
 
       favStatCountEl.textContent = String(state.favorites.size);
       totalCountEl.textContent = String(CARDS.length);
@@ -1471,12 +1663,13 @@
     function renderCardHtml(card, q) {
       const isOpen = state.expandedIds.has(card.id) || q.length > 0;
       const isFav = state.favorites.has(card.id);
+      const ru = toRuCode(card.id);
       return `
-        <article class="card ${isOpen ? "open" : ""}" id="${card.id}" data-id="${card.id}">
+        <article class="card ${isOpen ? "open" : ""}" id="${card.id}" data-id="${card.id}" data-ru="${ru}">
           <div class="card-head" role="button" tabindex="0" aria-expanded="${isOpen}" data-action="toggle" data-id="${card.id}">
             <div class="card-head-left">
               <div class="card-meta-line">
-                <span class="card-code badge-${card.block}">${highlightText(card.id, q)}</span>
+                <span class="card-code badge-${card.block}">${highlightText(ru, q)}</span>
               </div>
               <div class="card-title">${highlightText(card.title, q)}</div>
               <div class="card-diag-preview">Диагноз: ${highlightText(card.diagnosis, q)}</div>
@@ -1509,7 +1702,7 @@
             <div class="card-actions">
               <button type="button" class="btn btn-primary btn-sm" data-action="copy-reply" data-id="${card.id}">Копировать ответ</button>
               <button type="button" class="btn btn-sm" data-action="copy-both" data-id="${card.id}">Ответ + контрвопрос</button>
-              <button type="button" class="btn btn-sm" data-action="copy-link" data-id="${card.id}">Ссылка #${card.id}</button>
+              <button type="button" class="btn btn-sm" data-action="copy-link" data-id="${card.id}">Ссылка #${ru}</button>
             </div>
           </div>
         </article>
@@ -1521,14 +1714,14 @@
       const q = state.query.trim();
 
       clearSearchBtn.classList.toggle("visible", q.length > 0);
-      resultsSummary.textContent = `Показано: ${filtered.length} из ${CARDS.length} карточек`;
+      resultsSummary.textContent = `Показано: ${filtered.length} из ${CARDS.length} разборов`;
 
       if (filtered.length === 0) {
         cardsContainer.innerHTML = `
           <div class="empty-state">
             <h3>Ничего не найдено</h3>
             <p>${state.block === "FAV" && !q
-              ? "В избранном пока нет карточек. Нажмите на звездочку у нужной карточки, чтобы закрепить ее здесь."
+              ? "В избранном пока нет карточек. Нажмите на звездочку у нужного разбора, чтобы закрепить его здесь."
               : "Попробуйте изменить поисковый запрос или сбросить фильтр по блокам."
             }</p>
           </div>
@@ -1561,6 +1754,45 @@
       renderCards();
     }
 
+    function renderRandomModalContent(pick) {
+      const blockObj = BLOCKS.find(b => b.id === pick.block);
+      const ru = toRuCode(pick.id);
+      const hiddenClass = state.trainerReveal ? "" : "trainer-hidden";
+      randomModalBody.innerHTML = `
+        <div style="margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <span class="card-code badge-${pick.block}">${ru}</span>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">${blockObj ? blockObj.name : ""}</span>
+        </div>
+        <div style="font-size: 1.06rem; font-weight: 700; margin-bottom: 14px; line-height: 1.4;">${escapeHtml(pick.title)}</div>
+        ${state.trainerReveal ? "" : `
+          <div class="trainer-prompt-box">
+            <p>Попробуйте сформулировать свой ответ и контрвопрос, а затем проверьте себя по реестру.</p>
+            <button type="button" class="btn btn-primary btn-sm" data-modal-action="reveal">Показать разбор</button>
+          </div>
+        `}
+        <div class="${hiddenClass}">
+          <div style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px;"><strong>Диагноз:</strong> ${escapeHtml(pick.diagnosis)}</div>
+          <div class="field-grid">
+            <div class="field field-reply">
+              <div class="field-label">Ответ для чата</div>
+              <div class="field-text">${escapeHtml(pick.reply)}</div>
+            </div>
+            <div class="field field-counter">
+              <div class="field-label">Контрвопрос</div>
+              <div class="field-text">${escapeHtml(pick.counter)}</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-actions" style="margin-top: 16px;">
+          ${state.trainerReveal ? `
+            <button type="button" class="btn btn-primary btn-sm" data-modal-action="copy-reply" data-id="${pick.id}">Копировать ответ</button>
+            <button type="button" class="btn btn-sm" data-modal-action="copy-both" data-id="${pick.id}">Ответ + контрвопрос</button>
+          ` : ""}
+          <button type="button" class="btn btn-sm" data-modal-action="next">Следующее возражение</button>
+        </div>
+      `;
+    }
+
     function openRandomModal() {
       const pool = getFilteredCards();
       const source = pool.length > 0 ? pool : CARDS;
@@ -1569,30 +1801,8 @@
         pick = source[(source.indexOf(pick) + 1) % source.length];
       }
       state.randomCardId = pick.id;
-      const blockObj = BLOCKS.find(b => b.id === pick.block);
-      randomModalBody.innerHTML = `
-        <div style="margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-          <span class="card-code badge-${pick.block}">${pick.id}</span>
-          <span style="font-size: 0.82rem; color: var(--text-muted);">${blockObj ? blockObj.name : ""}</span>
-        </div>
-        <div style="font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; line-height: 1.4;">${escapeHtml(pick.title)}</div>
-        <div style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px;"><strong>Диагноз:</strong> ${escapeHtml(pick.diagnosis)}</div>
-        <div class="field-grid">
-          <div class="field field-reply">
-            <div class="field-label">Ответ для чата</div>
-            <div class="field-text">${escapeHtml(pick.reply)}</div>
-          </div>
-          <div class="field field-counter">
-            <div class="field-label">Контрвопрос</div>
-            <div class="field-text">${escapeHtml(pick.counter)}</div>
-          </div>
-        </div>
-        <div class="card-actions" style="margin-top: 16px;">
-          <button type="button" class="btn btn-primary btn-sm" data-modal-action="copy-reply" data-id="${pick.id}">Копировать ответ</button>
-          <button type="button" class="btn btn-sm" data-modal-action="copy-both" data-id="${pick.id}">Ответ + контрвопрос</button>
-          <button type="button" class="btn btn-sm" data-modal-action="next">Следующая случайная</button>
-        </div>
-      `;
+      state.trainerReveal = false;
+      renderRandomModalContent(pick);
       randomModal.classList.add("open");
     }
 
@@ -1601,9 +1811,16 @@
     }
 
     function jumpToHash() {
-      const rawHash = (window.location.hash || "").replace(/^#/, "").trim().toUpperCase();
+      let rawHash = decodeURIComponent((window.location.hash || "").replace(/^#/, "")).trim().toUpperCase();
       if (!rawHash) return;
-      const found = CARDS.find(c => c.id === rawHash);
+      let found = CARDS.find(c => c.id === rawHash || toRuCode(c.id) === rawHash);
+      if (!found) {
+        const m = /^([АБВГД])-?(\d{2})$/.exec(rawHash);
+        if (m) {
+          const latId = "PRATT-" + RU_TO_LAT[m[1]] + m[2];
+          found = CARDS.find(c => c.id === latId);
+        }
+      }
       if (!found) return;
       state.block = "ALL";
       state.query = "";
@@ -1638,17 +1855,57 @@
       renderAll();
     });
 
+    blocksGrid.addEventListener("click", e => {
+      const tagBtn = e.target.closest("[data-tag]");
+      if (tagBtn) {
+        e.stopPropagation();
+        const tag = tagBtn.getAttribute("data-tag");
+        state.block = "ALL";
+        state.query = tag;
+        searchInput.value = tag;
+        renderAll();
+        cardsContainer.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      const cardEl = e.target.closest("[data-block-card]");
+      if (!cardEl) return;
+      const bId = cardEl.getAttribute("data-block-card");
+      state.block = state.block === bId ? "ALL" : bId;
+      renderAll();
+      if (state.block !== "ALL") {
+        activeBlockBanner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+
+    blocksGrid.addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const cardEl = e.target.closest("[data-block-card]");
+      if (!cardEl || e.target.closest("[data-tag]")) return;
+      e.preventDefault();
+      const bId = cardEl.getAttribute("data-block-card");
+      state.block = state.block === bId ? "ALL" : bId;
+      renderAll();
+    });
+
+    activeBlockBanner.addEventListener("click", e => {
+      if (e.target.closest("#resetBlockBtn")) {
+        state.block = "ALL";
+        renderAll();
+      }
+    });
+
     cardsContainer.addEventListener("click", e => {
       const starBtn = e.target.closest("[data-action='star']");
       if (starBtn) {
         e.stopPropagation();
         const id = starBtn.getAttribute("data-id");
+        const ru = toRuCode(id);
         if (state.favorites.has(id)) {
           state.favorites.delete(id);
-          showToast(`Убрано из избранного: ${id}`);
+          showToast(`Убрано из избранного: ${ru}`);
         } else {
           state.favorites.add(id);
-          showToast(`Добавлено в избранное: ${id}`);
+          showToast(`Добавлено в избранное: ${ru}`);
         }
         saveJSON("efilism_pratt_favs", Array.from(state.favorites));
         renderAll();
@@ -1661,20 +1918,21 @@
         const act = actionBtn.getAttribute("data-action");
         const card = CARDS.find(c => c.id === id);
         if (!card) return;
+        const ru = toRuCode(card.id);
         if (act === "copy-reply") {
-          copyText(card.reply, `Ответ ${card.id} скопирован`);
+          copyText(card.reply, `Ответ ${ru} скопирован`);
         } else if (act === "copy-both") {
-          copyText(card.reply + "\n\n" + card.counter, `Ответ и контрвопрос ${card.id} скопированы`);
+          copyText(card.reply + "\n\n" + card.counter, `Ответ и контрвопрос ${ru} скопированы`);
         } else if (act === "copy-link") {
           try {
-            window.history.replaceState(null, "", "#" + card.id);
+            window.history.replaceState(null, "", "#" + ru);
           } catch (err) {
-            window.location.hash = card.id;
+            window.location.hash = ru;
           }
           const url = window.location.href.startsWith("http")
             ? window.location.href
-            : "#" + card.id;
-          copyText(url, `Ссылка ${card.id} скопирована`);
+            : "#" + ru;
+          copyText(url, `Ссылка #${ru} скопирована`);
         }
         return;
       }
@@ -1733,13 +1991,21 @@
         openRandomModal();
         return;
       }
+      if (act === "reveal") {
+        const card = CARDS.find(c => c.id === state.randomCardId);
+        if (!card) return;
+        state.trainerReveal = true;
+        renderRandomModalContent(card);
+        return;
+      }
       const id = btn.getAttribute("data-id");
       const card = CARDS.find(c => c.id === id);
       if (!card) return;
+      const ru = toRuCode(card.id);
       if (act === "copy-reply") {
-        copyText(card.reply, `Ответ ${card.id} скопирован`);
+        copyText(card.reply, `Ответ ${ru} скопирован`);
       } else if (act === "copy-both") {
-        copyText(card.reply + "\n\n" + card.counter, `Ответ и контрвопрос ${card.id} скопированы`);
+        copyText(card.reply + "\n\n" + card.counter, `Ответ и контрвопрос ${ru} скопированы`);
       }
     });
 
