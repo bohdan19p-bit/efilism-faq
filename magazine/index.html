@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Efilism RUS - Иллюстрированный журнал (Том I)</title>
+  <style>
+    :root {
+      --bg: #0f1318;
+      --surface: #161c24;
+      --surface-2: #1c242f;
+      --text: #e6ebf2;
+      --muted: #9aa7b8;
+      --accent: #d8a657;
+      --accent-soft: rgba(216, 166, 87, 0.14);
+      --border: #263140;
+    }
+    body.light {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-2: #f0ece3;
+      --text: #1c222b;
+      --muted: #5b6676;
+      --accent: #9a641b;
+      --accent-soft: rgba(154, 100, 27, 0.1);
+      --border: #dfd9cc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      transition: background 0.2s, color 0.2s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      background: rgba(15, 19, 24, 0.85);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    body.light .topbar { background: rgba(246, 244, 239, 0.92); }
+    .brand {
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .theme-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 22px 84px;
+    }
+    .hero {
+      max-width: 780px;
+      margin-bottom: 44px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(30px, 4.6vw, 48px);
+      line-height: 1.14;
+      margin: 0 0 16px;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+    }
+    .lead {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 20px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0 0 24px;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+    .card-media {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 19, 24, 0.84);
+      color: #e6ebf2;
+      border: 1px solid rgba(216, 166, 87, 0.45);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .card h2 {
+      font-size: 20px;
+      line-height: 1.3;
+      margin: 0 0 10px;
+      font-weight: 750;
+    }
+    .card h2 a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .card h2 a:hover { color: var(--accent); }
+    .card p {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0 0 20px;
+      flex: 1;
+    }
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-read, .btn-md {
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+    .btn-read {
+      background: var(--accent);
+      color: #0f1318;
+    }
+    .btn-md {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    footer {
+      margin-top: 56px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 14px; }
+    .portal-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .portal-link:hover { color: var(--accent); border-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left"><a class="portal-link" href="../index.html">&larr; На портал Efilism RUS</a><div class="brand">Иллюстрированный журнал</div></div>
+    <button class="theme-btn" id="themeBtn" type="button">Светлая тема</button>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">Пилотный том I · 5 иллюстрированных выпусков</div>
+      <h1>Живой стиль без ослабления аналитической хватки</h1>
+      <p class="lead">Пять самостоятельных лонгридов о глубоком времени биосферы, аргументе Эпикура, границах антропоцентризма, когнитивных фильтрах биологии и физикализме сознания - с единым визуальным языком и чистым Markdown внутри.</p>
+      <div class="stats">
+        <span class="stat-pill">5 выпусков</span>
+        <span class="stat-pill">6671 слов</span>
+        <span class="stat-pill">15 оригинальных иллюстраций</span>
+        <span class="stat-pill">HTML + Markdown</span>
+      </div>
+    </section>
+    <section class="grid">
+      <article class="card">
+        <a class="card-media" href="issues/01/index.html">
+          <img src="issues/01/images/01_deep_time_biosphere.jpg" alt="Почему катастрофы и ядерная риторика не имеют отношения к эфилизму" loading="lazy" />
+          <span class="badge">Выпуск #01</span>
+        </a>
+        <div class="card-body">
+          <div class="card-tag">Глубокое время и риски будущего</div>
+          <h2><a href="issues/01/index.html">Почему катастрофы и ядерная риторика не имеют отношения к эфилизму</a></h2>
+          <p>Глубокое время биосферы, ловушка слепых катаклизмов, риски астрономических страданий (s-риски) и почему интеллектуальная трезвость важнее эпатажа</p>
+          <div class="card-foot">
+            <span>~7 мин · 1437 слов · 3 илл.</span>
+            <div class="card-actions">
+              <a class="btn-read" href="issues/01/index.html">Читать</a>
+              <a class="btn-md" href="issues/01/article.md">MD</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="card-media" href="issues/02/index.html">
+          <img src="issues/02/images/01_epicurean_boundary.jpg" alt="Почему небытие не лишает благ: разбор теории лишений и проблемы времени" loading="lazy" />
+          <span class="badge">Выпуск #02</span>
+        </a>
+        <div class="card-body">
+          <div class="card-tag">Аналитическая философия небытия</div>
+          <h2><a href="issues/02/index.html">Почему небытие не лишает благ: разбор теории лишений и проблемы времени</a></h2>
+          <p>От эволюционного страха и аргумента Эпикура до пяти школ аналитической философии - почему ссылка на упущенную выгоду оказывается категориальной ошибкой</p>
+          <div class="card-foot">
+            <span>~8 мин · 1564 слов · 3 илл.</span>
+            <div class="card-actions">
+              <a class="btn-read" href="issues/02/index.html">Читать</a>
+              <a class="btn-md" href="issues/02/article.md">MD</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="card-media" href="issues/03/index.html">
+          <img src="issues/03/images/01_parochial_circle.jpg" alt="Границы классического антинатализма: сентиоцентризм, гедонистический императив и порог перемен" loading="lazy" />
+          <span class="badge">Выпуск #03</span>
+        </a>
+        <div class="card-body">
+          <div class="card-tag">Сентиоцентризм и стратегия перемен</div>
+          <h2><a href="issues/03/index.html">Границы классического антинатализма: сентиоцентризм, гедонистический императив и порог перемен</a></h2>
+          <p>Почему антропоцентризм оставляет за скобками 99% чувствующей природы, чем техноутопия отличается от этики снижения вреда и почему для реальных сдвигов не нужно убеждать каждого</p>
+          <div class="card-foot">
+            <span>~7 мин · 1382 слов · 3 илл.</span>
+            <div class="card-actions">
+              <a class="btn-read" href="issues/03/index.html">Читать</a>
+              <a class="btn-md" href="issues/03/article.md">MD</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="card-media" href="issues/04/index.html">
+          <img src="issues/04/images/02_five_cognitive_lenses.jpg" alt="Пять когнитивных фильтров биологии: почему мозг защищает цикл размножения" loading="lazy" />
+          <span class="badge">Выпуск #04</span>
+        </a>
+        <div class="card-body">
+          <div class="card-tag">Эволюционная психология и оптика</div>
+          <h2><a href="issues/04/index.html">Пять когнитивных фильтров биологии: почему мозг защищает цикл размножения</a></h2>
+          <p>Организмы как машины времени для молекулы ДНК, эволюционная арена и пять встроенных механизмов самообмана - и почему трезвый диагноз не мешает ценить уже идущую жизнь</p>
+          <div class="card-foot">
+            <span>~6 мин · 1209 слов · 3 илл.</span>
+            <div class="card-actions">
+              <a class="btn-read" href="issues/04/index.html">Читать</a>
+              <a class="btn-md" href="issues/04/article.md">MD</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="card-media" href="issues/05/index.html">
+          <img src="issues/05/images/01_two_brains_mirrors.jpg" alt="Копии мозга, симуляции и &quot;бессмертие большого мира&quot;: почему материальный носитель решает все" loading="lazy" />
+          <span class="badge">Выпуск #05</span>
+        </a>
+        <div class="card-body">
+          <div class="card-tag">Физикализм и природа сознания</div>
+          <h2><a href="issues/05/index.html">Копии мозга, симуляции и &quot;бессмертие большого мира&quot;: почему материальный носитель решает все</a></h2>
+          <p>Загрузка сознания, парадокс точного двойника, гипотеза бесконечных копий и почему физическая непрерывность мозга закрывает миф о цифровом воскрешении</p>
+          <div class="card-foot">
+            <span>~5 мин · 1079 слов · 3 илл.</span>
+            <div class="card-actions">
+              <a class="btn-read" href="issues/05/index.html">Читать</a>
+              <a class="btn-md" href="issues/05/article.md">MD</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+    <footer>Efilism RUS · Автономный мини-журнал (Том I). Светский ненасильственный сентиоцентрический эфилизм.</footer>
+  </main>
+  <script>
+    (function() {
+      const btn = document.getElementById("themeBtn");
+      const key = "efilism_mag_theme";
+      function apply(mode) {
+        const isLight = mode === "light";
+        document.body.classList.toggle("light", isLight);
+        if (btn) btn.textContent = isLight ? "Темная тема" : "Светлая тема";
+      }
+      apply(localStorage.getItem(key) || "dark");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const next = document.body.classList.contains("light") ? "dark" : "light";
+          localStorage.setItem(key, next);
+          apply(next);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

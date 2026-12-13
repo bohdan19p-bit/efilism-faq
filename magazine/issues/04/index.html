@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Пять когнитивных фильтров биологии: почему мозг защищает цикл размножения - Efilism RUS</title>
+  <style>
+    :root {
+      --bg: #0f1318;
+      --surface: #161c24;
+      --surface-2: #1c242f;
+      --text: #e6ebf2;
+      --muted: #9aa7b8;
+      --accent: #d8a657;
+      --accent-soft: rgba(216, 166, 87, 0.14);
+      --border: #263140;
+      --quote-bg: #141a22;
+    }
+    body.light {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-2: #f0ece3;
+      --text: #1c222b;
+      --muted: #5b6676;
+      --accent: #9a641b;
+      --accent-soft: rgba(154, 100, 27, 0.1);
+      --border: #dfd9cc;
+      --quote-bg: #f2eee5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Georgia", "Times New Roman", serif;
+      line-height: 1.75;
+      font-size: 18px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      background: rgba(15, 19, 24, 0.85);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+    }
+    body.light .topbar {
+      background: rgba(246, 244, 239, 0.9);
+    }
+    .brand {
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .theme-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    article {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 44px 22px 84px;
+    }
+    .kicker {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(28px, 4.4vw, 42px);
+      line-height: 1.18;
+      margin: 0 0 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin: 0 0 26px;
+    }
+    .meta {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    h2 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 24px;
+      line-height: 1.3;
+      margin: 46px 0 16px;
+      font-weight: 750;
+      color: var(--text);
+    }
+    p {
+      margin: 0 0 20px;
+    }
+    ul, ol {
+      margin: 0 0 24px;
+      padding-left: 24px;
+    }
+    li {
+      margin-bottom: 12px;
+    }
+    strong {
+      color: var(--text);
+    }
+    blockquote {
+      margin: 30px 0;
+      padding: 20px 24px;
+      background: var(--quote-bg);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      font-style: italic;
+      font-size: 19px;
+      line-height: 1.65;
+    }
+    .editorial-fig {
+      margin: 34px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .editorial-fig img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .editorial-fig figcaption {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+      padding: 12px 16px;
+    }
+    .table-wrap {
+      margin: 28px 0 34px;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    footer {
+      margin-top: 52px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 14px; }
+    .back-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .back-link:hover { color: var(--accent); border-color: var(--accent); }
+    .issue-nav {
+      margin-top: 44px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+    }
+    .issue-nav a {
+      color: var(--text);
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .issue-nav a:hover { border-color: var(--accent); color: var(--accent); }
+    .issue-nav .center-link { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left"><a class="back-link" href="../../index.html">Все выпуски</a><div class="brand">Efilism RUS · Том I</div></div>
+    <button class="theme-btn" id="themeBtn" type="button">Светлая тема</button>
+  </header>
+  <article>
+    <div class="kicker">Пилотный выпуск #04 · Аналитический лонгрид</div>
+    <h1>Пять когнитивных фильтров биологии: почему мозг защищает цикл размножения</h1>
+    <p class="subtitle">Организмы как машины времени для молекулы ДНК, эволюционная арена и пять встроенных механизмов самообмана - и почему трезвый диагноз не мешает ценить уже идущую жизнь</p>
+    <div class="meta">Время чтения: ~6 минут · Объем: 1209 слов · 3 иллюстрации</div>
+    <p>Почему разговор об этике размножения почти мгновенно вызывает у большинства людей не спокойное любопытство, а острую защитную реакцию? Даже те, кто легко обсуждает болезни, старение, экономические кризисы и экологические угрозы, часто замирают или злятся, едва речь заходит о самой механике воспроизводства жизни.</p><p>Дело не в чьей-то личной &quot;глупости&quot; и не в злом умысле. Причина лежит глубже - в самой архитектуре нервной системы, которая миллионы лет отбиралась не для беспристрастного поиска истины, а для бесперебойного копирования генетического кода.</p><figure class="editorial-fig"><img src="images/01_dna_time_machine.jpg" alt="Организм как временный носитель генетического кода во времени" loading="lazy" /><figcaption>Организм как временный носитель: генетический код путешествует сквозь миллионы лет, меняя хрупкие биологические оболочки одну за другой.</figcaption></figure><h2>1. Машины времени и арена без судьи</h2><p>Если снять с биологии привычный романтический глянец, картина оказывается предельно простой. Молекула ДНК сама по себе ничего не чувствует, ни о чем не мечтает и никому не сочувствует. За миллиарды лет слепого отбора она собрала вокруг себя сложнейшие химические &quot;машины времени&quot; - живые организмы. Тело животного или человека играет роль временного транспорта, задача которого сводится к двум шагам: добыть энергию из окружающей среды и передать код следующему поколению.</p><p>Эволюционную историю Земли часто сравнивают с гигантской ареной гладиаторов, где нет ни судьи, ни правил честной игры, ни страховки. Выигрыш одного организма оплачивается энергией и гибелью десятков и сотен других. В дикой природе подавляющее большинство детенышей погибает задолго до взрослого возраста - буквально превращаясь в топливо для более быстрых, сильных или удачливых конкурентов.</p><p>Человеческий разум появился на этой же арене не как возвышенный подарок ради поэзии и философии, а как новое эволюционное оружие - аналог клыков и когтей, позволяющий эффективнее добывать ресурсы и защищать собственный род. Именно поэтому наш мозг до сих пор тащит за собой старые племенные программы: трайбализм, непотизм, стремление к доминированию и экспансии.</p><blockquote>&quot;Природа не выдает гарантий, не компенсирует ущерб и не заботится о благополучии отдельного носителя. Уникальность человеческого разума в том, что он способен заметить эту механику и отказаться слепо ей подчиняться.&quot;</blockquote><h2>2. Пять встроенных когнитивных фильтров</h2><p>Чтобы биологическая машина не останавливалась перед лицом очевидной цены страданий, эволюция и культура выстроили систему психологических фильтров. Они работают незаметно, как тонированное стекло, мягко искажая картину мира до того, как человек успеет сделать трезвый вывод.</p><figure class="editorial-fig"><img src="images/02_five_cognitive_lenses.jpg" alt="Пять когнитивных фильтров, преломляющих взгляд на реальность" loading="lazy" /><figcaption>Пять встроенных оптических фильтров: прежде чем сырая реальность дойдет до осознанного вывода, мозг преломляет ее в удобные защитные сценарии.</figcaption></figure><p>Вот пять самых устойчивых фильтров, которые встречаются почти в каждом разговоре:</p><ol><li><strong>Антропоцентрическая оптика (&quot;человеческие очки&quot;).</strong> Мозг запрограммирован воспринимать человеческое тело, эмоции и социальные ритуалы как нечто священное и исключительное. Мы на 60-70% состоим из воды, но никто не испытывает романтического трепета перед бутылкой воды - эмоциональная магия включается ровно там, где нейрохимия подталкивает нас к сближению, заботе о потомстве и продолжению вида. Эта оптика делает нас слепыми к тому, что с точки зрения физики и биологии человек остается таким же уязвимым носителем потребностей, как и любое другое чувствующее животное.</li><li><strong>Подмена отсутствующего смысла &quot;изобретенным смыслом&quot;.</strong> Многие современные люди готовы признать, что у Вселенной нет заранее написанного плана. Но тут же срабатывает второй фильтр: &quot;Раз смысла нет - я придумаю свой&quot;. Карьера, статус, спорт, накопление впечатлений или &quot;оставить след в истории&quot; занимают внимание на десятилетия. На деле значительная часть этих целей служит красивой оберткой вокруг базовых задач выживания, конкуренции и передачи генов.</li><li><strong>Замкнутый цикл &quot;создать потребность - временно закрыть ее&quot;.</strong> Это один из самых коварных обманов восприятия. Мы склонны записывать в чистый &quot;плюс&quot; утоление голода, избавление от скуки, снятие тревоги или долгожданный отдых. Но если сначала искусственно создать проблему, а потом с трудом решить часть ее последствий, итоговый баланс не становится положительным. В лучшем случае существо на короткое время возвращается к нулю - до следующего приступа жажды, усталости или тревоги.</li><li><strong>Перенос гнева на вестника.</strong> Когда человек впервые сталкивается с прямой, неприукрашенной критикой биологического цикла, защитная реакция редко направляется на саму реальность болезней, старости и хищничества. Гораздо проще перенаправить раздражение на собеседника, автора текста или само слово &quot;эфилизм&quot;. Обвинить вестника в &quot;мрачности&quot; психологически куда комфортнее, чем признать уязвимость самого устройства жизни.</li><li><strong>Вера в собственную исключительность (&quot;мой случай будет другим&quot;).</strong> Даже видя статистику тяжелых заболеваний, войн, депрессий и повседневной жестокости, мозг шепчет утешительную формулу: &quot;Это случается с другими, а у меня все под контролем - мой ребенок будет счастливым, здоровым и изменит мир к лучшему&quot;. Подобный оптимистический перекос игнорирует базовую теорию вероятностей: никто не способен гарантировать новому человеку защиту от хронической боли, травмы, утрат или психического расстройства.</li></ol><h2>3. Как работают фильтры: от защитной фразы к реальному механизму</h2><p>Чтобы легче замечать эти механизмы в повседневной речи и собственных мыслях, полезно свести их в короткую карту:</p><div class="table-wrap"><table>
+<thead><tr><th>Когнитивный фильтр</th><th>Привычная фраза в споре</th><th>Что происходит на самом деле</th><th>Трезвый проверочный вопрос</th></tr></thead><tbody>
+<tr><td>Человеческие очки</td><td>&quot;Человеческая жизнь - высшее чудо&quot;</td><td>Эмоциональное подкрепление привязанности переносится на весь биологический процесс</td><td>Меняется ли физика боли от того, насколько нам дорог ее носитель?</td></tr>
+<tr><td>Изобретенный смысл</td><td>&quot;Смысл жизни в том, чтобы создать свой смысл&quot;</td><td>Локальные цели внутри игры выдаются за оправдание самой игры</td><td>Оправдывает ли интересное занятие риск тяжелых страданий для нового игрока?</td></tr>
+<tr><td>Цикл потребностей</td><td>&quot;В жизни столько радости и свершений!&quot;</td><td>Временное снятие дефицита и напряжения принимается за чистую прибыль</td><td>Нуждался ли кто-то в этом удовольствии до того, как ему создали потребность?</td></tr>
+<tr><td>Перенос гнева</td><td>&quot;Вы просто мрачные циники и мизантропы&quot;</td><td>Психологическая защита атакует источник неприятного факта вместо самого факта</td><td>Станет ли в мире меньше боли, если запретить говорить о ней вслух?</td></tr>
+<tr><td>Иллюзия исключительности</td><td>&quot;С моими детьми такого не случится&quot;</td><td>Когнитивное искажение оптимизма занижает реальные риски для близких</td><td>Какую долю генетических, медицинских и социальных угроз я реально контролирую?</td></tr>
+</tbody></table></div><h2>4. Главная разница между человеком и слепой природой</h2><p>Из такого описания легко сделать ошибочный вывод, будто человек ничем не отличается от хищника в саванне. На самом деле разница огромна - и именно в ней заключена основа этической ответственности.</p><p>Животное, разрывающее добычу или оставляющее сотни обреченных детенышей, действует вслепую: его нервная система не способна осмыслить масштаб чужого субъективного опыта, построить причинную модель и осознанно выбрать отказ от вреда. У человека такая способность есть. Наш мозг, возникший как инструмент эволюционной конкуренции, дорос до уровня, на котором способен обернуться против слепых программ своего создателя.</p><p>Порядочность, справедливость, медицина, защита слабых, отказ от эксплуатации животных и осознанный отказ от навязывания жизни новым уязвимым существам - это не &quot;естественный ход природы&quot;, а волевое достижение разума, который поставил сострадание выше автоматического копирования молекул.</p><h2>5. Трезвость без угрюмости: как жить с открытыми глазами</h2><p>Вокруг эфилизма существует упорный стереотип, будто принятие этой позиции обязывает человека ходить с мрачным лицом, отвергать искусство, музыку, дружбу и любые земные радости. Это полное недоразумение.</p><figure class="editorial-fig"><img src="images/03_clear_sight_living.jpg" alt="Спокойный взгляд из окна на тихий горизонт с теплым фонарем на подоконнике" loading="lazy" /><figcaption>Трезвый взгляд на механику биологии не запрещает тепла, порядочности и спокойного вкуса к уже существующей жизни.</figcaption></figure><p>Раз уже живущий человек оказался здесь, понимание природы ДНК и когнитивных фильтров нисколько не мешает ему получать удовольствие от хорошей книги, теплой беседы, вкусной еды, научного открытия или помощи тем, кому сейчас тяжело. Более того, освобождение от навязанной гонки за &quot;великой биологической миссией&quot; часто снимает лишнюю тревогу и делает человека спокойнее, честнее и бережнее к окружающим.</p><blockquote>&quot;Видеть устройство биологической арены без розовых фильтров не означает ненавидеть тех, кто на ней оказался. Напротив - именно ясный взгляд рождает самое глубокое сочувствие к уже живущим и спокойную решимость не бросать на эту арену новых участников.&quot;</blockquote><p>Пять фильтров биологии теряют власть в тот момент, когда ты начинаешь видеть их в работе. Они не исчезают из нейрохимии полностью, но перестают управлять решениями вслепую. А там, где заканчивается автоматизм, начинается настоящая этика.</p>
+    <nav class="issue-nav"><a href="../03/index.html">&larr; Выпуск #03</a><a class="center-link" href="../../index.html">Оглавление журнала</a><a href="../05/index.html">Выпуск #05 &rarr;</a></nav>
+    <footer>Efilism RUS · Пилотная серия иллюстрированных статей. Светский ненасильственный сентиоцентрический эфилизм.</footer>
+  </article>
+  <script>
+    (function() {
+      const btn = document.getElementById("themeBtn");
+      const key = "efilism_mag_theme";
+      function apply(mode) {
+        const isLight = mode === "light";
+        document.body.classList.toggle("light", isLight);
+        if (btn) btn.textContent = isLight ? "Темная тема" : "Светлая тема";
+      }
+      apply(localStorage.getItem(key) || "dark");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const next = document.body.classList.contains("light") ? "dark" : "light";
+          localStorage.setItem(key, next);
+          apply(next);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
