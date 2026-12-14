@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мозг - не радиоприемник: клинические травмы, выход из тела и миф об околосмертном опыте - Efilism RUS</title>
+  <style>
+    :root {
+      --bg: #0f1318;
+      --surface: #161c24;
+      --surface-2: #1c242f;
+      --text: #e6ebf2;
+      --muted: #9aa7b8;
+      --accent: #d8a657;
+      --accent-soft: rgba(216, 166, 87, 0.14);
+      --border: #263140;
+      --quote-bg: #141a22;
+    }
+    body.light {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-2: #f0ece3;
+      --text: #1c222b;
+      --muted: #5b6676;
+      --accent: #9a641b;
+      --accent-soft: rgba(154, 100, 27, 0.1);
+      --border: #dfd9cc;
+      --quote-bg: #f2eee5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Georgia", "Times New Roman", serif;
+      line-height: 1.75;
+      font-size: 18px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      background: rgba(15, 19, 24, 0.85);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+    }
+    body.light .topbar {
+      background: rgba(246, 244, 239, 0.9);
+    }
+    .brand {
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .theme-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    article {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 44px 22px 84px;
+    }
+    .kicker {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(28px, 4.4vw, 42px);
+      line-height: 1.18;
+      margin: 0 0 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 20px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin: 0 0 26px;
+    }
+    .meta {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    h2 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 24px;
+      line-height: 1.3;
+      margin: 46px 0 16px;
+      font-weight: 750;
+      color: var(--text);
+    }
+    p {
+      margin: 0 0 20px;
+    }
+    ul, ol {
+      margin: 0 0 24px;
+      padding-left: 24px;
+    }
+    li {
+      margin-bottom: 12px;
+    }
+    strong {
+      color: var(--text);
+    }
+    blockquote {
+      margin: 30px 0;
+      padding: 20px 24px;
+      background: var(--quote-bg);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      font-style: italic;
+      font-size: 19px;
+      line-height: 1.65;
+    }
+    .editorial-fig {
+      margin: 34px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .editorial-fig img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .editorial-fig figcaption {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+      padding: 12px 16px;
+    }
+    .table-wrap {
+      margin: 28px 0 34px;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    footer {
+      margin-top: 52px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 14px; }
+    .back-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .back-link:hover { color: var(--accent); border-color: var(--accent); }
+    .issue-nav {
+      margin-top: 44px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+    }
+    .issue-nav a {
+      color: var(--text);
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .issue-nav a:hover { border-color: var(--accent); color: var(--accent); }
+    .issue-nav .center-link { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left"><a class="back-link" href="../../index.html">Все выпуски</a><div class="brand">Efilism RUS · Том II</div></div>
+    <button class="theme-btn" id="themeBtn" type="button">Светлая тема</button>
+  </header>
+  <article>
+    <div class="kicker">Выпуск #10 · Аналитический лонгрид</div>
+    <h1>Мозг - не радиоприемник: клинические травмы, выход из тела и миф об околосмертном опыте</h1>
+    <p class="subtitle">Почему метафора антенны не выдерживает проверки неврологией, как врачи воспроизводят &quot;выход из тела&quot; в лаборатории и что на самом деле происходит с мозгом на пороге смерти</p>
+    <div class="meta">Время чтения: ~6 минут · Объем: 1254 слов · 3 иллюстрации</div>
+    <p>Под любым видео о нейронауке и смерти рано или поздно появляется один и тот же популярный комментарий: &quot;Связь между мозгом и сознанием еще не доказывает, что мозг создает сознание. Разбейте радиоприемник - музыка исчезнет, но радиоволны останутся в эфире. Вдруг мозг - это просто приемник духа, а тело - временный аватар?&quot;</p><p>Звучит эффектно и на первый взгляд даже научно: автор ссылается на правило &quot;корреляция не равна причинности&quot; и упоминает рассказы об околосмертных переживаниях. Но стоит приложить эту красивую метафору к реальным данным клинической неврологии, как конструкция рассыпается за пару минут.</p><figure class="editorial-fig"><img src="images/01_radio_vs_orchestra.jpg" alt="Сравнение полого силуэта старого радиоприемника и самодостаточной нейронной сферы, порождающей волны изнутри" loading="lazy" /><figcaption>Метафора приемника и реальность нейронауки: мозг не ловит готовый внешний сигнал, а сам синтезирует память, речь, эмоции и чувство присутствия.</figcaption></figure><h2>1. Почему в нейронауке речь идет не о &quot;корреляции&quot;, а о причинности</h2><p>Правило &quot;корреляция не равна причинности&quot; работает там, где мы просто пассивно наблюдаем два совпадающих события - например, рост продаж мороженого и числа солнечных ожогов летом. Но современная нейронаука давно не ограничивается пассивным наблюдением. Она проводит прямые причинные вмешательства.</p><p>Когда анестезиолог вводит строго рассчитанную дозу препарата, сознание выключается предсказуемо, обратимо и за считанные секунды. Когда хирург стимулирует конкретный участок коры слабым электрическим импульсом, пациент в сознании мгновенно слышит конкретный звук, видит вспышку света или теряет способность выговорить слово. Когда у человека повреждается определенный участок мозга, исчезает строго соответствующая функция психики.</p><p>Это не случайное совпадение двух графиков. Это прямая, воспроизводимая причинная зависимость: меняем физическое состояние носителя - и строго предсказуемо меняется само содержание субъективного опыта.</p><h2>2. Где ломается метафора радиоприемника</h2><p>Представим, что гипотеза &quot;мозг - просто приемник&quot; верна. Что происходит со сломанным радиоприемником, если повредить его схему или антенну? Звук становится тише, появляются помехи, хрип или тишина. Но поломка приемника <strong>никогда не меняет личность диктора на радиостанции</strong>, не заставляет скрипача в студии забыть ноты и не превращает спокойного ведущего в импульсивного агрессора.</p><p>А что происходит при повреждении мозга?</p><figure class="editorial-fig"><img src="images/02_localized_lesions.jpg" alt="Архитектурный разрез мозга из модульных камер, где разрушение одной зоны гасит связанную с ней функцию" loading="lazy" /><figcaption>Клиническая локализация: точечные повреждения разных зон коры и подкорки меняют саму личность, память и речь - именно те черты, которые сторонники дуализма приписывают нематериальному &quot;я&quot;.</figcaption></figure><ul><li><strong>Повреждение префронтальной коры</strong> (как в знаменитом клиническом случае Финеаса Гейджа и тысячах современных травм лобных долей) перекраивает характер, эмпатию, способность планировать и сдерживать импульсы.</li><li><strong>Повреждение гиппокампа</strong> (как у пациента Г. М.) полностью лишает человека способности формировать новые долговременные воспоминания, оставляя старую память и интеллект нетронутыми.</li><li><strong>Локальные инсульты</strong> способны выключить узнавание лиц при сохранении зрения (прозопагнозия), стереть способность понимать речь или лишить человека чувства страха при разрушении миндалевидного тела.</li><li><strong>Болезнь Альцгеймера</strong> пошагово, по мере гибели нейронов и связей, стирает биографию, близких и саму структуру личности.</li></ul><p>Если &quot;дух&quot; или &quot;оператор аватара&quot; якобы цел и независим где-то снаружи, почему физическая химия алкоголя, травма лобной доли или белковые бляшки в коре переписывают его характер, память и моральные суждения? Мозг ведет себя не как радиоприемник, а как оркестр: уберите скрипки - и исчезнет партия скрипок, потому что музыка рождается внутри самого ансамбля.</p><blockquote>&quot;Поломка антенны может добавить помех в эфир, но не способна изменить биографию ведущего. Если травма мозга меняет сам характер и память человека, значит, личность создается внутри мозга.&quot;</blockquote><h2>3. &quot;Выход из тела&quot; по нажатию кнопки: эксперименты с височно-теменным узлом</h2><p>Второй частый аргумент сторонников &quot;тела-аватара&quot; звучит так: &quot;Кто переживал выход из тела, тот знает, что сознание может отделяться от физической оболочки&quot;. Само переживание действительно бывает поразительно ярким и убедительным - с этим никто не спорит. Спор идет о его причине.</p><p>В начале XXI века швейцарский невролог Олаф Бланке и его коллеги показали, что ощущение парения под потолком и взгляда на собственное тело со стороны можно <strong>воспроизвести в клинике по команде</strong>. При слабой электрической стимуляции правого височно-теменного узла коры (зоны, которая склеивает сигналы от зрения, вестибулярного аппарата и ощущения положения тела) бодрствующий пациент на операционном столе мгновенно испытывал классический &quot;выход из тела&quot;. Стоило выключить ток - и иллюзия тут же исчезала.</p><figure class="editorial-fig"><img src="images/03_tpj_and_tunnel.jpg" alt="Профиль головы со вспышкой в височно-теменном узле, проецирующей двойника, рядом с оптическим туннелем" loading="lazy" /><figcaption>Лабораторная разгадка: стимуляция височно-теменного узла создает иллюзию взгляда со стороны, а падение кровотока в сетчатке рождает эффект светящегося туннеля.</figcaption></figure><p>Позже ту же иллюзию научились вызывать у здоровых добровольцев с помощью очков виртуальной реальности и синхронного прикосновения, просто рассогласовывая зрительную и тактильную карту тела. Субъективная яркость переживания не делает его доказательством &quot;астрального тела&quot; - так же как яркий сон о полете не доказывает, что спящий действительно летал над городом.</p><h2>4. Что на самом деле стоит за околосмертными переживаниями</h2><p>Ссылки на околосмертные переживания (так называемые NDE) часто сопровождают фразой: &quot;Мозг уже был мертв, а человек все видел сверху!&quot; Здесь в одну кучу смешивают три разные вещи.</p><p>Во-первых, <strong>клиническая смерть - это не смерть мозга</strong>. Остановка сердца прекращает кровообращение, но нервные клетки не отключаются в ту же секунду. Поверхностная электроэнцефалограмма (ЭЭГ), которую снимают с кожи головы, фиксирует лишь крупные синхронные ритмы внешней коры и слепа к остаточной активности в глубинных структурах. Более того, современные исследования фиксируют у умирающего мозга при острой гипоксии кратковременные всплески высокочастотных гамма-волн - тех самых ритмов, которые связаны с яркой сборкой образов и памяти.</p><p>Во-вторых, характерные детали околосмертных рассказов имеют прямые физиологические параллели:</p><ul><li><strong>Туннель и яркий свет в центре</strong> возникают при падении кровоснабжения сетчатки и зрительной коры (сначала отключается периферическое зрение, оставляя светлое пятно в центре - с этим же эффектом сталкиваются пилоты истребителей при сильных перегрузках на центрифуге, будучи совершенно живыми).</li><li><strong>Ощущение покоя и невесомости</strong> связано с мощным выбросом эндогенных опиоидов и изменением работы глутаматных рецепторов при кислородном голодании.</li><li><strong>Панорама воспоминаний</strong> возникает при хаотической активации височных долей и гиппокампа.</li></ul><p>В-третьих, когда ученые проверили заявления о &quot;зрении вне тела&quot; строго экспериментально - как в многоцентровом проекте AWARE под руководством Сэма Парнии, где в реанимациях размещали скрытые изображения на высоких полках, видимые только из-под потолка, - <strong>ни один пациент не смог подтвердить чтение этих скрытых меток</strong>. Рассказы об обстановке в палате всегда собираются уже после восстановления сознания из обрывков слуховых впечатлений (слух часто сохраняется дольше других чувств), знакомых деталей больницы и домыслов памяти.</p><h2>5. Сравнение двух объяснений сознания</h2><p>Разница между гипотезой &quot;приемника&quot; и научной нейробиологией видна при сопоставлении предсказаний:</p><div class="table-wrap"><table>
+<thead><tr><th>Проверка</th><th>Гипотеза &quot;мозг-приемник&quot;</th><th>Научная модель (мозг порождает сознание)</th><th>Что показывают клинические факты</th></tr></thead><tbody>
+<tr><td>Травма лобной доли или гиппокампа</td><td>Должны быть только &quot;помехи&quot;, но личность и память &quot;оператора&quot; целы</td><td>Меняются сами характер, память и суждения</td><td>Подтверждается: травмы и деменция перекраивают личность</td></tr>
+<tr><td>Внешний передатчик / сигнал</td><td>Должен существовать независимый источник и канал связи</td><td>Внешнего носителя нет, энергия замкнута в метаболизме тела</td><td>Не обнаружено ни одного сигнала или носителя вне мозга</td></tr>
+<tr><td>Стимуляция височно-теменного узла</td><td>Не должна &quot;выталкивать дух&quot; из тела по кнопке</td><td>Предсказуемо вызывает иллюзию выхода из тела</td><td>Подтверждается в клинике (эксперименты Олафа Бланке)</td></tr>
+<tr><td>Скрытые метки под потолком в реанимации</td><td>&quot;Вышедший из тела&quot; субъект должен свободно их прочитать</td><td>Никакого зрения вне глаз и мозга не существует</td><td>Ни одного воспроизводимого подтверждения в тестах</td></tr>
+</tbody></table></div><h2>6. Бремя доказательства и честный итог</h2><p>Любимый риторический прием защитников гипотезы &quot;приемника&quot; - объявить научный вывод &quot;такой же верой&quot;: мол, вы не были после смерти, значит вы просто верите, что там ничего нет. Но в логике и науке бремя доказательства всегда лежит на том, кто заявляет о существовании новой скрытой сущности. Невозможно и не нужно &quot;доказывать отсутствие&quot; невидимого духа, как не нужно доказывать отсутствие огня после того, как свеча догорела и потухла.</p><p>Огонь - это не самостоятельный предмет, который куда-то улетает, когда кончается воск; это процесс горения. Точно так же сознание - это не отдельный пассажир внутри черепа, а сложнейший электрохимический процесс работы живой нервной системы.</p><p>В этом выводе нет ничего мрачного - напротив, в нем заключена глубокая трезвость и облегчение. Окончательность небытия закрывает древний страх перед посмертными муками и бесконечными перерождениями, а хрупкость каждого живого мозга напоминает, почему реальная забота о живущих и отказ от бездумного создания новых уязвимых существ имеют высший вес именно здесь и сейчас.</p>
+    <nav class="issue-nav"><a href="../09/index.html">&larr; Выпуск #09</a><a class="center-link" href="../../index.html">Оглавление журнала</a><span></span></nav>
+    <footer>Efilism RUS · Иллюстрированный журнал (Том II). Светский ненасильственный сентиоцентрический эфилизм.</footer>
+  </article>
+  <script>
+    (function() {
+      const btn = document.getElementById("themeBtn");
+      const key = "efilism_mag_theme";
+      function apply(mode) {
+        const isLight = mode === "light";
+        document.body.classList.toggle("light", isLight);
+        if (btn) btn.textContent = isLight ? "Темная тема" : "Светлая тема";
+      }
+      apply(localStorage.getItem(key) || "dark");
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const next = document.body.classList.contains("light") ? "dark" : "light";
+          localStorage.setItem(key, next);
+          apply(next);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
