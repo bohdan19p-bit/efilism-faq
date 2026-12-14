@@ -9,7 +9,7 @@
     { href: "start.html", label: "Старт", match: ["start.html"] },
     { href: "concept.html", label: "Концепт", match: ["concept.html"] },
     { href: "index.html", label: "ЧаВО (73)", match: ["index.html", ""] },
-    { href: "glossary.html", label: "Глоссарий (50)", match: ["glossary.html"] },
+    { href: "glossary.html", label: "Глоссарий (60)", match: ["glossary.html"] },
     { href: "wiki.html", label: "Вики", match: ["wiki.html"] },
     { href: "book.html", label: "Книга", match: ["book.html"] },
     { href: "roadmap.html", label: "Дорожная карта", match: ["roadmap.html"] },
