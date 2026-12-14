@@ -13,7 +13,7 @@
     { href: "wiki.html", label: "Вики", match: ["wiki.html"] },
     { href: "book.html", label: "Книга", match: ["book.html"] },
     { href: "roadmap.html", label: "Дорожная карта", match: ["roadmap.html"] },
-    { href: "translations.html", label: "Переводы (126)", match: ["translations.html", "article_gary_bio.html", "article_gary_system.html", "article_metzinger_system.html"] },
+    { href: "translations.html", label: "Переводы (186)", match: ["translations.html", "article_gary_bio.html", "article_gary_system.html", "article_metzinger_system.html"] },
     { href: "library.html", label: "Библиотека (45)", match: ["library.html"] },
     { href: "academic.html", label: "Академия (73)", match: ["academic.html"] },
     { href: "magazine/index.html", label: "Журнал (5)", match: ["magazine/index.html"] },
