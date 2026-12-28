@@ -3,25 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Efilism RUS - Поддержка проекта, книга и реквизиты</title>
+  <title>Efilism RUS - Поддержка проекта, книга, реквизиты и каналы</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ef-bg: #0b0e14;
-      --ef-surface: #121722;
-      --ef-surface-alt: #171e2c;
-      --ef-border: #242f45;
+      --ef-bg: #f8fafc;
+      --ef-surface: #ffffff;
+      --ef-surface-alt: #f1f5f9;
+      --ef-code-bg: #f8fafc;
+      --ef-border: #e2e8f0;
+      --ef-border-hover: #94a3b8;
+      --ef-text: #0f172a;
+      --ef-text-body: #334155;
+      --ef-text-muted: #64748b;
+      --ef-accent: #1b365d;
+      --ef-accent-hover: #264a7f;
+      --ef-accent-soft: rgba(27, 54, 93, 0.1);
+      --ef-accent-text: #1b365d;
+      --ef-crimson: #b91c1c;
+      --ef-crimson-soft: rgba(185, 28, 28, 0.1);
+      --ef-green: #15803d;
+      --ef-green-soft: rgba(21, 128, 61, 0.12);
+      --ef-link: #1d4ed8;
+      --ef-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+      --ef-radius: 14px;
+    }
+
+    html[data-theme="dark"],
+    html.dark {
+      --ef-bg: #0d1117;
+      --ef-surface: #161d2b;
+      --ef-surface-alt: #1b2434;
+      --ef-code-bg: rgba(11, 14, 20, 0.72);
+      --ef-border: #252f42;
       --ef-border-hover: #3b4d70;
       --ef-text: #eef2f7;
+      --ef-text-body: #d4dce8;
       --ef-text-muted: #98a6be;
       --ef-accent: #c94a4a;
       --ef-accent-hover: #df5b5b;
-      --ef-accent-soft: rgba(201, 74, 74, 0.14);
+      --ef-accent-soft: rgba(201, 74, 74, 0.16);
+      --ef-accent-text: #f4a4a4;
+      --ef-crimson: #f87171;
+      --ef-crimson-soft: rgba(201, 74, 74, 0.16);
       --ef-green: #2ea873;
       --ef-green-soft: rgba(46, 168, 115, 0.16);
-      --ef-radius: 14px;
+      --ef-link: #93c5fd;
+      --ef-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
     }
 
     * {
@@ -40,95 +70,55 @@
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* Контейнер для вставки в любой сайт на GitHub Pages */
     .ef-wrapper {
-      max-width: 960px;
+      max-width: 1000px;
       margin: 0 auto;
-      padding: 36px 20px 72px;
+      padding: 28px 20px 72px;
       display: flex;
       flex-direction: column;
-      gap: 28px;
-    }
-
-    .ef-nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 18px;
-      background: var(--ef-surface);
-      border: 1px solid var(--ef-border);
-      border-radius: var(--ef-radius);
-    }
-
-    .ef-brand {
-      font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ef-text);
-    }
-
-    .ef-nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .ef-nav-link {
-      color: var(--ef-text-muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      padding: 6px 12px;
-      border-radius: 8px;
-      transition: background-color 0.2s, color 0.2s;
-    }
-
-    .ef-nav-link:hover {
-      background: var(--ef-surface-alt);
-      color: var(--ef-text);
+      gap: 24px;
     }
 
     .ef-card {
       background: var(--ef-surface);
       border: 1px solid var(--ef-border);
       border-radius: var(--ef-radius);
-      padding: 32px;
+      padding: 30px;
+      box-shadow: var(--ef-shadow);
     }
 
     .ef-kicker {
       display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.76rem;
+      font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--ef-accent);
-      margin-bottom: 10px;
+      color: var(--ef-crimson);
+      margin-bottom: 8px;
     }
 
     .ef-card h2 {
-      margin: 0 0 16px;
-      font-size: 1.65rem;
-      line-height: 1.25;
+      margin: 0 0 14px;
+      font-size: 1.55rem;
+      line-height: 1.28;
       font-weight: 700;
       color: var(--ef-text);
     }
 
     .ef-card h3 {
-      margin: 24px 0 12px;
-      font-size: 1.05rem;
+      margin: 22px 0 10px;
+      font-size: 1.02rem;
       font-weight: 600;
       color: var(--ef-text);
     }
 
     .ef-card p {
-      margin: 0 0 14px;
-      color: #d4dce8;
-      font-size: 0.98rem;
+      margin: 0 0 13px;
+      color: var(--ef-text-body);
+      font-size: 0.97rem;
     }
 
     .ef-card p:last-child {
@@ -138,8 +128,8 @@
     .ef-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 22px;
+      gap: 10px;
+      margin-top: 20px;
     }
 
     .ef-btn {
@@ -147,9 +137,9 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 20px;
+      padding: 10px 18px;
       border-radius: 10px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
@@ -178,13 +168,12 @@
 
     .ef-btn-secondary:hover {
       border-color: var(--ef-border-hover);
-      background: #1d2638;
     }
 
     /* Блок книги */
     .ef-book-grid {
       display: grid;
-      grid-template-columns: 220px 1fr;
+      grid-template-columns: 230px 1fr;
       gap: 28px;
       align-items: start;
     }
@@ -198,26 +187,26 @@
 
     .ef-book-cover-img {
       width: 100%;
-      max-width: 240px;
+      max-width: 230px;
       height: auto;
       display: block;
       border-radius: 10px;
       border: 1px solid var(--ef-border-hover);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
     }
 
     .ef-cover-toggle {
       display: inline-flex;
       gap: 6px;
       width: 100%;
-      max-width: 240px;
+      max-width: 230px;
     }
 
     .ef-cover-btn {
       flex: 1;
       padding: 6px 8px;
       font-size: 0.78rem;
-      font-weight: 500;
+      font-weight: 600;
       font-family: inherit;
       border-radius: 8px;
       background: var(--ef-surface-alt);
@@ -233,55 +222,9 @@
     }
 
     .ef-cover-btn.is-active {
-      background: var(--ef-accent-soft);
-      border-color: rgba(201, 74, 74, 0.55);
-      color: #ffffff;
-    }
-
-    .ef-book-cover::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 10px;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.08), transparent);
-    }
-
-    .ef-book-cover-top {
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ef-text-muted);
-    }
-
-    .ef-book-cover-title {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ef-text);
-      margin-bottom: 8px;
-    }
-
-    .ef-book-cover-sub {
-      font-size: 0.82rem;
-      line-height: 1.45;
-      color: var(--ef-text-muted);
-    }
-
-    .ef-book-cover-line {
-      height: 2px;
-      width: 44px;
       background: var(--ef-accent);
-      margin: 14px 0;
-    }
-
-    .ef-book-cover-footer {
-      font-size: 0.75rem;
-      color: var(--ef-text-muted);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 10px;
+      border-color: var(--ef-accent);
+      color: #ffffff;
     }
 
     .ef-price-row {
@@ -289,17 +232,17 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .ef-price-badge {
       display: inline-flex;
       align-items: center;
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: var(--ef-accent-soft);
-      border: 1px solid rgba(201, 74, 74, 0.4);
-      color: #f4a4a4;
+      background: var(--ef-crimson-soft);
+      border: 1px solid rgba(201, 74, 74, 0.38);
+      color: var(--ef-crimson);
       font-weight: 700;
       font-size: 0.92rem;
     }
@@ -309,30 +252,21 @@
       color: var(--ef-text-muted);
     }
 
-    .ef-list {
-      margin: 0 0 18px;
-      padding-left: 20px;
-      color: #d4dce8;
-      font-size: 0.96rem;
-    }
-
-    .ef-list li {
-      margin-bottom: 8px;
-    }
-
+    .ef-list,
     .ef-steps {
       margin: 0 0 16px;
       padding-left: 20px;
-      color: #d4dce8;
-      font-size: 0.96rem;
+      color: var(--ef-text-body);
+      font-size: 0.95rem;
     }
 
+    .ef-list li,
     .ef-steps li {
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .ef-inline-link {
-      color: #8ab4f8;
+      color: var(--ef-link);
       text-decoration: none;
       font-weight: 500;
     }
@@ -342,8 +276,8 @@
     }
 
     .ef-callout {
-      margin-top: 18px;
-      padding: 14px 16px;
+      margin-top: 16px;
+      padding: 13px 16px;
       border-radius: 10px;
       background: var(--ef-surface-alt);
       border: 1px solid var(--ef-border);
@@ -356,61 +290,118 @@
     }
 
     .ef-terms {
-      margin-top: 22px;
-      padding-top: 18px;
+      margin-top: 20px;
+      padding-top: 16px;
       border-top: 1px solid var(--ef-border);
-      font-size: 0.9rem;
-      color: var(--ef-text-muted);
     }
 
     .ef-terms p {
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       color: var(--ef-text-muted);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    /* Блок реквизитов */
-    .ef-req-header {
+    /* Блок каналов и ресурсов */
+    .ef-links-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .ef-link-card {
+      background: var(--ef-surface-alt);
+      border: 1px solid var(--ef-border);
+      border-radius: 12px;
+      padding: 18px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
+      flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 20px;
+      gap: 12px;
+      transition: border-color 0.2s;
     }
 
-    .ef-req-header h2 {
-      margin-bottom: 6px;
+    .ef-link-card:hover {
+      border-color: var(--ef-border-hover);
     }
 
-    .ef-tabs {
+    .ef-link-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ef-text-muted);
+      margin-bottom: 4px;
+    }
+
+    .ef-link-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ef-text);
+      margin: 0 0 6px;
+    }
+
+    .ef-link-desc {
+      font-size: 0.88rem;
+      color: var(--ef-text-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .ef-link-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 20px;
     }
 
-    .ef-tab {
+    .ef-mini-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--ef-surface);
+      border: 1px solid var(--ef-border);
+      color: var(--ef-link);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .ef-mini-btn:hover {
+      border-color: var(--ef-border-hover);
+      background: var(--ef-bg);
+    }
+
+    /* Блок реквизитов (отдельные классы .ef-pay-tabs, чтобы не пересекаться с nav.js) */
+    .ef-pay-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 20px;
+    }
+
+    .ef-pay-tab {
       background: var(--ef-surface-alt);
       border: 1px solid var(--ef-border);
       color: var(--ef-text-muted);
-      padding: 8px 14px;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 500;
+      font-size: 0.85rem;
+      font-weight: 600;
       cursor: pointer;
       font-family: inherit;
       transition: all 0.2s;
     }
 
-    .ef-tab:hover {
+    .ef-pay-tab:hover {
       border-color: var(--ef-border-hover);
       color: var(--ef-text);
     }
 
-    .ef-tab.is-active {
-      background: var(--ef-accent-soft);
-      border-color: rgba(201, 74, 74, 0.55);
+    .ef-pay-tab.is-active {
+      background: var(--ef-accent);
+      border-color: var(--ef-accent);
       color: #ffffff;
     }
 
@@ -424,10 +415,10 @@
       background: var(--ef-surface-alt);
       border: 1px solid var(--ef-border);
       border-radius: 12px;
-      padding: 15px 16px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       transition: border-color 0.2s;
     }
 
@@ -448,7 +439,7 @@
 
     .ef-req-name {
       font-weight: 600;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       color: var(--ef-text);
     }
 
@@ -458,7 +449,7 @@
       padding: 3px 8px;
       border-radius: 999px;
       background: var(--ef-green-soft);
-      color: #6ee7b7;
+      color: var(--ef-green);
       border: 1px solid rgba(46, 168, 115, 0.35);
       white-space: nowrap;
     }
@@ -468,16 +459,16 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(11, 14, 20, 0.65);
-      border: 1px solid rgba(36, 47, 69, 0.85);
+      background: var(--ef-code-bg);
+      border: 1px solid var(--ef-border);
       border-radius: 8px;
       padding: 9px 10px;
     }
 
     .ef-req-value {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
-      color: #dce4f0;
+      font-size: 0.81rem;
+      color: var(--ef-text);
       word-break: break-all;
       line-height: 1.4;
       user-select: all;
@@ -487,13 +478,12 @@
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
       padding: 7px 11px;
       border-radius: 7px;
-      background: #212c42;
+      background: var(--ef-surface);
       border: 1px solid var(--ef-border-hover);
       color: var(--ef-text);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
@@ -501,27 +491,27 @@
     }
 
     .ef-copy-btn:hover {
-      background: #2b3954;
+      background: var(--ef-bg);
     }
 
     .ef-copy-btn.is-copied {
       background: var(--ef-green-soft);
       border-color: var(--ef-green);
-      color: #86efac;
+      color: var(--ef-green);
     }
 
     .ef-toast {
       position: fixed;
       right: 20px;
       bottom: 20px;
-      background: #182334;
+      background: var(--ef-surface);
       border: 1px solid var(--ef-green);
       color: var(--ef-text);
       padding: 12px 16px;
       border-radius: 10px;
       font-size: 0.88rem;
       font-weight: 500;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
       opacity: 0;
       transform: translateY(10px);
       pointer-events: none;
@@ -534,6 +524,12 @@
       transform: translateY(0);
     }
 
+    @media (max-width: 820px) {
+      .ef-links-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 760px) {
       .ef-card {
         padding: 22px 18px;
@@ -543,8 +539,7 @@
         grid-template-columns: 1fr;
       }
 
-      .ef-book-cover {
-        max-width: 210px;
+      .ef-book-cover-wrap {
         margin: 0 auto;
       }
 
@@ -555,17 +550,10 @@
   </style>
 </head>
 <body>
-  <main class="ef-wrapper">
-    <!-- Быстрая навигация по секциям -->
-    <nav class="ef-nav" aria-label="Разделы страницы">
-      <div class="ef-brand">Efilism RUS</div>
-      <div class="ef-nav-links">
-        <a class="ef-nav-link" href="#ef-support">Поддержка</a>
-        <a class="ef-nav-link" href="#ef-book">Книга</a>
-        <a class="ef-nav-link" href="#ef-requisites">Реквизиты</a>
-      </div>
-    </nav>
+  <!-- Единое меню портала Efilism RUS (подключается через nav.js) -->
+  <div id="efilism-site-nav"></div>
 
+  <main class="ef-wrapper">
     <!-- Блок 1: Поддержка проекта -->
     <section id="ef-support" class="ef-card">
       <span class="ef-kicker">Поддержка проекта</span>
@@ -582,6 +570,7 @@
       <div class="ef-actions">
         <a class="ef-btn ef-btn-primary" href="#ef-requisites">Перейти к реквизитам</a>
         <a class="ef-btn ef-btn-secondary" href="#ef-book">О монографии</a>
+        <a class="ef-btn ef-btn-secondary" href="#ef-channels">Каналы и ресурсы</a>
       </div>
     </section>
 
@@ -648,23 +637,72 @@
       </div>
     </section>
 
-    <!-- Блок 3: Единый блок реквизитов -->
-    <section id="ef-requisites" class="ef-card">
-      <div class="ef-req-header">
-        <div>
-          <span class="ef-kicker">Оплата и донаты</span>
-          <h2>Реквизиты</h2>
-          <p>
-            Единые реквизиты для поддержки проекта и оплаты книги. Минимальные комиссии в сетях BNB, Solana, TON и Litecoin.
-          </p>
+    <!-- Блок 3: Каналы Гэри, Аманды и сообщества -->
+    <section id="ef-channels" class="ef-card">
+      <span class="ef-kicker">Первоисточники и сообщество</span>
+      <h2>Каналы Гэри, Аманды и Efilism RUS</h2>
+      <p>
+        Ключевые первоисточники по эфилизму и антинатализму на английском языке, а также наши русскоязычные площадки.
+      </p>
+
+      <div class="ef-links-grid">
+        <div class="ef-link-card">
+          <div>
+            <div class="ef-link-tag">Первоисточник</div>
+            <h3 class="ef-link-title">Гэри (Inmendham)</h3>
+            <p class="ef-link-desc">
+              Основатель концепции эфилизма. Тысячи оригинальных выступлений, разборов и дискуссий на YouTube и в архиве.
+            </p>
+          </div>
+          <div class="ef-link-actions">
+            <a class="ef-mini-btn" href="https://www.youtube.com/@inmendham" target="_blank" rel="noopener noreferrer">YouTube @inmendham</a>
+            <a class="ef-mini-btn" href="https://www.efilism.com/dng/" target="_blank" rel="noopener noreferrer">Архив DoNotGod</a>
+          </div>
+        </div>
+
+        <div class="ef-link-card">
+          <div>
+            <div class="ef-link-tag">Подкаст и интервью</div>
+            <h3 class="ef-link-title">Аманда (Exploring Antinatalism)</h3>
+            <p class="ef-link-desc">
+              Ведущая подкаста The Exploring Antinatalism Podcast - интервью с философами, авторами и исследователями антинатализма.
+            </p>
+          </div>
+          <div class="ef-link-actions">
+            <a class="ef-mini-btn" href="https://www.youtube.com/@exploringantinatalismpodcast" target="_blank" rel="noopener noreferrer">YouTube-подкаст</a>
+          </div>
+        </div>
+
+        <div class="ef-link-card">
+          <div>
+            <div class="ef-link-tag">Русскоязычный проект</div>
+            <h3 class="ef-link-title">Efilism RUS</h3>
+            <p class="ef-link-desc">
+              Наш основной Telegram-канал с переводами, статьями и разборами, открытый чат для дискуссий и анонимный бот обратной связи.
+            </p>
+          </div>
+          <div class="ef-link-actions">
+            <a class="ef-mini-btn" href="https://t.me/efilism_RUS" target="_blank" rel="noopener noreferrer">Канал</a>
+            <a class="ef-mini-btn" href="https://t.me/efilismrusdiscussion" target="_blank" rel="noopener noreferrer">Чат</a>
+            <a class="ef-mini-btn" href="https://t.me/efilism_bot" target="_blank" rel="noopener noreferrer">Бот</a>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="ef-tabs" role="tablist" aria-label="Фильтр способов оплаты">
-        <button type="button" class="ef-tab is-active" data-filter="all" role="tab" aria-selected="true">Все способы</button>
-        <button type="button" class="ef-tab" data-filter="fiat" role="tab" aria-selected="false">PayPal и карта</button>
-        <button type="button" class="ef-tab" data-filter="lowfee" role="tab" aria-selected="false">Низкая комиссия</button>
-        <button type="button" class="ef-tab" data-filter="crypto" role="tab" aria-selected="false">Вся криптовалюта</button>
+    <!-- Блок 4: Единый блок реквизитов -->
+    <section id="ef-requisites" class="ef-card">
+      <span class="ef-kicker">Оплата и донаты</span>
+      <h2>Реквизиты</h2>
+      <p>
+        Единые реквизиты для поддержки проекта и оплаты книги. Минимальные комиссии в сетях BNB, Solana, TON и Litecoin.
+      </p>
+
+      <div class="ef-pay-tabs" role="tablist" aria-label="Фильтр способов оплаты">
+        <button type="button" class="ef-pay-tab is-active" data-filter="all" role="tab" aria-selected="true">Все способы</button>
+        <button type="button" class="ef-pay-tab" data-filter="fiat" role="tab" aria-selected="false">PayPal и карта</button>
+        <button type="button" class="ef-pay-tab" data-filter="lowfee" role="tab" aria-selected="false">Низкая комиссия</button>
+        <button type="button" class="ef-pay-tab" data-filter="crypto" role="tab" aria-selected="false">Вся криптовалюта</button>
       </div>
 
       <div class="ef-req-grid" id="ef-req-grid">
@@ -822,9 +860,12 @@
 
   <script>
     (function () {
-      var tabs = document.querySelectorAll(".ef-tab");
+      var tabs = document.querySelectorAll(".ef-pay-tab");
       var items = document.querySelectorAll(".ef-req-item");
       var copyButtons = document.querySelectorAll(".ef-copy-btn");
+      var coverButtons = document.querySelectorAll(".ef-cover-btn");
+      var coverFront = document.getElementById("ef-cover-front");
+      var coverBack = document.getElementById("ef-cover-back");
       var toast = document.getElementById("ef-toast");
       var toastTimer = null;
 
@@ -868,6 +909,19 @@
         }
       }
 
+      coverButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var side = btn.getAttribute("data-cover");
+          coverButtons.forEach(function (b) {
+            b.classList.toggle("is-active", b === btn);
+          });
+          if (coverFront && coverBack) {
+            coverFront.style.display = side === "front" ? "block" : "none";
+            coverBack.style.display = side === "back" ? "block" : "none";
+          }
+        });
+      });
+
       tabs.forEach(function (tab) {
         tab.addEventListener("click", function () {
           var filter = tab.getAttribute("data-filter");
@@ -882,22 +936,6 @@
             var visible = filter === "all" || groups.indexOf(filter) !== -1;
             item.classList.toggle("is-hidden", !visible);
           });
-        });
-      });
-
-      var coverButtons = document.querySelectorAll(".ef-cover-btn");
-      var coverFront = document.getElementById("ef-cover-front");
-      var coverBack = document.getElementById("ef-cover-back");
-      coverButtons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var side = btn.getAttribute("data-cover");
-          coverButtons.forEach(function (b) {
-            b.classList.toggle("is-active", b === btn);
-          });
-          if (coverFront && coverBack) {
-            coverFront.style.display = side === "front" ? "block" : "none";
-            coverBack.style.display = side === "back" ? "block" : "none";
-          }
         });
       });
 
@@ -924,5 +962,6 @@
       });
     })();
   </script>
+  <script src="nav.js"></script>
 </body>
 </html>
