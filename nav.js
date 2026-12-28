@@ -19,6 +19,7 @@
     { href: "magazine/index.html", label: "Журнал (10)", match: ["magazine/index.html"] },
     { href: "efilism_compass.html", label: "Компас (тест)", match: ["efilism_compass.html"] },
     { href: "pratt.html", label: "Возражения (62)", match: ["pratt.html"] },
+    { href: "efilism_rus.html", label: "Поддержка", match: ["efilism_rus.html"] },
     { href: "https://bohdan19p-bit.github.io/efilism-atlas/", label: "Атлас v3.8", external: true }
   ];
 
